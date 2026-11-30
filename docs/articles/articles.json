@@ -1,5 +1,19 @@
 [
   {
+    "slug": "it-costs-about-1-130-to-move-a-prediction-market-9-points-and-that-s-n",
+    "title": "It costs about $1,130 to move a prediction market 9 points \u2014 and that's not always manipulation",
+    "blurb": "It costs about $1,130 to move a prediction market 9 points in one second. That sounds like a rigging scandal. Sometimes it is. But more often it's just what a thin order book does ",
+    "excerpt": "It costs about $1,130 to move a prediction market 9 points in one second. That sounds like a rigging scandal. Sometimes it is. But more often it's just what a thin order book does when one trader with size walks in. The hard part is telling the two apart, and the difference decides whether the price you're looking at means anything at all. A price is a handshake, not a vote.",
+    "date": "2026-11-30",
+    "citations": [
+      "https://arxiv.org/html/2606.31675",
+      "https://builtbytobias.com/polymarket-scanner/",
+      "https://cointelegraph.com/news/columbia-study-polymarket-wash-trading-research",
+      "https://www.oddsshopper.com/articles/prediction-markets/how-whales-move-prediction-markets"
+    ],
+    "image": null
+  },
+  {
     "slug": "the-1910-halley-s-comet-panic-thousands-bought-anti-comet-pills-for-a-",
     "title": "The 1910 Halley's Comet Panic: thousands bought \"anti-comet pills\" for a tail that never did anything",
     "blurb": "In May 1910, Earth passed through the tail of Halley's Comet, a tail astronomers had just announced contained cyanogen, a gas related to cyanide. People sealed their windows, stuff",
