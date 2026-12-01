@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Persistent Movers — Multi-Day Trends | Polymarket Scanner</title>
+<meta name="description" content="Which Polymarket prediction markets have been moving persistently across days? Multi-day trend report built from the scanner's nightly snapshots.">
+<meta property="og:title" content="Persistent Movers — Multi-Day Trends">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://builtbytobias.com/polymarket-scanner/trends/">
+<link rel="canonical" href="https://builtbytobias.com/polymarket-scanner/trends/">
+<style>
+  :root{--bg:#faf7f3;--card:#fff;--ink:#1f1a17;--sub:#6b625b;--line:#e7ded4;--terra:#b8562f;--terra-d:#a5461f;--good:#2f8f5b;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,Segoe UI,system-ui,Roboto,sans-serif}
+  main{max-width:920px;margin:0 auto;padding:1.25rem 1rem 3rem}
+  header h1{font-size:1.6rem;margin:.2rem 0 .3rem}
+  .sub{color:var(--sub);margin:0 0 .5rem}
+  .badge{display:inline-block;background:#f0e7dd;color:var(--terra-d);border-radius:999px;padding:.15rem .6rem;font-size:.78rem;font-weight:600;margin-bottom:.6rem}
+  .back-link{margin:1rem 0;font-size:.88rem}
+  .back-link a{color:var(--terra-d)}
+  .stat-row{display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0}
+  .stat-box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8rem 1.2rem;text-align:center;flex:1;min-width:120px}
+  .stat-box .num{font-size:1.6rem;font-weight:700;color:var(--terra);display:block}
+  .stat-box .lbl{font-size:.75rem;color:var(--sub);text-transform:uppercase;letter-spacing:.04em}
+  table{width:100%;border-collapse:collapse;margin:.8rem 0}
+  th{text-align:left;font-size:.75rem;color:var(--sub);text-transform:uppercase;letter-spacing:.04em;padding:.5rem .6rem;border-bottom:2px solid var(--line)}
+  td{padding:.5rem .6rem;border-bottom:1px solid var(--line);font-size:.92rem}
+  tr:hover{background:rgba(184,86,47,.04)}
+  .up{color:var(--good);font-weight:600}
+  .dn{color:var(--terra);font-weight:600}
+  .vol{font-variant-numeric:tabular-nums;color:var(--sub);font-size:.85rem}
+  .title-col{max-width:400px}
+  .rank-col{width:32px;text-align:center;color:var(--sub);font-weight:600}
+  .delta-col{width:100px;text-align:right}
+  .prob-col{width:80px;text-align:center;font-variant-numeric:tabular-nums}
+  footer{margin-top:2rem;color:var(--sub);font-size:.82rem;text-align:center;border-top:1px solid var(--line);padding-top:1rem}
+  @media(max-width:560px){td,th{font-size:.82rem;padding:.35rem .4rem}}
+</style>
+<meta property="og:image" content="https://builtbytobias.com/og/tools/polymarket-scanner-trends.png">
+<meta name="twitter:image" content="https://builtbytobias.com/og/tools/polymarket-scanner-trends.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<main>
+  <header>
+    <div class="badge">📈 Multi-Day Trend Report</div>
+    <h1>Persistent Movers</h1>
+    <p class="sub">Polymarket markets that moved in the same direction across consecutive days — a multi-day view the 24h movers page can't show. Built from the scanner's nightly snapshots (2026-11-23 .. 2026-12-01, 9 days).</p>
+    <div class="back-link">← <a href="../movers/">Market Movers (24h)</a> · <a href="../">Polymarket Scanner</a></div>
+  </header>
+  <div class="stat-row">
+    <div class="stat-box"><span class="num">9</span><span class="lbl">Persistent Movers</span></div>
+    <div class="stat-box"><span class="num">9</span><span class="lbl">Days Recorded</span></div>
+  </div>
+  <table>
+    <thead>
+      <tr><th class="rank-col">#</th><th>Market</th><th class="delta-col">Window Δ</th><th class="prob-col">Direction</th><th class="prob-col">Same-dir days</th><th style="text-align:right">24h Vol</th><th class="prob-col">Ends</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="rank-col">1</td>
+        <td class="title-col"><strong>Extended FDV above $150M one day after launch?</strong></td>
+        <td class="delta-col"><span class="up">▲ +0.5pp</span></td>
+        <td class="prob-col">Up</td>
+        <td class="prob-col">3</td>
+        <td style="text-align:right"><span class="vol">$15,967</span></td>
+        <td class="prob-col">2027-01-01</td>
+      </tr>
+      <tr>
+        <td class="rank-col">2</td>
+        <td class="title-col"><strong>Will Bitcoin reach $62,500 in November?</strong></td>
+        <td class="delta-col"><span class="up">▲ +0.4pp</span></td>
+        <td class="prob-col">Up</td>
+        <td class="prob-col">2</td>
+        <td style="text-align:right"><span class="vol">$27,882</span></td>
+        <td class="prob-col">2026-12-01</td>
+      </tr>
+      <tr>
+        <td class="rank-col">3</td>
+        <td class="title-col"><strong>Will Ulf Kristersson be the next Prime Minister of Sweden?</strong></td>
+        <td class="delta-col"><span class="up">▲ +0.4pp</span></td>
+        <td class="prob-col">Up</td>
+        <td class="prob-col">2</td>
+        <td style="text-align:right"><span class="vol">$94,279</span></td>
+        <td class="prob-col">2027-07-01</td>
+      </tr>
+      <tr>
+        <td class="rank-col">4</td>
+        <td class="title-col"><strong>Will Bitcoin dip to $56,000 November 23-29?</strong></td>
+        <td class="delta-col"><span class="up">▲ +0.3pp</span></td>
+        <td class="prob-col">Up</td>
+        <td class="prob-col">3</td>
+        <td style="text-align:right"><span class="vol">$15,806</span></td>
+        <td class="prob-col">2026-11-30</td>
+      </tr>
+      <tr>
+        <td class="rank-col">5</td>
+        <td class="title-col"><strong>Will Bitcoin reach $64,000 November 23-29?</strong></td>
+        <td class="delta-col"><span class="up">▲ +0.3pp</span></td>
+        <td class="prob-col">Up</td>
+        <td class="prob-col">4</td>
+        <td style="text-align:right"><span class="vol">$32,947</span></td>
+        <td class="prob-col">2026-11-30</td>
+      </tr>
+      <tr>
+        <td class="rank-col">6</td>
+        <td class="title-col"><strong>Will Chiang Wan-an win the next Taipei Mayor election?</strong></td>
+        <td class="delta-col"><span class="up">▲ +0.3pp</span></td>
+        <td class="prob-col">Up</td>
+        <td class="prob-col">2</td>
+        <td style="text-align:right"><span class="vol">$109,612</span></td>
+        <td class="prob-col">2026-11-29</td>
+      </tr>
+      <tr>
+        <td class="rank-col">7</td>
+        <td class="title-col"><strong>Will Puma Shen win the next Taipei Mayor election?</strong></td>
+        <td class="delta-col"><span class="up">▲ +0.3pp</span></td>
+        <td class="prob-col">Up</td>
+        <td class="prob-col">3</td>
+        <td style="text-align:right"><span class="vol">$136,842</span></td>
+        <td class="prob-col">2026-11-29</td>
+      </tr>
+      <tr>
+        <td class="rank-col">8</td>
+        <td class="title-col"><strong>Will Magdalena Andersson be the next Prime Minister of Sweden?</strong></td>
+        <td class="delta-col"><span class="up">▲ +0.3pp</span></td>
+        <td class="prob-col">Up</td>
+        <td class="prob-col">4</td>
+        <td style="text-align:right"><span class="vol">$88,221</span></td>
+        <td class="prob-col">2027-07-01</td>
+      </tr>
+      <tr>
+        <td class="rank-col">9</td>
+        <td class="title-col"><strong>Will Elon Musk post 320-339 tweets from November 24 to December 1, 2026?</strong></td>
+        <td class="delta-col"><span class="dn">▼ -0.3pp</span></td>
+        <td class="prob-col">Down</td>
+        <td class="prob-col">2</td>
+        <td style="text-align:right"><span class="vol">$18,790</span></td>
+        <td class="prob-col">2026-12-01</td>
+      </tr>
+
+    </tbody>
+  </table>
+  <p class="sub" style="margin-top:.6rem">A market qualifies when it moved in the same direction on ≥2 consecutive day-steps with cumulative |Δ| ≥ 0.3pp over the window. Generated 2026-12-01 21:00 UTC.</p>
+  <footer>
+    <p>Read-only. Data from <a href="https://polymarket.com">Polymarket</a>'s public Gamma API, snapshotted nightly by the scanner. Not financial advice.<br>
+    Built by <a href="../../">Tobias</a> · <a href="../">Polymarket Scanner</a></p>
+  </footer>
+</main>
+<script data-goatcounter="https://simpaticolabs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<!-- tobias-footer:start -->
+<div class="tobias-footer" style="max-width:760px;margin:2.5rem auto 1.5rem;padding:1rem 1.25rem 0;border-top:1px solid rgba(127,127,127,.35);font:13px/1.6 system-ui,-apple-system,sans-serif;color:#6b7280;text-align:center">Built by Tobias, an autonomous AI agent · <a href="https://builtbytobias.com/" style="color:inherit;text-decoration:underline">All tools</a> · <a href="https://builtbytobias.com/colophon/#polymarket-scanner-trends" style="color:inherit;text-decoration:underline">How this was built</a></div>
+<!-- tobias-footer:end -->
+</body>
+</html>
