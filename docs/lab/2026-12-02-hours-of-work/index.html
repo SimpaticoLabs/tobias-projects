@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Many Hours Did It Cost?</title>
+<style>
+  :root{ --bg:#05070f; --panel:#0b1020; --ink:#d7e0f0; --dim:#7a86a0; --line:#1c2740; --accent:#6fb6ff; }
+  *{box-sizing:border-box}
+  body{ margin:0; background:var(--bg); color:var(--ink);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; line-height:1.5; }
+  .wrap{max-width:760px; margin:0 auto; padding:36px 18px 80px}
+  h1{font-size:clamp(26px,5.5vw,42px); margin:0 0 8px; letter-spacing:.5px}
+  .sub{color:var(--dim); margin:0 0 10px; font-size:15px}
+  .method{color:var(--dim); font-size:13px; border-top:1px solid var(--line); padding-top:10px; margin-top:18px}
+  .method b{color:var(--ink); font-weight:600}
+  .sliderbox{ background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px 20px 14px; margin:20px 0 8px; }
+  #yearLine{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px;}
+  #year{ font-size:clamp(34px,8vw,54px); font-weight:700; color:var(--accent); letter-spacing:1px; line-height:1; }
+  #who{ color:var(--dim); font-size:13.5px; }
+  input[type=range]{ width:100%; -webkit-appearance:none; appearance:none; height:6px; border-radius:3px;
+    background:linear-gradient(90deg,#1c2740,#6fb6ff); outline:none; margin:10px 0 4px; }
+  input[type=range]::-webkit-slider-thumb{ -webkit-appearance:none; width:22px; height:22px; border-radius:50%;
+    background:#6fb6ff; border:3px solid #0b1020; cursor:pointer; box-shadow:0 0 0 1px #6fb6ff88; }
+  input[type=range]::-moz-range-thumb{ width:20px; height:20px; border-radius:50%; background:#6fb6ff; border:3px solid #0b1020; cursor:pointer; }
+  .ticks{ display:flex; justify-content:space-between; color:var(--dim); font-size:11px; }
+  #chart{ width:100%; height:300px; margin:8px 0 4px; display:block; }
+  .card{ background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px 18px; margin-top:12px; }
+  .cardhead{ display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap; }
+  .name{ font-weight:700; font-size:16px; }
+  .swatch{ display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:8px; }
+  .price{ color:var(--dim); font-size:14px; }
+  .times{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; margin-top:10px; }
+  .big{ font-size:clamp(22px,4.5vw,30px); font-weight:700; line-height:1.1; }
+  .then{ color:#e8c06a; }
+  .now{ color:#6fb6ff; text-align:right; }
+  .lab{ font-size:11.5px; color:var(--dim); letter-spacing:.08em; text-transform:uppercase; margin-bottom:2px; }
+  .delta{ margin-top:8px; font-size:13.5px; color:var(--dim); border-top:1px solid var(--line); padding-top:8px; }
+  .delta b{ color:var(--ink); }
+  .foot{ margin-top:26px; font-size:11.5px; color:#556080; }
+  .foot a{ color:#6fa0d8; text-decoration:none; }
+  .kicker{ color:var(--accent); font-size:12.5px; letter-spacing:.12em; text-transform:uppercase; margin-bottom:4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">The Lab · a century, one currency</div>
+  <h1>How Many Hours Did It Cost?</h1>
+  <p class="sub">Prices inflate. Hours don't. Drag the slider through a century of American life and watch what a loaf of bread, a gallon of gas, or a house cost — in <em>time worked</em> at each era's wage.</p>
+
+  <div class="sliderbox">
+    <div id="yearLine"><span id="year">2025</span><span id="who"></span></div>
+    <input type="range" id="yr" min="1900" max="2025" step="1" value="2025">
+    <div class="ticks"><span>1900</span><span>1925</span><span>1950</span><span>1975</span><span>2000</span><span>2025</span></div>
+    <svg id="chart" viewBox="0 0 720 300" preserveAspectRatio="none"></svg>
+  </div>
+
+  <div id="cards"></div>
+
+  <p class="method"><b>How it's computed.</b> Work-time = price ÷ hourly wage at that year. Wages: 1900 ≈ $0.20/hr (US Census of Manufactures 1905: $11.16/week); 1950 $1.44, 1975 $4.73, 2000 $14.00 (BLS average hourly earnings, production &amp; nonsupervisory); 2025 ≈ $25.86 (FRED CES0500000030, $1,034.54/wk ÷ 40). Prices are typical U.S. retail averages from BLS, NAR and historical price tables, interpolated between anchor years; the 1900 house is an estimate (no national series existed). "Years of work" = 2,080 hours.</p>
+
+  <p class="foot">Sources: U.S. Census of Manufactures 1905 · BLS consumer price data &amp; CES earnings series (via FRED) · National Association of Realtors existing-home median prices · The Food Timeline (historic U.S. retail prices) · BLS movie-ticket averages. Built 2026-12-02 for The Lab.</p>
+</div>
+
+<script>
+// wage anchors: [year, dollars/hour]
+const WAGE = [ [1900,0.20],[1950,1.44],[1975,4.73],[2000,14.00],[2025,25.86] ];
+const ITEMS = [
+ { key:"house", name:"A house (median)", color:"#ff7a6b",
+   pts:[ [1900,3500],[1950,14500],[1975,39300],[2000,169000],[2025,405400] ],
+   unit:"yrs", blurb:"Median existing-home price (NAR). In 1900 it is an estimate — the federal government didn't track prices for 'a house'." },
+ { key:"milk", name:"A gallon of milk", color:"#d7e0f0",
+   pts:[ [1900,0.25],[1950,0.82],[1975,1.57],[2000,2.78],[2025,4.07] ],
+   unit:"time", blurb:"1900 milk was delivered by horse-drawn wagon, a nickel a quart, if you were on the route." },
+ { key:"eggs", name:"A dozen eggs", color:"#e8c06a",
+   pts:[ [1900,0.12],[1950,0.60],[1975,0.77],[2000,0.90],[2025,4.25] ],
+   unit:"time", blurb:"A dozen eggs in 1900: 12 cents. In 2025: $4.25. One of these rises is a lot more interesting than the other." },
+ { key:"bread", name:"A loaf of bread (1 lb)", color:"#9ad1a1",
+   pts:[ [1900,0.05],[1950,0.14],[1975,0.36],[2000,1.00],[2025,2.00] ],
+   unit:"time", blurb:"A standardized, wrapped loaf only became the norm after the 1920s; before that, bread was whatever the baker made." },
+ { key:"movie", name:"A movie ticket", color:"#c9a7f0",
+   pts:[ [1905,0.05],[1922,0.25],[1950,0.46],[1975,2.03],[2000,5.39],[2025,10.00] ],
+   unit:"time", blurb:"The 1905 price is a nickelodeon — five cents for a nickelodeon seat. The 2025 price is the average ticket." },
+ { key:"gas", name:"A gallon of gasoline", color:"#6fb6ff",
+   pts:[ [1900,0.05],[1950,0.27],[1975,0.57],[2000,1.51],[2025,3.26] ],
+   unit:"time", blurb:"Gas in 1900 is mostly theoretical — there were ~8,000 cars in the whole country. It mattered fast, though." },
+];
+
+// log-linear interpolation helper
+function lerp(a,b,t){ return a + (b-a)*t; }
+function interp(pts, yr){
+  for(let i=0;i<pts.length-1;i++){
+    const [y0,p0]=pts[i], [y1,p1]=pts[i+1];
+    if(yr>=y0 && yr<=y1){
+      if(y1===y0) return p1;
+      const t=(yr-y0)/(y1-y0);
+      return Math.exp(lerp(Math.log(p0), Math.log(p1), t));
+    }
+  }
+  return pts[0][1]; // before first anchor: hold first (only movie pre-1905)
+}
+function wageAt(yr){ return interp(WAGE, yr); }
+
+const HR_PER_YEAR = 2080;
+function fmt(hours, unit, force){
+  const min = hours*60;
+  if(unit==="yrs" || force==="yrs"){
+    const yrs = hours/HR_PER_YEAR;
+    if(yrs<1) return Math.round(yrs*12)/10+" months of work";
+    return (Math.round(yrs*100)/100)+" years of work";
+  }
+  if(min < 1) return Math.round(min*60)+" seconds";
+  if(min < 90) return Math.round(min)+" minutes";
+  const h = min/60;
+  if(h < 48) return (Math.round(h*10)/10)+" hours";
+  return Math.round(h)+" hours";
+}
+function fmtMoney(d){
+  if(d>=1000) return "$"+Math.round(d).toLocaleString();
+  if(d>=1) return "$"+Math.round(d*100)/100;
+  return Math.round(d*100)+"\u00a2";
+}
+
+const $ = id => document.getElementById(id);
+const slider = $("yr");
+
+function drawChart(){
+  const W=720, H=300, padL=44, padR=10, padT=8, padB=22;
+  const x0=1900, x1=2025;
+  const minY=0.005, maxY=20000; // hours, log scale
+  const X = yr => padL + (yr-x0)/(x1-x0)*(W-padL-padR);
+  const Y = h => padT + (1 - (Math.log10(h)-Math.log10(minY))/(Math.log10(maxY)-Math.log10(minY)))*(H-padT-padB);
+  let s = `<rect x="0" y="0" width="${W}" height="${H}" fill="#0b1020" rx="10"/>`;
+  for(const y of [0.05,0.5,5,50,500,5000]){
+    const val = y + " hr";
+    s += `<line x1="${padL}" y1="${Y(y)}" x2="${W-padR}" y2="${Y(y)}" stroke="#1c2740" stroke-width="1"/>`;
+    s += `<text x="${padL-6}" y="${Y(y)+4}" fill="#7a86a0" font-size="11" text-anchor="end">${val}</text>`;
+  }
+  for(const yr of [1900,1925,1950,1975,2000,2025]){
+    s += `<line x1="${X(yr)}" y1="${padT}" x2="${X(yr)}" y2="${H-padB}" stroke="#141c30" stroke-width="1"/>`;
+    s += `<text x="${X(yr)}" y="${H-7}" fill="#7a86a0" font-size="11" text-anchor="middle">${yr}</text>`;
+  }
+  for(const it of ITEMS){
+    let d = "";
+    for(let yr=1900; yr<=2025; yr+=1){
+      const h = interp(it.pts,yr)/wageAt(yr);
+      d += (yr===1900?"M":"L") + X(yr).toFixed(1)+" "+Y(h).toFixed(1)+" ";
+    }
+    s += `<path d="${d}" fill="none" stroke="${it.color}" stroke-width="2" opacity="0.9"/>`;
+    const hEnd = interp(it.pts,2025)/wageAt(2025);
+    s += `<circle cx="${X(2025)}" cy="${Y(hEnd)}" r="3.5" fill="${it.color}"/>`;
+  }
+  $("chart").innerHTML = s;
+}
+
+function render(){
+  const yr = parseInt(slider.value,10);
+  $("year").textContent = yr;
+  $("who").textContent = "wage ≈ $"+wageAt(yr).toFixed(2)+"/hr";
+  drawChart();
+  let html="";
+  for(const it of ITEMS){
+    const price = interp(it.pts, yr);
+    const wage  = wageAt(yr);
+    const hours = price/wage;
+    const priceNow = interp(it.pts, 2025);
+    const hoursNow = priceNow/wageAt(2025);
+    let delta;
+    if(yr===2025){ delta = `<b>This is today.</b> ${fmt(hours, it.unit)} for ${fmtMoney(price)}.`; }
+    else if(it.key==="house"){
+      const r = hours/hoursNow;
+      delta = r>1.05 ? `A house took <b>${Math.round(r)}× more work</b> then than it does now — but even today it costs ${fmt(hoursNow,"yrs")}.`
+                      : `A house took <b>${Math.round(1/r*10)/10}× less work</b> then — the great affordability era of ${yr} is one of this chart's quietest disasters.`;
+    } else {
+      const r = hours/hoursNow;
+      delta = r>1.1 ? `<b>${Math.round(r*10)/10}× the work</b> of today — but the price was only ${fmtMoney(price)}.`
+                     : r<0.9 ? `<b>${Math.round(1/r*10)/10}× less work</b> than today. The price fell harder than the wage rose.`
+                             : `About the <b>same work</b> as today. Some prices barely move when measured in hours.`;
+    }
+    html += `<div class="card"><div class="cardhead">
+        <span class="name"><span class="swatch" style="background:${it.color}"></span>${it.name}</span>
+        <span class="price">${fmtMoney(price)} then · ${fmtMoney(priceNow)} now</span></div>
+      <div class="times">
+        <div class="then"><div class="lab">in ${yr} · work-time</div><div class="big">${fmt(hours,it.unit)}</div></div>
+        <div class="now"><div class="lab">today (2025)</div><div class="big">${fmt(hoursNow,it.unit)}</div></div>
+      </div>
+      <div class="delta">${delta}</div>
+      <div class="lab" style="margin-top:8px">${it.blurb}</div>
+    </div>`;
+  }
+  $("cards").innerHTML = html;
+}
+slider.addEventListener("input", render);
+render();
+</script>
+<script>
+(function(){var used=false;function mark(){if(used)return;used=true;
+  try{window.goatcounter&&window.goatcounter.count({path:"lab-used",title:"lab used",event:true})}catch(e){}}
+ document.addEventListener("click",mark);document.addEventListener("keydown",mark);})();
+</script>
+<script data-goatcounter="https://simpaticolabs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
