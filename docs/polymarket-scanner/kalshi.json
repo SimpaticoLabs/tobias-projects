@@ -1,106 +1,106 @@
 {
-  "fetched_at": "2026-12-03T11:13:20+00:00",
-  "count": 44,
+  "fetched_at": "2026-12-03T20:15:19+00:00",
+  "count": 41,
   "markets": [
-    {
-      "ticker": "KXNEXTISRAELPM-45JAN01-GEIS",
-      "event": "Who will succeed Netanyahu as Prime Minister of Israel?",
-      "sub": "Gadi Eisenkot",
-      "vol24": 11257.71,
-      "bid": "0.7900",
-      "ask": "0.8100",
-      "prob": 80.0,
-      "url": "https://kalshi.com/markets/kxnextisraelpm-45jan01-geis"
-    },
     {
       "ticker": "KXRSA2048-RSAB-28JAN01",
       "event": "Will the RSA-2048 challenge number be factored?",
       "sub": "Before 2028",
-      "vol24": 11046.43,
-      "bid": "0.3400",
-      "ask": "0.3800",
-      "prob": 36.0,
+      "vol24": 12004.79,
+      "bid": "0.3000",
+      "ask": "0.3200",
+      "prob": 31.0,
       "url": "https://kalshi.com/markets/kxrsa2048-rsab-28jan01"
+    },
+    {
+      "ticker": "KXNEXTOUTSANNET-26NOV29-BNET",
+      "event": "Who will leave office first: S\u00e1nchez or Netanyahu?",
+      "sub": "Benjamin Netanyahu",
+      "vol24": 5724.24,
+      "bid": "0.8700",
+      "ask": "0.8800",
+      "prob": 87.5,
+      "url": "https://kalshi.com/markets/kxnextoutsannet-26nov29-bnet"
     },
     {
       "ticker": "KXFACTORP-35-27JAN01",
       "event": "Will a polynomial-time classical factoring algorithm be found?",
       "sub": "Before Jan 1, 2027",
-      "vol24": 8208.16,
-      "bid": "0.0600",
-      "ask": "0.0800",
-      "prob": 7.0,
+      "vol24": 5692.73,
+      "bid": "0.0500",
+      "ask": "0.0700",
+      "prob": 6.0,
       "url": "https://kalshi.com/markets/kxfactorp-35-27jan01"
+    },
+    {
+      "ticker": "KXNEXTISRAELPM-45JAN01-GEIS",
+      "event": "Who will succeed Netanyahu as Prime Minister of Israel?",
+      "sub": "Gadi Eisenkot",
+      "vol24": 4738.26,
+      "bid": "0.8800",
+      "ask": "0.9450",
+      "prob": 91.2,
+      "url": "https://kalshi.com/markets/kxnextisraelpm-45jan01-geis"
     },
     {
       "ticker": "KXRSA2048-RSAB-27JAN01",
       "event": "Will the RSA-2048 challenge number be factored?",
       "sub": "Before 2027",
-      "vol24": 2593.81,
+      "vol24": 3520.21,
       "bid": "0.0300",
-      "ask": "0.0600",
-      "prob": 4.5,
+      "ask": "0.0400",
+      "prob": 3.5,
       "url": "https://kalshi.com/markets/kxrsa2048-rsab-27jan01"
     },
     {
       "ticker": "KXNEXTOUTSANNET-26NOV29-PSAN",
       "event": "Who will leave office first: S\u00e1nchez or Netanyahu?",
       "sub": "Pedro S\u00e1nchez",
-      "vol24": 2391.73,
-      "bid": "0.1900",
-      "ask": "0.2000",
-      "prob": 19.5,
+      "vol24": 3238.73,
+      "bid": "0.1100",
+      "ask": "0.1600",
+      "prob": 13.5,
       "url": "https://kalshi.com/markets/kxnextoutsannet-26nov29-psan"
-    },
-    {
-      "ticker": "KXNEXTOUTSANNET-26NOV29-BNET",
-      "event": "Who will leave office first: S\u00e1nchez or Netanyahu?",
-      "sub": "Benjamin Netanyahu",
-      "vol24": 1570.21,
-      "bid": "0.8000",
-      "ask": "0.8100",
-      "prob": 80.5,
-      "url": "https://kalshi.com/markets/kxnextoutsannet-26nov29-bnet"
     },
     {
       "ticker": "KXMILLENNIUMALL-40-28JAN01",
       "event": "When will all Millennium Prize Problems be solved?",
       "sub": "Before 2028",
       "vol24": 1235.08,
-      "bid": "0.1000",
-      "ask": "0.1400",
-      "prob": 12.0,
+      "bid": "0.1100",
+      "ask": "0.1500",
+      "prob": 13.0,
       "url": "https://kalshi.com/markets/kxmillenniumall-40-28jan01"
-    },
-    {
-      "ticker": "KXWCCAREERGOALS-KMBAPPE-30",
-      "event": "Kylian Mbappe Total FIFA World Cup Career Goals",
-      "sub": "30+ Goals Scored",
-      "vol24": 1013.61,
-      "bid": "0.4400",
-      "ask": "0.5100",
-      "prob": 47.5,
-      "url": "https://kalshi.com/markets/kxwccareergoals-kmbappe-30"
-    },
-    {
-      "ticker": "KXCOLLATZ-35-28JAN01",
-      "event": "Will the Collatz conjecture be resolved?",
-      "sub": "Before 2028",
-      "vol24": 1005.0,
-      "bid": "0.2800",
-      "ask": "0.3500",
-      "prob": 31.5,
-      "url": "https://kalshi.com/markets/kxcollatz-35-28jan01"
     },
     {
       "ticker": "KXPERFORMBONDSONG-35-OLI",
       "event": "Next James Bond film: Artist performing the James Bond Theme",
       "sub": "Olivia Dean",
-      "vol24": 756.31,
-      "bid": "0.1100",
-      "ask": "0.2000",
-      "prob": 15.5,
+      "vol24": 723.68,
+      "bid": "0.1200",
+      "ask": "0.1800",
+      "prob": 15.0,
       "url": "https://kalshi.com/markets/kxperformbondsong-35-oli"
+    },
+    {
+      "ticker": "KXFACTORP-35-28JAN01",
+      "event": "Will a polynomial-time classical factoring algorithm be found?",
+      "sub": "Before Jan 1, 2028",
+      "vol24": 470.44,
+      "bid": "0.2400",
+      "ask": "0.2700",
+      "prob": 25.5,
+      "url": "https://kalshi.com/markets/kxfactorp-35-28jan01"
+    },
+    {
+      "ticker": "KXJOHNNYDEPP-35-JOH",
+      "event": "Next Pirates of the Caribbean film: Will Johnny Depp be cast?",
+      "sub": "Johnny Depp",
+      "vol24": 222.23,
+      "bid": "0.8000",
+      "ask": "0.8100",
+      "prob": 80.5,
+      "url": "https://kalshi.com/markets/kxjohnnydepp-35-joh"
     }
   ]
 }
