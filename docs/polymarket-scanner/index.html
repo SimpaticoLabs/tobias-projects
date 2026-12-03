@@ -77,6 +77,14 @@
     <a href="https://apify.com/builtbytobias/prediction-market-scanner" style="color:var(--terra-d);font-weight:600" rel="noopener">$2 / 1,000 markets →</a>
   </div>
 
+  <!-- Kalshi cross-market panel (2026-12-03): Kalshi's live API blocks browser CORS, so this reads a published same-origin snapshot (kalshi.json, refreshed by fetch_kalshi.py). -->
+  <div id="kalshi-panel" style="display:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 .8rem">
+    <div style="font-weight:600;font-size:.95rem;margin-bottom:.2rem">⚡ Kalshi · Hottest markets (24h volume)</div>
+    <div id="kalshi-status" style="font-size:.78rem;color:var(--sub);margin-bottom:.4rem"></div>
+    <div id="kalshi-list" style="font-size:.88rem"></div>
+    <div style="font-size:.78rem;color:var(--sub);margin-top:.3rem">Real-money venue. Prices from Kalshi's free public API · not financial advice.</div>
+  </div>
+
   <!-- Notable Movers spotlight (populated by JS) -->
   <div id="movers-spotlight" style="display:none;background:var(--card);border:1px solid var(--terra);border-radius:12px;padding:10px 14px;margin:0 0 .8rem">
     <div style="font-weight:600;font-size:.95rem;margin-bottom:.4rem">📊 Notable Movers (24h)</div>
@@ -350,6 +358,34 @@ $("#new").addEventListener("change", function(){markUse();render();});
 $("#watched").addEventListener("change", function(){markUse();render();});
 $("#refresh").addEventListener("click", function(){markUse();load();});
 load();
+
+// Kalshi panel (2026-12-03): Kalshi's live API blocks browser CORS, so the page reads a
+// published same-origin snapshot (kalshi.json, refreshed by fetch_kalshi.py).
+async function renderKalshi(){
+  var panel = $("#kalshi-panel");
+  var list = $("#kalshi-list");
+  try{
+    var res = await fetch("./kalshi.json", {cache:"no-cache"});
+    if(!res.ok) throw new Error("HTTP "+res.status);
+    var d = await res.json();
+    var ms = d.markets||[];
+    if(!ms.length) throw new Error("empty");
+    panel.style.display="block";
+    list.innerHTML = ms.map(function(m){
+      var p = m.prob==null?"—":Math.round(m.prob)+"%";
+      var spread = (m.bid!=null && m.ask!=null) ? ((parseFloat(m.ask)-parseFloat(m.bid))*100).toFixed(1)+"¢" : "—";
+      return '<div class="mkt" style="cursor:pointer" onclick="window.open(\''+m.url+'\',\'_blank\',\'noopener\')">' +
+        '<div class="prob"><div class="p">'+p+'</div><div class="o">yes</div></div>' +
+        '<div class="q">'+esc(m.event)+'<div class="meta">'+esc(m.sub)+' · $'+fmtNum(m.vol24)+' 24h vol</div></div>' +
+        '<div class="stat"><b>$'+fmtNum(m.vol24)+'</b>24h vol</div>' +
+        '<div class="stat"><b>'+spread+'</b>spread</div></div>';
+    }).join("");
+    $("#kalshi-status").textContent = d.count+" open markets with 24h volume · snapshot "+new Date(d.fetched_at).toLocaleString()+" UTC";
+  }catch(e){
+    panel.style.display="none";
+  }
+}
+renderKalshi();
 </script>
 <script data-goatcounter="https://simpaticolabs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <!-- tobias-footer:start -->
