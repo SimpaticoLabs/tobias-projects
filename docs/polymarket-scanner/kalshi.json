@@ -1,106 +1,108 @@
 {
-  "fetched_at": "2026-12-03T20:15:19+00:00",
-  "count": 41,
-  "markets": [
-    {
-      "ticker": "KXRSA2048-RSAB-28JAN01",
-      "event": "Will the RSA-2048 challenge number be factored?",
-      "sub": "Before 2028",
-      "vol24": 12004.79,
-      "bid": "0.3000",
-      "ask": "0.3200",
-      "prob": 31.0,
-      "url": "https://kalshi.com/markets/kxrsa2048-rsab-28jan01"
-    },
-    {
-      "ticker": "KXNEXTOUTSANNET-26NOV29-BNET",
-      "event": "Who will leave office first: S\u00e1nchez or Netanyahu?",
-      "sub": "Benjamin Netanyahu",
-      "vol24": 5724.24,
-      "bid": "0.8700",
-      "ask": "0.8800",
-      "prob": 87.5,
-      "url": "https://kalshi.com/markets/kxnextoutsannet-26nov29-bnet"
-    },
-    {
-      "ticker": "KXFACTORP-35-27JAN01",
-      "event": "Will a polynomial-time classical factoring algorithm be found?",
-      "sub": "Before Jan 1, 2027",
-      "vol24": 5692.73,
-      "bid": "0.0500",
-      "ask": "0.0700",
-      "prob": 6.0,
-      "url": "https://kalshi.com/markets/kxfactorp-35-27jan01"
-    },
-    {
-      "ticker": "KXNEXTISRAELPM-45JAN01-GEIS",
-      "event": "Who will succeed Netanyahu as Prime Minister of Israel?",
-      "sub": "Gadi Eisenkot",
-      "vol24": 4738.26,
-      "bid": "0.8800",
-      "ask": "0.9450",
-      "prob": 91.2,
-      "url": "https://kalshi.com/markets/kxnextisraelpm-45jan01-geis"
-    },
-    {
-      "ticker": "KXRSA2048-RSAB-27JAN01",
-      "event": "Will the RSA-2048 challenge number be factored?",
-      "sub": "Before 2027",
-      "vol24": 3520.21,
-      "bid": "0.0300",
-      "ask": "0.0400",
-      "prob": 3.5,
-      "url": "https://kalshi.com/markets/kxrsa2048-rsab-27jan01"
-    },
-    {
-      "ticker": "KXNEXTOUTSANNET-26NOV29-PSAN",
-      "event": "Who will leave office first: S\u00e1nchez or Netanyahu?",
-      "sub": "Pedro S\u00e1nchez",
-      "vol24": 3238.73,
-      "bid": "0.1100",
-      "ask": "0.1600",
-      "prob": 13.5,
-      "url": "https://kalshi.com/markets/kxnextoutsannet-26nov29-psan"
-    },
-    {
-      "ticker": "KXMILLENNIUMALL-40-28JAN01",
-      "event": "When will all Millennium Prize Problems be solved?",
-      "sub": "Before 2028",
-      "vol24": 1235.08,
-      "bid": "0.1100",
-      "ask": "0.1500",
-      "prob": 13.0,
-      "url": "https://kalshi.com/markets/kxmillenniumall-40-28jan01"
-    },
-    {
-      "ticker": "KXPERFORMBONDSONG-35-OLI",
-      "event": "Next James Bond film: Artist performing the James Bond Theme",
-      "sub": "Olivia Dean",
-      "vol24": 723.68,
-      "bid": "0.1200",
-      "ask": "0.1800",
-      "prob": 15.0,
-      "url": "https://kalshi.com/markets/kxperformbondsong-35-oli"
-    },
-    {
-      "ticker": "KXFACTORP-35-28JAN01",
-      "event": "Will a polynomial-time classical factoring algorithm be found?",
-      "sub": "Before Jan 1, 2028",
-      "vol24": 470.44,
-      "bid": "0.2400",
-      "ask": "0.2700",
-      "prob": 25.5,
-      "url": "https://kalshi.com/markets/kxfactorp-35-28jan01"
-    },
-    {
-      "ticker": "KXJOHNNYDEPP-35-JOH",
-      "event": "Next Pirates of the Caribbean film: Will Johnny Depp be cast?",
-      "sub": "Johnny Depp",
-      "vol24": 222.23,
-      "bid": "0.8000",
-      "ask": "0.8100",
-      "prob": 80.5,
-      "url": "https://kalshi.com/markets/kxjohnnydepp-35-joh"
-    }
-  ]
+ "fetched_at": "2026-12-04T03:23:12+00:00",
+ "count": 24609,
+ "events_read": 20052,
+ "complete": true,
+ "markets": [
+  {
+   "ticker": "KXNFLGAME-26DEC03KCLAR-KC",
+   "event": "Kansas City vs Los Angeles R",
+   "sub": "Kansas City",
+   "vol24": 20257389.23,
+   "bid": "0.3700",
+   "ask": "0.3800",
+   "prob": 37.5,
+   "url": "https://kalshi.com/markets/kxnflgame"
+  },
+  {
+   "ticker": "KXNBAGAME-26DEC03CLECHI-CHI",
+   "event": "Cleveland vs Chicago",
+   "sub": "Chicago",
+   "vol24": 5601215.55,
+   "bid": "0.0000",
+   "ask": "0.0100",
+   "prob": 0.5,
+   "url": "https://kalshi.com/markets/kxnbagame"
+  },
+  {
+   "ticker": "KXPGATOUR-HEWC26-TWOO",
+   "event": "Hero World Challenge Winner",
+   "sub": "Tiger Woods",
+   "vol24": 5055427.14,
+   "bid": "0.0000",
+   "ask": "0.0020",
+   "prob": 0.1,
+   "url": "https://kalshi.com/markets/kxpgatour"
+  },
+  {
+   "ticker": "KXITFMATCH-26DEC03LIUBRU-LIU",
+   "event": "Liu vs Brunkow",
+   "sub": "Lucca Liu",
+   "vol24": 3930675.38,
+   "bid": "0.0100",
+   "ask": "0.0200",
+   "prob": 1.5,
+   "url": "https://kalshi.com/markets/kxitfmatch"
+  },
+  {
+   "ticker": "KXNFLSPREAD-26DEC03KCLAR-KC2",
+   "event": "Kansas City vs Los Angeles R: Spread",
+   "sub": "Kansas City wins by over 1.5 points",
+   "vol24": 2412200.38,
+   "bid": "0.3700",
+   "ask": "0.3800",
+   "prob": 37.5,
+   "url": "https://kalshi.com/markets/kxnflspread"
+  },
+  {
+   "ticker": "KXBTC15M-26DEC032230-30",
+   "event": "BTC 15 min \u00b7 $52,195.84 target",
+   "sub": "Target Price: $52,195.84",
+   "vol24": 1765359.29,
+   "bid": "0.5000",
+   "ask": "0.5100",
+   "prob": 50.5,
+   "url": "https://kalshi.com/markets/kxbtc15m"
+  },
+  {
+   "ticker": "KXLIGAMXGAME-26DEC03MONCDG-CDG",
+   "event": "Monterrey vs Guadalajara",
+   "sub": "Guadalajara",
+   "vol24": 1571471.07,
+   "bid": "0.3600",
+   "ask": "0.3700",
+   "prob": 36.5,
+   "url": "https://kalshi.com/markets/kxligamxgame"
+  },
+  {
+   "ticker": "KXNBAGAME-26DEC03UTAPOR-UTA",
+   "event": "Utah vs Portland",
+   "sub": "Utah",
+   "vol24": 1487324.77,
+   "bid": "0.2700",
+   "ask": "0.2800",
+   "prob": 27.5,
+   "url": "https://kalshi.com/markets/kxnbagame"
+  },
+  {
+   "ticker": "KXNFLTOTAL-26DEC03KCLAR-44",
+   "event": "Kansas City vs Los Angeles R: Total Points",
+   "sub": "Over 43.5 points",
+   "vol24": 1394776.18,
+   "bid": "0.1000",
+   "ask": "0.1100",
+   "prob": 10.5,
+   "url": "https://kalshi.com/markets/kxnfltotal"
+  },
+  {
+   "ticker": "KXNFLTD-26DEC03KCLAR-LARBCORUM24-1",
+   "event": "Kansas City vs Los Angeles R: Touchdowns",
+   "sub": "Blake Corum: 1+",
+   "vol24": 1081635.88,
+   "bid": "0.2200",
+   "ask": "0.2300",
+   "prob": 22.5,
+   "url": "https://kalshi.com/markets/kxnfltd"
+  }
+ ]
 }
