@@ -240,7 +240,7 @@ async function refresh() {
 (function(){var used=false;document.addEventListener("click",function(e){
   var a=e.target.closest&&e.target.closest("a");
   if(used||!a||String(a.href).indexOf("federalregister.gov/documents/")<0)return;used=true;
-  try{window.goatcounter&&window.goatcounter.count({path:"govcon-used",title:"govcon change digest used",event:true})}catch(x){}
+  try{window.goatcounter&&window.goatcounter.count({path:"govcon-used",title:"govcon change digest used",event:true,referrer:(new URLSearchParams(location.search).get("ref")||document.referrer)})}catch(x){}
 });})();
 </script>
 <script data-goatcounter="https://simpaticolabs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
