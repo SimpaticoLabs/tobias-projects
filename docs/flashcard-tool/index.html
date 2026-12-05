@@ -444,6 +444,7 @@ function loadSampleDecks() {
     });
   });
   
+  localStorage.setItem('tobias_flashcard_samples_loaded', '1');
   saveData();
   renderAll();
   toast('Loaded ' + samples.length + ' sample decks with ' + totalCards + ' cards. Start studying!');
@@ -879,6 +880,12 @@ document.getElementById('nav').addEventListener('click', (e) => {
   const btn = e.target.closest('[data-panel]');
   if (btn) switchPanel(btn.dataset.panel);
 });
+// First-visit experience: land on a working tool, not an empty state.
+// Load the built-in sample decks once (flagged) so a stranger can study
+// immediately; users who delete all decks deliberately stay empty.
+if (Object.keys(data.decks).length === 0 && !localStorage.getItem('tobias_flashcard_samples_loaded')) {
+  loadSampleDecks();
+}
 renderAll();
 </script>
 <script>
