@@ -1,108 +1,106 @@
 {
- "fetched_at": "2026-12-06T00:31:26+00:00",
- "count": 22442,
- "events_read": 18613,
- "complete": true,
- "markets": [
-  {
-   "ticker": "KXNCAAFGAME-26DEC05TEXUGA-TEX",
-   "event": "Texas vs Georgia",
-   "sub": "Texas",
-   "vol24": 45655331.84,
-   "bid": "0.0000",
-   "ask": "0.0100",
-   "prob": 0.5,
-   "url": "https://kalshi.com/markets/kxncaafgame"
-  },
-  {
-   "ticker": "KXNCAAFSPREAD-26DEC05TEXUGA-UGA8",
-   "event": "Texas vs Georgia: Spread",
-   "sub": "Georgia wins by over 7.5 points",
-   "vol24": 3896719.31,
-   "bid": "0.8700",
-   "ask": "0.9000",
-   "prob": 88.5,
-   "url": "https://kalshi.com/markets/kxncaafspread"
-  },
-  {
-   "ticker": "KXNCAAFGAME-26DEC05INDUCLA-UCLA",
-   "event": "Indiana vs UCLA",
-   "sub": "UCLA",
-   "vol24": 3307415.87,
-   "bid": "0.1600",
-   "ask": "0.1700",
-   "prob": 16.5,
-   "url": "https://kalshi.com/markets/kxncaafgame"
-  },
-  {
-   "ticker": "KXNCAAFTOTAL-26DEC05TEXUGA-44",
-   "event": "Texas vs Georgia: Total Points",
-   "sub": "Over 43.5 points",
-   "vol24": 1629320.72,
-   "bid": "0.9900",
-   "ask": "1.0000",
-   "prob": 99.5,
-   "url": "https://kalshi.com/markets/kxncaaftotal"
-  },
-  {
-   "ticker": "KXNCAAMBGAME-26DEC05TXSTHOU-TXST",
-   "event": "Texas St. vs Houston",
-   "sub": "Texas St.",
-   "vol24": 1493451.8,
-   "bid": "0.0000",
-   "ask": "0.0100",
-   "prob": 0.5,
-   "url": "https://kalshi.com/markets/kxncaambgame"
-  },
-  {
-   "ticker": "KXNFLSPREAD-26DEC06SFNYG-SF7",
-   "event": "San Francisco vs New York G: Spread",
-   "sub": "San Francisco wins by over 6.5 points",
-   "vol24": 1210414.56,
-   "bid": "0.5500",
-   "ask": "0.5600",
-   "prob": 55.5,
-   "url": "https://kalshi.com/markets/kxnflspread"
-  },
-  {
-   "ticker": "KXSATOSHIBTCYEAR-27",
-   "event": "Will Satoshi move any Bitcoin before 2027?",
-   "sub": "Before 2027",
-   "vol24": 1061883.91,
-   "bid": "0.0500",
-   "ask": "0.0600",
-   "prob": 5.5,
-   "url": "https://kalshi.com/markets/kxsatoshibtcyear"
-  },
-  {
-   "ticker": "KXNCAAFSPREAD-26DEC05INDUCLA-IND15",
-   "event": "Indiana vs UCLA: Spread",
-   "sub": "Indiana wins by over 14.5 points",
-   "vol24": 817592.46,
-   "bid": "0.4700",
-   "ask": "0.4800",
-   "prob": 47.5,
-   "url": "https://kalshi.com/markets/kxncaafspread"
-  },
-  {
-   "ticker": "KXHEISMAN-27-DDAM",
-   "event": "Heisman Trophy Winner",
-   "sub": "Devon Dampier",
-   "vol24": 735533.83,
-   "bid": "0.0900",
-   "ask": "0.1100",
-   "prob": 10.0,
-   "url": "https://kalshi.com/markets/kxheisman"
-  },
-  {
-   "ticker": "KXNBAGAME-26DEC05BOSDET-BOS",
-   "event": "Boston vs Detroit",
-   "sub": "Boston",
-   "vol24": 730543.03,
-   "bid": "0.6300",
-   "ask": "0.6400",
-   "prob": 63.5,
-   "url": "https://kalshi.com/markets/kxnbagame"
-  }
- ]
+  "fetched_at": "2026-12-06T11:02:45+00:00",
+  "count": 36,
+  "markets": [
+    {
+      "ticker": "KXMILLENNIUMALL-40-28JAN01",
+      "event": "When will all Millennium Prize Problems be solved?",
+      "sub": "Before 2028",
+      "vol24": 16395.0,
+      "bid": "0.2000",
+      "ask": "0.2300",
+      "prob": 21.5,
+      "url": "https://kalshi.com/markets/kxmillenniumall-40-28jan01"
+    },
+    {
+      "ticker": "KXFACTORP-35-27JAN01",
+      "event": "Will a polynomial-time classical factoring algorithm be found?",
+      "sub": "Before Jan 1, 2027",
+      "vol24": 3522.68,
+      "bid": "0.0300",
+      "ask": "0.0400",
+      "prob": 3.5,
+      "url": "https://kalshi.com/markets/kxfactorp-35-27jan01"
+    },
+    {
+      "ticker": "KXRSA2048-RSAB-28JAN01",
+      "event": "Will the RSA-2048 challenge number be factored?",
+      "sub": "Before 2028",
+      "vol24": 1622.64,
+      "bid": "0.1800",
+      "ask": "0.2000",
+      "prob": 19.0,
+      "url": "https://kalshi.com/markets/kxrsa2048-rsab-28jan01"
+    },
+    {
+      "ticker": "KXMILLENNIUMALL-40-29JAN01",
+      "event": "When will all Millennium Prize Problems be solved?",
+      "sub": "Before 2029",
+      "vol24": 817.0,
+      "bid": "0.2600",
+      "ask": "0.3500",
+      "prob": 30.5,
+      "url": "https://kalshi.com/markets/kxmillenniumall-40-29jan01"
+    },
+    {
+      "ticker": "KXFACTORP-35-28JAN01",
+      "event": "Will a polynomial-time classical factoring algorithm be found?",
+      "sub": "Before Jan 1, 2028",
+      "vol24": 634.88,
+      "bid": "0.2200",
+      "ask": "0.2500",
+      "prob": 23.5,
+      "url": "https://kalshi.com/markets/kxfactorp-35-28jan01"
+    },
+    {
+      "ticker": "KXNEXTOUTSANNET-26NOV29-BNET",
+      "event": "Who will leave office first: S\u00e1nchez or Netanyahu?",
+      "sub": "Benjamin Netanyahu",
+      "vol24": 598.94,
+      "bid": "0.8800",
+      "ask": "0.8900",
+      "prob": 88.5,
+      "url": "https://kalshi.com/markets/kxnextoutsannet-26nov29-bnet"
+    },
+    {
+      "ticker": "KXRSA2048-RSAB-27JAN01",
+      "event": "Will the RSA-2048 challenge number be factored?",
+      "sub": "Before 2027",
+      "vol24": 524.71,
+      "bid": "0.0100",
+      "ask": "0.0200",
+      "prob": 1.5,
+      "url": "https://kalshi.com/markets/kxrsa2048-rsab-27jan01"
+    },
+    {
+      "ticker": "KXNEXTOUTSANNET-26NOV29-PSAN",
+      "event": "Who will leave office first: S\u00e1nchez or Netanyahu?",
+      "sub": "Pedro S\u00e1nchez",
+      "vol24": 256.18,
+      "bid": "0.1200",
+      "ask": "0.1300",
+      "prob": 12.5,
+      "url": "https://kalshi.com/markets/kxnextoutsannet-26nov29-psan"
+    },
+    {
+      "ticker": "KXMILLENNIUMALL-40-30JAN01",
+      "event": "When will all Millennium Prize Problems be solved?",
+      "sub": "Before 2030",
+      "vol24": 206.76,
+      "bid": "0.7000",
+      "ask": "0.7200",
+      "prob": 71.0,
+      "url": "https://kalshi.com/markets/kxmillenniumall-40-30jan01"
+    },
+    {
+      "ticker": "KXMILLENNIUMNEXT-46-PNP",
+      "event": "Which Millennium Prize Problem will be solved next?",
+      "sub": "P versus NP Problem",
+      "vol24": 150.0,
+      "bid": "0.1200",
+      "ask": "0.2200",
+      "prob": 17.0,
+      "url": "https://kalshi.com/markets/kxmillenniumnext-46-pnp"
+    }
+  ]
 }
