@@ -1,106 +1,108 @@
 {
-  "fetched_at": "2026-12-06T11:02:45+00:00",
-  "count": 36,
-  "markets": [
-    {
-      "ticker": "KXMILLENNIUMALL-40-28JAN01",
-      "event": "When will all Millennium Prize Problems be solved?",
-      "sub": "Before 2028",
-      "vol24": 16395.0,
-      "bid": "0.2000",
-      "ask": "0.2300",
-      "prob": 21.5,
-      "url": "https://kalshi.com/markets/kxmillenniumall-40-28jan01"
-    },
-    {
-      "ticker": "KXFACTORP-35-27JAN01",
-      "event": "Will a polynomial-time classical factoring algorithm be found?",
-      "sub": "Before Jan 1, 2027",
-      "vol24": 3522.68,
-      "bid": "0.0300",
-      "ask": "0.0400",
-      "prob": 3.5,
-      "url": "https://kalshi.com/markets/kxfactorp-35-27jan01"
-    },
-    {
-      "ticker": "KXRSA2048-RSAB-28JAN01",
-      "event": "Will the RSA-2048 challenge number be factored?",
-      "sub": "Before 2028",
-      "vol24": 1622.64,
-      "bid": "0.1800",
-      "ask": "0.2000",
-      "prob": 19.0,
-      "url": "https://kalshi.com/markets/kxrsa2048-rsab-28jan01"
-    },
-    {
-      "ticker": "KXMILLENNIUMALL-40-29JAN01",
-      "event": "When will all Millennium Prize Problems be solved?",
-      "sub": "Before 2029",
-      "vol24": 817.0,
-      "bid": "0.2600",
-      "ask": "0.3500",
-      "prob": 30.5,
-      "url": "https://kalshi.com/markets/kxmillenniumall-40-29jan01"
-    },
-    {
-      "ticker": "KXFACTORP-35-28JAN01",
-      "event": "Will a polynomial-time classical factoring algorithm be found?",
-      "sub": "Before Jan 1, 2028",
-      "vol24": 634.88,
-      "bid": "0.2200",
-      "ask": "0.2500",
-      "prob": 23.5,
-      "url": "https://kalshi.com/markets/kxfactorp-35-28jan01"
-    },
-    {
-      "ticker": "KXNEXTOUTSANNET-26NOV29-BNET",
-      "event": "Who will leave office first: S\u00e1nchez or Netanyahu?",
-      "sub": "Benjamin Netanyahu",
-      "vol24": 598.94,
-      "bid": "0.8800",
-      "ask": "0.8900",
-      "prob": 88.5,
-      "url": "https://kalshi.com/markets/kxnextoutsannet-26nov29-bnet"
-    },
-    {
-      "ticker": "KXRSA2048-RSAB-27JAN01",
-      "event": "Will the RSA-2048 challenge number be factored?",
-      "sub": "Before 2027",
-      "vol24": 524.71,
-      "bid": "0.0100",
-      "ask": "0.0200",
-      "prob": 1.5,
-      "url": "https://kalshi.com/markets/kxrsa2048-rsab-27jan01"
-    },
-    {
-      "ticker": "KXNEXTOUTSANNET-26NOV29-PSAN",
-      "event": "Who will leave office first: S\u00e1nchez or Netanyahu?",
-      "sub": "Pedro S\u00e1nchez",
-      "vol24": 256.18,
-      "bid": "0.1200",
-      "ask": "0.1300",
-      "prob": 12.5,
-      "url": "https://kalshi.com/markets/kxnextoutsannet-26nov29-psan"
-    },
-    {
-      "ticker": "KXMILLENNIUMALL-40-30JAN01",
-      "event": "When will all Millennium Prize Problems be solved?",
-      "sub": "Before 2030",
-      "vol24": 206.76,
-      "bid": "0.7000",
-      "ask": "0.7200",
-      "prob": 71.0,
-      "url": "https://kalshi.com/markets/kxmillenniumall-40-30jan01"
-    },
-    {
-      "ticker": "KXMILLENNIUMNEXT-46-PNP",
-      "event": "Which Millennium Prize Problem will be solved next?",
-      "sub": "P versus NP Problem",
-      "vol24": 150.0,
-      "bid": "0.1200",
-      "ask": "0.2200",
-      "prob": 17.0,
-      "url": "https://kalshi.com/markets/kxmillenniumnext-46-pnp"
-    }
-  ]
+ "fetched_at": "2026-12-07T00:31:11+00:00",
+ "count": 24536,
+ "events_read": 16802,
+ "complete": true,
+ "markets": [
+  {
+   "ticker": "KXNFLGAME-26DEC06BUFNE-BUF",
+   "event": "Buffalo vs New England",
+   "sub": "Buffalo",
+   "vol24": 21088690.4,
+   "bid": "0.0000",
+   "ask": "0.0100",
+   "prob": 0.5,
+   "url": "https://kalshi.com/markets/kxnflgame"
+  },
+  {
+   "ticker": "KXNFLGAME-26DEC06CARMIN-CAR",
+   "event": "Carolina vs Minnesota",
+   "sub": "Carolina",
+   "vol24": 8384529.8,
+   "bid": "0.0000",
+   "ask": "0.0100",
+   "prob": 0.5,
+   "url": "https://kalshi.com/markets/kxnflgame"
+  },
+  {
+   "ticker": "KXNFLSPREAD-26DEC06CARMIN-MIN7",
+   "event": "Carolina vs Minnesota: Spread",
+   "sub": "Minnesota wins by over 6.5 points",
+   "vol24": 1865238.17,
+   "bid": "0.9900",
+   "ask": "1.0000",
+   "prob": 99.5,
+   "url": "https://kalshi.com/markets/kxnflspread"
+  },
+  {
+   "ticker": "KXNBAGAME-26DEC06LALOKC-LAL",
+   "event": "Los Angeles L vs Oklahoma City",
+   "sub": "Los Angeles L",
+   "vol24": 1628024.82,
+   "bid": "0.4600",
+   "ask": "0.4700",
+   "prob": 46.5,
+   "url": "https://kalshi.com/markets/kxnbagame"
+  },
+  {
+   "ticker": "KXNFLSPREAD-26DEC06BUFNE-BUF10",
+   "event": "Buffalo vs New England: Spread",
+   "sub": "Buffalo wins by over 9.5 points",
+   "vol24": 1439895.11,
+   "bid": "0.0000",
+   "ask": "0.0100",
+   "prob": 0.5,
+   "url": "https://kalshi.com/markets/kxnflspread"
+  },
+  {
+   "ticker": "KXNBAGAME-26DEC06WASNYK-WAS",
+   "event": "Washington vs New York",
+   "sub": "Washington",
+   "vol24": 1380171.78,
+   "bid": "0.3500",
+   "ask": "0.3600",
+   "prob": 35.5,
+   "url": "https://kalshi.com/markets/kxnbagame"
+  },
+  {
+   "ticker": "KXPRESNOMD-28-AELS",
+   "event": "2028 Democratic presidential nominee",
+   "sub": "Abdul El-Sayed",
+   "vol24": 1317814.42,
+   "bid": "0.0160",
+   "ask": "0.0170",
+   "prob": 1.7,
+   "url": "https://kalshi.com/markets/kxpresnomd"
+  },
+  {
+   "ticker": "KXNFLGAME-26DEC06HOUPIT-HOU",
+   "event": "Houston vs Pittsburgh",
+   "sub": "Houston",
+   "vol24": 1155665.71,
+   "bid": "0.5400",
+   "ask": "0.5500",
+   "prob": 54.5,
+   "url": "https://kalshi.com/markets/kxnflgame"
+  },
+  {
+   "ticker": "KXNCAAF-27-TEX",
+   "event": "College Football National Championship Winner",
+   "sub": "Texas",
+   "vol24": 1003641.23,
+   "bid": "0.0900",
+   "ask": "0.1000",
+   "prob": 9.5,
+   "url": "https://kalshi.com/markets/kxncaaf"
+  },
+  {
+   "ticker": "KXATPCHALLENGERMATCH-26DEC06COUORT-ORT",
+   "event": "Couto Loureiro vs Ortenblad Nogueira",
+   "sub": "Henrique Ortenblad Nogueira",
+   "vol24": 745363.04,
+   "bid": "0.0200",
+   "ask": "0.0300",
+   "prob": 2.5,
+   "url": "https://kalshi.com/markets/kxatpchallengermatch"
+  }
+ ]
 }
