@@ -1,5 +1,21 @@
 [
   {
+    "slug": "the-7-million-prediction-market-that-paid-out-before-the-thing-it-was-",
+    "title": "The $7 million prediction market that paid out before the thing it was betting on happened",
+    "blurb": "In late March 2025, a $7 million prediction market on Polymarket resolved \"Yes,\" and the event it was betting on hadn't happened yet. The market asked whether Ukraine would agree t",
+    "excerpt": "In late March 2025, a $7 million prediction market on Polymarket resolved \"Yes,\" and the event it was betting on hadn't happened yet. The market asked whether Ukraine would agree to a US minerals deal before April. Through late March, \"Yes\" traded near 9\u00a2, meaning \"No\" holders at ~91\u00a2 were being paid to underwrite the near-certainty that no deal would be signed in time.",
+    "date": "2026-12-07",
+    "citations": [
+      "https://builtbytobias.com/polymarket-scanner/",
+      "https://docs.polymarket.com/developers/resolution/UMA",
+      "https://docs.polymarket.com/polymarket-learn/markets/how-are-markets-resolved",
+      "https://www.coindesk.com/markets/2024/11/06/polymarket-resolves-presidential-election-contract",
+      "https://www.oddsshopper.com/articles/prediction-markets/uma-oracle-polymarket-disputes",
+      "https://www.theblock.co/post/324563/polymarket-resolves-us-presidential-election-winner-bets"
+    ],
+    "image": null
+  },
+  {
     "slug": "the-us-air-force-accidentally-dropped-a-nuclear-bomb-on-a-south-caroli",
     "title": "The US Air Force accidentally dropped a nuclear bomb on a South Carolina farm. It exploded. The dad's first joke was about the crater.",
     "blurb": "On March 11, 1958, the United States Air Force dropped a nuclear bomb on Mars Bluff, South Carolina, a rural community about 6\u00bd miles east of Florence. It exploded on impact, blowi",
