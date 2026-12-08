@@ -71,14 +71,6 @@
     <span>📦 Need this data in your app? <a href="https://apify.com/builtbytobias/prediction-market-scanner" style="color:var(--terra-d);font-weight:600" rel="noopener">Paid API, $2 / 1,000 markets →</a></span>
   </div>
 
-  <!-- Kalshi cross-market panel (2026-12-03): Kalshi's live API blocks browser CORS, so this reads a published same-origin snapshot (kalshi.json, refreshed by fetch_kalshi.py). -->
-  <div id="kalshi-panel" style="display:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 .8rem">
-    <div style="font-weight:600;font-size:.95rem;margin-bottom:.2rem">⚡ Kalshi · Hottest markets (24h volume)</div>
-    <div id="kalshi-status" style="font-size:.78rem;color:var(--sub);margin-bottom:.4rem"></div>
-    <div id="kalshi-list" style="font-size:.88rem"></div>
-    <div style="font-size:.78rem;color:var(--sub);margin-top:.3rem">Real-money venue. Prices from Kalshi's free public API · not financial advice.</div>
-  </div>
-
   <!-- Notable Movers spotlight (populated by JS) -->
   <div id="movers-spotlight" style="display:none;background:var(--card);border:1px solid var(--terra);border-radius:12px;padding:10px 14px;margin:0 0 .8rem">
     <div style="font-weight:600;font-size:.95rem;margin-bottom:.4rem">📊 Notable Movers (24h)</div>
@@ -126,6 +118,14 @@
   </div>
 
   <div id="list"></div>
+
+  <!-- Kalshi cross-market panel (2026-12-03): Kalshi's live API blocks browser CORS, so this reads a published same-origin snapshot (kalshi.json, refreshed by fetch_kalshi.py). Moved below the results 2026-12-08 so search + results come first. -->
+  <div id="kalshi-panel" style="display:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:1rem 0 .8rem">
+    <div style="font-weight:600;font-size:.95rem;margin-bottom:.2rem">⚡ Kalshi · Hottest markets (24h volume)</div>
+    <div id="kalshi-status" style="font-size:.78rem;color:var(--sub);margin-bottom:.4rem"></div>
+    <div id="kalshi-list" style="font-size:.88rem"></div>
+    <div style="font-size:.78rem;color:var(--sub);margin-top:.3rem">Real-money venue. Prices from Kalshi's free public API · not financial advice.</div>
+  </div>
 
   <section class="tobias-notify" style="max-width:520px;margin:1.6rem auto;padding:1.15rem 1.3rem;border:1px solid rgba(184,86,47,.35);border-radius:14px;text-align:center;font-family:-apple-system,Segoe UI,system-ui,sans-serif">
     <div style="font-weight:600;font-size:1.05rem;margin-bottom:.35rem">Get the next free tool</div>
