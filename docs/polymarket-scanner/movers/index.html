@@ -63,7 +63,7 @@
   <!-- Paid data product cross-link (the only payment surface: Apify Actor) -->
   <div style="background:var(--card);border-left:4px solid var(--terra);padding:10px 14px;border-radius:8px;margin:0 0 1rem;font-size:.92rem;color:var(--ink)">
     📦 <strong>Want the data behind these moves?</strong> The full Polymarket + Manifold feed, with cross-venue spreads, is available as a paid API:
-    <a href="https://apify.com/builtbytobias/prediction-market-scanner" style="color:var(--terra-d);font-weight:600" rel="noopener">$2 / 1,000 markets →</a>
+    <a href="https://apify.com/builtbytobias/prediction-market-scanner" data-goatcounter-click="pay-apify-movers" data-goatcounter-title="Apify link from Market Movers" style="color:var(--terra-d);font-weight:600" rel="noopener">$2 / 1,000 markets →</a>
   </div>
 
   <div id="status">Loading mover data…</div>
@@ -261,7 +261,7 @@ load();
 var _used=false;
 function markUse(){
   if(_used) return; _used=true;
-  try{window.goatcounter&&window.goatcounter.count({path:"scanner/movers-used",title:"market movers used",event:true})}catch(e){}
+  try{window.goatcounter&&window.goatcounter.count({path:"movers-used",title:"market movers used",event:true})}catch(e){}
 }
 document.getElementById("q").addEventListener("input", markUse);
 document.getElementById("dir-filter").addEventListener("change", markUse);
