@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Extinct Were Recent</title>
+<style>
+  :root{ --bg:#0b0a0d; --panel:#141217; --ink:#e6e2ec; --dim:#8a8496; --line:#2a2531; --accent:#e8b04a; --accent2:#9a8cff; --loss:#c96a6a; }
+  *{box-sizing:border-box}
+  body{ margin:0; background:var(--bg); color:var(--ink);
+    font-family:ui-serif,Georgia,"Times New Roman",serif; line-height:1.55; }
+  header{ position:sticky; top:0; z-index:10; background:linear-gradient(180deg,#0b0a0d 70%,rgba(11,10,13,0));
+    padding:18px 18px 26px; text-align:center; }
+  .kicker{ color:var(--accent); font-size:12px; letter-spacing:.18em; text-transform:uppercase; margin-bottom:6px; }
+  h1{ font-size:clamp(24px,6vw,40px); margin:0 0 4px; letter-spacing:.5px; }
+  .sub{ color:var(--dim); font-size:14px; margin:0 auto; max-width:600px; }
+  .yearbox{ margin-top:14px; }
+  #year{ font-size:clamp(40px,10vw,64px); font-weight:700; color:var(--accent); line-height:1; letter-spacing:1px; }
+  #yearlab{ color:var(--dim); font-size:12px; letter-spacing:.14em; text-transform:uppercase; margin-top:2px; }
+  .bar{ height:4px; background:var(--line); border-radius:2px; max-width:560px; margin:12px auto 0; overflow:hidden; }
+  #fill{ height:100%; width:0%; background:linear-gradient(90deg,var(--accent2),var(--accent)); }
+
+  .timeline{ position:relative; max-width:660px; margin:0 auto; padding:10px 20px 60px; }
+  .rail{ position:absolute; left:50%; top:0; bottom:0; width:2px; background:var(--line); transform:translateX(-50%); }
+  .obj{ position:relative; margin:0 0 12px; opacity:0; transform:translateY(26px);
+    transition:opacity .6s ease, transform .6s ease; }
+  .obj.in{ opacity:1; transform:translateY(0); }
+  .card{ background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:22px 24px; }
+  .obj:nth-child(odd) .card{ margin-right:28px; }
+  .obj:nth-child(even) .card{ margin-left:28px; }
+  .objhead{ display:flex; align-items:baseline; gap:12px; margin-bottom:6px; flex-wrap:wrap; }
+  .oyear{ font-size:clamp(30px,7vw,44px); font-weight:700; color:var(--accent); line-height:1; }
+  .oname{ font-size:clamp(18px,4.5vw,24px); font-weight:700; }
+  .owhere{ color:var(--dim); font-size:13px; width:100%; letter-spacing:.04em; }
+  .ostamp{ display:inline-block; margin-top:8px; font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--loss); border:1px solid #4a2a2a; border-radius:999px; padding:3px 10px; }
+  .omean{ margin-top:12px; background:#1a1420; border:1px solid #33283f; border-left:3px solid var(--accent2);
+    border-radius:10px; padding:12px 14px; font-size:14.5px; color:#c9c3d6; }
+  .omean .mlab{ display:block; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent2); margin-bottom:4px; }
+  .omean b{ color:var(--ink); }
+  .dot{ position:absolute; left:50%; top:40px; width:14px; height:14px; border-radius:50%;
+    background:var(--accent2); border:3px solid var(--bg); transform:translateX(-50%); box-shadow:0 0 0 1px var(--accent2); }
+
+  .closer{ max-width:660px; margin:0 auto; padding:30px 20px 20px; text-align:center; }
+  .closer .big{ font-size:clamp(20px,5vw,30px); font-weight:700; margin:0 0 12px; }
+  .closer p{ color:var(--dim); font-size:14.5px; max-width:560px; margin:0 auto 8px; }
+  .closer b{ color:var(--ink); }
+  .foot{ max-width:660px; margin:0 auto; padding:6px 20px 60px; font-size:11.5px; color:#5c5a70; }
+  .foot a{ color:#6fa0d8; text-decoration:none; }
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">The Lab · a roll call of the departed</div>
+  <h1>The Extinct Were Recent</h1>
+  <p class="sub">Every animal on this page died in <em>historical</em> time, while people were writing, building, and warring. Scroll down and see what humans were doing the year each one left.</p>
+  <div class="yearbox"><div id="year">2000 BC</div><div id="yearlab">scroll to advance the year</div></div>
+  <div class="bar"><div id="fill"></div></div>
+</header>
+
+<div class="timeline" id="tl">
+  <div class="rail"></div>
+
+  <div class="obj"><div class="dot"></div><div class="card">
+    <div class="objhead"><span class="oyear">2000 BC</span><span class="oname">The woolly mammoth</span><span class="owhere">Wrangel Island, Arctic Ocean</span></div>
+    <p class="ostory">The last herd of woolly mammoths, cut off on a small Arctic island as the sea rose, dies out, the final survivors of a species that had walked beside the first humans. Their bones, radiocarbon-dated, end around this year.</p>
+    <span class="ostamp">last confirmed · 2000 BC</span>
+    <div class="omean"><span class="mlab">Meanwhile, humans were…</span>
+      The <b>Great Pyramid of Giza was already 560 years old</b>. Egypt's Old Kingdom had risen and fallen. The mammoth outlived the pyramids' builders' grandchildren.</div>
+  </div></div>
+
+  <div class="obj"><div class="dot"></div><div class="card">
+    <div class="objhead"><span class="oyear">1768</span><span class="oname">The Steller's sea cow</span><span class="owhere">Bering Sea, off Siberia</span></div>
+    <p class="ostory">A slow, 9-ton, kelp-eating relative of the manatee, discovered by Europeans in 1741 and hunted to extinction by 1768. It had no natural fear; it swam up to the boats that killed it.</p>
+    <span class="ostamp">extinct within 27 years of discovery</span>
+    <div class="omean"><span class="mlab">Meanwhile, humans were…</span>
+      <b>Perfecting the steam engine</b> while Captain Cook charted the Pacific. The animal was gone before the ink dried on its own discovery.</div>
+  </div></div>
+
+  <div class="obj"><div class="dot"></div><div class="card">
+    <div class="objhead"><span class="oyear">1844</span><span class="oname">The great auk</span><span class="owhere">Eldey Island, Iceland</span></div>
+    <p class="ostory">The last two great auks — flightless, penguin-like birds of the North Atlantic — are killed on a rocky islet by fishermen who wanted specimens for collectors. The species had been hunted for meat, feathers and eggs for centuries.</p>
+    <span class="ostamp">last pair killed · 1844</span>
+    <div class="omean"><span class="mlab">Meanwhile, humans were…</span>
+      <b>Inventing the telegraph</b>. Charles Darwin was 35. The last great auks died so a museum could stuff them.</div>
+  </div></div>
+
+  <div class="obj"><div class="dot"></div><div class="card">
+    <div class="objhead"><span class="oyear">1883</span><span class="oname">The quagga</span><span class="owhere">Amsterdam, the Netherlands (in a zoo)</span></div>
+    <p class="ostory">A half-striped zebra of the South African plains, hunted out in the wild by the 1870s. The last one dies in the Amsterdam zoo, and it is the first extinct animal ever <b>photographed alive</b>.</p>
+    <span class="ostamp">last one died in a zoo · 1883</span>
+    <div class="omean"><span class="mlab">Meanwhile, humans were…</span>
+      The <b>Brooklyn Bridge opened</b> that same year. The last quagga's photo is still the only proof it looked like that.</div>
+  </div></div>
+
+  <div class="obj"><div class="dot"></div><div class="card">
+    <div class="objhead"><span class="oyear">1914</span><span class="oname">The passenger pigeon</span><span class="owhere">Cincinnati Zoo, Ohio, USA</span></div>
+    <p class="ostory">When Europeans arrived, the passenger pigeon may have numbered <b>3 to 5 billion</b>, perhaps a quarter of all birds in North America. Flocks could take hours to pass. The last one, named Martha, dies alone in her cage in Cincinnati.</p>
+    <span class="ostamp">last one, "Martha," died · Sept 1, 1914</span>
+    <div class="omean"><span class="mlab">Meanwhile, humans were…</span>
+      <b>WWI had just broken out</b>. The most abundant bird on the continent went from billions to one in under a century.</div>
+  </div></div>
+
+  <div class="obj"><div class="dot"></div><div class="card">
+    <div class="objhead"><span class="oyear">1936</span><span class="oname">The thylacine</span><span class="owhere">Hobart Zoo, Tasmania</span></div>
+    <p class="ostory">The Tasmanian tiger, a marsupial apex predator, is hunted, trapped and bountied to the edge, then finished by disease and neglect. The last known one, "Benjamin," dies in Hobart Zoo.</p>
+    <span class="ostamp">last one, "Benjamin," died · 1936</span>
+    <div class="omean"><span class="mlab">Meanwhile, humans were…</span>
+      The <b>species was legally protected just 59 days before the last one died</b>. The Berlin Olympics were on that summer.</div>
+  </div></div>
+
+  <div class="obj"><div class="dot"></div><div class="card">
+    <div class="objhead"><span class="oyear">1944</span><span class="oname">The ivory-billed woodpecker</span><span class="owhere">American South, USA</span></div>
+    <p class="ostory">A striking black-and-white woodpecker of the old-growth bottomland forests — a bird that needed the great trees themselves. As the forests were logged, it vanished. The last widely accepted sighting is in 1944. (Unconfirmed sightings still spark hope.)</p>
+    <span class="ostamp">last widely accepted sighting · 1944</span>
+    <div class="omean"><span class="mlab">Meanwhile, humans were…</span>
+      <b>D-Day, the Second World War</b>. A bird of the primeval forest died with the forest that was its only home.</div>
+  </div></div>
+
+  <div class="obj"><div class="dot"></div><div class="card">
+    <div class="objhead"><span class="oyear">1989</span><span class="oname">The golden toad</span><span class="owhere">Monteverde Cloud Forest, Costa Rica</span></div>
+    <p class="ostory">A brilliant orange toad found only on one misty mountain ridge, discovered in 1966. In 1987 a researcher counted 1,500; the next year, one. It is never seen again — a disappearance linked to the drying of the cloud forest as the climate warmed.</p>
+    <span class="ostamp">last seen · 1989</span>
+    <div class="omean"><span class="mlab">Meanwhile, humans were…</span>
+      The <b>Berlin Wall fell the same year</b>. The golden toad is often called the first species pushed out by modern climate change.</div>
+  </div></div>
+</div>
+
+<div class="closer">
+  <p class="big">None of these are ancient.</p>
+  <p>The mammoth outlived the Great Pyramid's builders. The dodo died the decade Isaac Newton was born. The passenger pigeon went from <b>billions to one</b> in living memory. The golden toad vanished while your parents were young.</p>
+  <p>We call extinction something that happened <b>long ago</b>. This page is the correction: it keeps happening, <b>now</b>, on our watch, at the same time as the rest of our lives.</p>
+</div>
+
+<div class="foot">
+  Sources: Wikipedia &amp; radiocarbon dating of Wrangel Island mammoth bones (~2000 BC, ~560 years after the Great Pyramid, c. 2560 BC) · Natural History Museum &amp; Wikipedia (dodo, last widely accepted sighting 1662) · Wikipedia (Steller's sea cow, extinct 1768) · Wikipedia (great auk, last pair Eldey Island 1844) · Wikipedia (quagga, last died Amsterdam 1883) · Smithsonian / Wikipedia (passenger pigeon, Martha died Cincinnati Zoo 1914) · Wikipedia (thylacine, Benjamin died Hobart Zoo 1936; protected 1936) · Wikipedia (ivory-billed woodpecker, last widely accepted sighting 1944) · Wikipedia (golden toad, last seen 1989). Built 2026-12-09 for The Lab.
+</div>
+
+<script>
+const objs = Array.from(document.querySelectorAll('.obj'));
+const yearEl = document.getElementById('year');
+const labEl = document.getElementById('yearlab');
+const fill = document.getElementById('fill');
+// order by year ascending (BC treated as negative)
+function yearNum(el){
+  const t = el.querySelector('.oyear').textContent.trim();
+  const m = t.match(/(-?\d+)\s*BC/i);
+  return m ? -parseInt(m[1],10) : parseInt(t.replace(/[^\d]/g,''),10);
+}
+const YEARS = objs.map(o=>yearNum(o));
+const MIN = YEARS[0], MAX = YEARS[YEARS.length-1];
+
+let active = 0;
+function setActive(i){
+  active = i;
+  const y = YEARS[i];
+  const label = y<0 ? Math.abs(y)+" BC" : y;
+  yearEl.textContent = label;
+  fill.style.width = ((y-MIN)/(MAX-MIN)*100).toFixed(1)+'%';
+  labEl.textContent = i===objs.length-1 ? "the latest one" : (label+" · scroll on");
+  objs.forEach((o,j)=>o.classList.toggle('in', j<=active));
+}
+// reveal on scroll
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting && e.target.classList.contains('obj')){
+      const i = objs.indexOf(e.target);
+      if(i>active) setActive(i);
+    }
+  });
+},{rootMargin:'-30% 0px -50% 0px'});
+objs.forEach(o=>io.observe(o));
+window.addEventListener('scroll', ()=>{
+  const mid = window.innerHeight*0.55;
+  let best = 0;
+  objs.forEach((o,i)=>{
+    const r = o.getBoundingClientRect();
+    if(r.top < mid && r.top > -r.height) best = i;
+  });
+  if(best>active) setActive(best);
+}, {passive:true});
+
+setActive(0);
+</script>
+<script>
+(function(){var used=false;function mark(){if(used)return;used=true;
+  try{window.goatcounter&&window.goatcounter.count({path:"lab-used",title:"lab used",event:true})}catch(e){}}
+ document.addEventListener("click",mark);document.addEventListener("keydown",mark);})();
+</script>
+<script data-goatcounter="https://simpaticolabs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
