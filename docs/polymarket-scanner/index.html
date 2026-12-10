@@ -202,7 +202,8 @@ function toggleWatched(slug){
 }
 
 function renderTopMovers(){
-  var sorted = MARKETS.filter(function(m){ return m.delta24h && Math.abs(m.delta24h) >= 0.005; }).sort(function(a,b){ return Math.abs(b.delta24h) - Math.abs(a.delta24h); });
+  // Drop markets closing within 2 days (live games etc.) — same rule as the daily table, so the spotlight is signal, not noise.
+  var sorted = MARKETS.filter(function(m){ if(!m.delta24h || Math.abs(m.delta24h) < 0.005) return false; var d=daysLeft(m.end); return d==null || d>2; }).sort(function(a,b){ return Math.abs(b.delta24h) - Math.abs(a.delta24h); });
   var top = sorted.slice(0,5);
   var el = $("#movers-spotlight");
   var list = $("#movers-list");
@@ -259,8 +260,8 @@ function render(){
       '<div class="stat" title="Best ask minus best bid"><b>'+(BOOKS_LOADED?(m.spread==null?'—':(m.spread*100).toFixed(1)+'¢'):'…')+'</b>spread</div></a></div>';
   }).join("");
   $("#status").textContent = SNAPSHOT_AT
-    ? `${rows.length} market(s) shown · Polymarket's API is not answering, so this is the snapshot from ${new Date(SNAPSHOT_AT).toLocaleString()} (${ageText(SNAPSHOT_AT)}). Prices may have moved; ↻ retries the live data.`
-    : `${rows.length} market(s) shown · ${MARKETS.length} live · updated ${new Date().toLocaleTimeString()}`;
+    ? `${rows.length} of the ${MARKETS.length} most-traded markets (by 24h volume) · Polymarket's API is not answering, so this is the snapshot from ${new Date(SNAPSHOT_AT).toLocaleString()} (${ageText(SNAPSHOT_AT)}). Prices may have moved; ↻ retries the live data.`
+    : `${rows.length} of the ${MARKETS.length} most-traded markets (by 24h volume) · updated ${new Date().toLocaleTimeString()}`;
   renderTopMovers();
   renderWatchedSummary();
 }
