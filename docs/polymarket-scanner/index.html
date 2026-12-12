@@ -182,9 +182,12 @@ function parse(m){
     const prices = JSON.parse(m.outcomePrices||"[]").map(Number);
     if(!outcomes.length||!prices.length) return null;
     let t=0; for(let i=1;i<prices.length;i++) if(prices[i]>prices[t]) t=i;
+    // Yes price on every row (A3 fix #4): capture the "Yes" outcome's own price when one exists,
+    // so the row shows the Yes price rather than only the leading side's probability.
+    let yi = outcomes.indexOf("Yes"); if(yi<0) yi = outcomes.findIndex(function(o){ return /^yes$/i.test(String(o).trim()); });
     const evt = (m.events && m.events[0] && m.events[0].title) || null;
     return { q:m.question, slug:m.slug, vol:+m.volume||0, vol24:+m.volume24hr||0, liq:+m.liquidity||0,
-      end:m.endDate, start:m.startDate, topOutcome:outcomes[t], topProb:prices[t], delta24h:+m.oneDayPriceChange||0, evt:evt, tokenId:(function(){try{var c=JSON.parse(m.clobTokenIds||"[]");return c[0]||null}catch(e){return null}})(), trending:!!((+m.volume24hr||0) > 10000 && (+m.volume||0) > 0 && (+m.volume24hr||0)/(+m.volume||0) > 0.3) };
+      end:m.endDate, start:m.startDate, topOutcome:outcomes[t], topProb:prices[t], yesProb: yi>=0 ? prices[yi] : null, yesOutcome: yi>=0 ? outcomes[yi] : null, delta24h:+m.oneDayPriceChange||0, evt:evt, tokenId:(function(){try{var c=JSON.parse(m.clobTokenIds||"[]");return c[0]||null}catch(e){return null}})(), trending:!!((+m.volume24hr||0) > 10000 && (+m.volume||0) > 0 && (+m.volume24hr||0)/(+m.volume||0) > 0.3) };
   }catch(e){ return null; }
 }
 
@@ -253,7 +256,7 @@ function render(){
     return '<div class="mkt-wrap" style="display:flex;align-items:stretch;margin-bottom:.6rem">' +
       '<button onclick="event.preventDefault();event.stopPropagation();toggleWatched(\''+m.slug+'\')" style="background:none;border:none;font-size:1.1rem;cursor:pointer;padding:.3rem .5rem;color:'+(star==='★'?'#e6a800':'var(--sub)')+';line-height:1" title="Watch/unwatch">'+star+'</button>' +
       '<a class="mkt" href="https://polymarket.com/event/'+encodeURIComponent(m.slug)+'" target="_blank" rel="noopener" style="flex:1">' +
-      '<div class="prob"><div class="p">'+Math.round(m.topProb*100)+'%</div><div class="o">'+(m.topOutcome||"").slice(0,10)+'</div></div>' +
+      '<div class="prob"><div class="p">'+Math.round((m.yesProb!=null?m.yesProb:m.topProb)*100)+'%</div><div class="o">'+(m.yesProb!=null?'Yes':(m.topOutcome||"").slice(0,10))+'</div></div>' +
       '<div class="q">'+m.q+'<div class="meta">'+(m.evt?esc(m.evt)+' · ':'')+fmtEnd(m.end)+' · $'+fmtNum(m.vol)+' total vol'+(m.delta24h?' · '+(m.delta24h>0?'+':'')+(m.delta24h*100).toFixed(1)+' pts 24h':'')+'</div></div>' +
       '<div class="stat"><b>$'+fmtNum(showTotal?m.vol:m.vol24)+'</b>'+(showTotal?"total":"24h vol")+'</div>' +
       '<div class="stat" title="Order book depth within 2¢ of the mid price (USD)"><b>'+(BOOKS_LOADED?(m.depth==null?'no book':'$'+fmtNum(m.depth)):'…')+'</b>depth ±2¢</div>' +
