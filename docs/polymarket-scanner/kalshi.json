@@ -1,108 +1,108 @@
 {
- "fetched_at": "2026-12-12T00:31:19+00:00",
- "count": 24801,
- "events_read": 18914,
+ "fetched_at": "2026-12-13T00:31:17+00:00",
+ "count": 26073,
+ "events_read": 18184,
  "complete": true,
  "markets": [
   {
-   "ticker": "KXNBAGAME-26DEC11SASBOS-SAS",
-   "event": "San Antonio vs Boston",
-   "sub": "San Antonio",
-   "vol24": 3749101.46,
-   "bid": "0.5700",
-   "ask": "0.5800",
-   "prob": 57.5,
+   "ticker": "KXNCAAMBGAME-26DEC12MIATEX-TEX",
+   "event": "Miami (FL) vs Texas",
+   "sub": "Texas",
+   "vol24": 3015447.69,
+   "bid": "0.5500",
+   "ask": "0.5600",
+   "prob": 55.5,
+   "url": "https://kalshi.com/markets/kxncaambgame"
+  },
+  {
+   "ticker": "KXUFCFIGHT-26DEC12PAVPER-PAV",
+   "event": "335: Sergei Pavlovich vs Alex Sandro Silva Pereira",
+   "sub": "Sergei Pavlovich",
+   "vol24": 1665234.86,
+   "bid": "0.6100",
+   "ask": "0.6200",
+   "prob": 61.5,
+   "url": "https://kalshi.com/markets/kxufcfight"
+  },
+  {
+   "ticker": "KXHEISMAN-27-DDAM",
+   "event": "Heisman Trophy Winner",
+   "sub": "Devon Dampier",
+   "vol24": 1407122.29,
+   "bid": "0.0400",
+   "ask": "0.0700",
+   "prob": 5.5,
+   "url": "https://kalshi.com/markets/kxheisman"
+  },
+  {
+   "ticker": "KXUFCFIGHT-26DEC12OLILOP-LOP",
+   "event": "335: Charles Oliveira vs Diego Lopes",
+   "sub": "Diego Lopes",
+   "vol24": 1168760.79,
+   "bid": "0.4000",
+   "ask": "0.4100",
+   "prob": 40.5,
+   "url": "https://kalshi.com/markets/kxufcfight"
+  },
+  {
+   "ticker": "KXNBAGAME-26DEC12CHAWAS-WAS",
+   "event": "Charlotte vs Washington",
+   "sub": "Washington",
+   "vol24": 1027029.46,
+   "bid": "0.6900",
+   "ask": "0.7000",
+   "prob": 69.5,
    "url": "https://kalshi.com/markets/kxnbagame"
   },
   {
-   "ticker": "KXBOXING-26DEC11FURYJOSHUA-JOSHUA",
-   "event": "Tyson Fury vs Anthony Joshua",
-   "sub": "Anthony Joshua",
-   "vol24": 2657463.3,
+   "ticker": "KXNBAGAME-26DEC12ORLPHI-PHI",
+   "event": "Orlando vs Philadelphia",
+   "sub": "Philadelphia",
+   "vol24": 819177.59,
+   "bid": "0.5300",
+   "ask": "0.5400",
+   "prob": 53.5,
+   "url": "https://kalshi.com/markets/kxnbagame"
+  },
+  {
+   "ticker": "KXITFWMATCH-26DEC12NISDAS-DAS",
+   "event": "Nishimura vs Das",
+   "sub": "Aishi Das",
+   "vol24": 655551.28,
+   "bid": "0.1900",
+   "ask": "0.2000",
+   "prob": 19.5,
+   "url": "https://kalshi.com/markets/kxitfwmatch"
+  },
+  {
+   "ticker": "KXUFCFIGHT-26DEC12PADHOO-HOO",
+   "event": "335: Christopher Nicolas Padilla vs Chase Hooper",
+   "sub": "Chase Hooper",
+   "vol24": 625751.0,
    "bid": "0.3900",
    "ask": "0.4000",
    "prob": 39.5,
-   "url": "https://kalshi.com/markets/kxboxing"
+   "url": "https://kalshi.com/markets/kxufcfight"
   },
   {
-   "ticker": "KXGOVTSHUTDOWN-26DEC12",
-   "event": "Government shutdown on Dec 12, 2026?",
-   "sub": "Yes",
-   "vol24": 2465491.91,
-   "bid": "0.0200",
-   "ask": "0.0400",
-   "prob": 3.0,
-   "url": "https://kalshi.com/markets/kxgovtshutdown"
+   "ticker": "KXSB-27-PIT",
+   "event": "Pro Football Champion",
+   "sub": "Pittsburgh",
+   "vol24": 522919.08,
+   "bid": "0.0100",
+   "ask": "0.0200",
+   "prob": 1.5,
+   "url": "https://kalshi.com/markets/kxsb"
   },
   {
-   "ticker": "KXBOXING-26DEC11VANHOUESSOMB-ESSOMB",
-   "event": "Damazion Vanhouter vs Michael Essomba",
-   "sub": "Michael Essomba",
-   "vol24": 1615273.88,
-   "bid": "0.9900",
-   "ask": "1.0000",
-   "prob": 99.5,
-   "url": "https://kalshi.com/markets/kxboxing"
-  },
-  {
-   "ticker": "KXPRESNOMD-28-JWIL",
-   "event": "2028 Democratic presidential nominee",
-   "sub": "Jimmy Williams Jr.",
-   "vol24": 1008568.47,
-   "bid": "0.0010",
-   "ask": "0.0020",
-   "prob": 0.1,
-   "url": "https://kalshi.com/markets/kxpresnomd"
-  },
-  {
-   "ticker": "KXNBASPREAD-26DEC11SASBOS-SAS3",
-   "event": "San Antonio vs Boston: Spread",
-   "sub": "San Antonio wins by over 2.5 points",
-   "vol24": 886334.92,
-   "bid": "0.5100",
-   "ask": "0.5200",
-   "prob": 51.5,
-   "url": "https://kalshi.com/markets/kxnbaspread"
-  },
-  {
-   "ticker": "KXBOXING-26DEC11WILDERBAKOLE-WILDER",
-   "event": "Deontay Wilder vs Martin Bakole",
-   "sub": "Deontay Wilder",
-   "vol24": 834952.79,
-   "bid": "0.3400",
-   "ask": "0.3500",
-   "prob": 34.5,
-   "url": "https://kalshi.com/markets/kxboxing"
-  },
-  {
-   "ticker": "KXITFMATCH-26DEC10BROLOU-BRO",
-   "event": "Brown vs Loutit",
-   "sub": "Oscar Brown",
-   "vol24": 785828.73,
-   "bid": "0.1800",
-   "ask": "0.1900",
-   "prob": 18.5,
-   "url": "https://kalshi.com/markets/kxitfmatch"
-  },
-  {
-   "ticker": "KXNCAAFGAME-26DEC11MERMTST-MER",
-   "event": "Mercer vs Montana St.",
-   "sub": "Mercer",
-   "vol24": 718607.62,
-   "bid": "0.1300",
-   "ask": "0.1400",
-   "prob": 13.5,
-   "url": "https://kalshi.com/markets/kxncaafgame"
-  },
-  {
-   "ticker": "KXNCAAMBGAME-26DEC11TENNPUR-TENN",
-   "event": "Tennessee vs Purdue",
-   "sub": "Tennessee",
-   "vol24": 677977.47,
-   "bid": "0.6200",
-   "ask": "0.6300",
-   "prob": 62.5,
-   "url": "https://kalshi.com/markets/kxncaambgame"
+   "ticker": "KXUFCFIGHT-26DEC12GUTHAD-GUT",
+   "event": "335: Chris Gutierrez vs Cody Haddon",
+   "sub": "Chris Gutierrez",
+   "vol24": 516715.27,
+   "bid": "0.2100",
+   "ask": "0.2200",
+   "prob": 21.5,
+   "url": "https://kalshi.com/markets/kxufcfight"
   }
  ]
 }
