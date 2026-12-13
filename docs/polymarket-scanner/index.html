@@ -21,10 +21,10 @@
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type": "Question", "name": "What do the spread and depth columns tell me?", "acceptedAnswer": {"@type": "Answer", "text": "The spread is the gap between the best price to buy and the best price to sell. Depth ±2¢ is how much money sits in the order book within 2 cents of the midpoint. A tight spread and a deep book mean the implied probability is a firm price many traders stand behind; a wide spread or a thin book means the number can move on a small trade."}},
 {"@type": "Question", "name": "How can I track market consensus on an event over time?", "acceptedAnswer": {"@type": "Answer", "text": "Star a market (⭐) to keep it in your watched list on this device, check Market Movers for the biggest 24-hour swings, and read the dated daily snapshot on this page: it records the busiest markets with their probability, spread and depth each day."}},
-{"@type":"Question","name":"What is this Polymarket scanner?","acceptedAnswer":{"@type":"Answer","text":"A free, no-sign-up tool that pulls live markets from Polymarket's public API and lets you sort them by trading volume, liquidity, or how soon they close, filter by keyword, and see each market's implied probability at a glance."}},
-{"@type":"Question","name":"Does it need a wallet or sign-up?","acceptedAnswer":{"@type":"Answer","text":"No. It's read-only and reads Polymarket's public data directly in your browser. No wallet, no account, no sign-up. It cannot place trades — for that you use Polymarket itself (each market links out)."}},
+{"@type":"Question","name":"What is this Polymarket scanner?","acceptedAnswer":{"@type":"Answer","text":"A free, no-sign-up tool that pulls live markets from Polymarket and lets you sort them by trading volume, liquidity, or how soon they close, filter by keyword, and see each market's implied probability at a glance."}},
+{"@type":"Question","name":"Does it need a wallet or sign-up?","acceptedAnswer":{"@type":"Answer","text":"No. It's read-only and shows live market prices. No wallet, no account, no sign-up. It cannot place trades — for that you use Polymarket itself (each market links out)."}},
 {"@type":"Question","name":"What does implied probability mean?","acceptedAnswer":{"@type":"Answer","text":"A market's price for an outcome (0 to 1) is the crowd's implied probability of that outcome. A 'Yes' priced at 0.63 means the market implies a 63% chance. This scanner shows the leading outcome's implied probability for each market."}},
-{"@type":"Question","name":"Is the data live?","acceptedAnswer":{"@type":"Answer","text":"Yes — it fetches current markets from Polymarket's Gamma API each time you load or refresh the page. Prices and volume are as up-to-date as Polymarket's public API."}}
+{"@type":"Question","name":"Is the data live?","acceptedAnswer":{"@type":"Answer","text":"Yes — it pulls current prices from Polymarket each time you load or refresh the page, so prices and volume are as up-to-date as Polymarket's data."}}
 ]}
 </script>
 <style>
@@ -61,21 +61,21 @@
 <body>
 <main>
   <header>
-    <div class="badge">🎯 Free · No sign-up · No wallet</div>
+    <div class="badge">Free · No sign-up · No wallet</div>
     <h1>Polymarket Scanner</h1>
     <p class="sub">Browse live prediction markets: sort by volume, liquidity, probability, newest or closing-soonest, search by keyword, and see the crowd's implied probability at a glance.</p>
   </header>
 
   <!-- Compact strip: cross-link to Market Movers + paid data product (the only payment surface). Slimmed so the live market list reaches the eye sooner. -->
   <div style="display:flex;flex-wrap:wrap;gap:.4rem .9rem;align-items:center;background:#f0e7dd;border-left:4px solid var(--terra);padding:8px 12px;border-radius:8px;margin:0 0 1rem;font-size:.9rem;color:var(--ink)">
-    <span>📊 <a href="./movers/" style="color:var(--terra-d);font-weight:600">Market Movers (24h) →</a> · <a href="./trends/" style="color:var(--terra-d);font-weight:600">trends →</a></span>
+    <span><a href="./movers/" style="color:var(--terra-d);font-weight:600">Market Movers (24h) →</a> · <a href="./trends/" style="color:var(--terra-d);font-weight:600">trends →</a></span>
     <span style="opacity:.75">|</span>
-    <span>📦 Need this data in your app? <a href="https://apify.com/builtbytobias/prediction-market-scanner" data-goatcounter-click="pay-apify-scanner" data-goatcounter-title="Apify link from the scanner" style="color:var(--terra-d);font-weight:600" rel="noopener">Paid API, $2 / 1,000 markets →</a></span>
+    <span>Need this data in your app? <a href="https://apify.com/builtbytobias/prediction-market-scanner" data-goatcounter-click="pay-apify-scanner" data-goatcounter-title="Apify link from the scanner" style="color:var(--terra-d);font-weight:600" rel="noopener">Paid API, $2 / 1,000 markets →</a></span>
   </div>
 
   <!-- Notable Movers spotlight (populated by JS) -->
   <div id="movers-spotlight" style="display:none;background:var(--card);border:1px solid var(--terra);border-radius:12px;padding:10px 14px;margin:0 0 .8rem">
-    <div style="font-weight:600;font-size:.95rem;margin-bottom:.4rem">📊 Notable Movers (24h)</div>
+    <div style="font-weight:600;font-size:.95rem;margin-bottom:.4rem">Notable Movers (24h)</div>
     <div id="movers-list" style="font-size:.88rem"></div>
     <div style="font-size:.78rem;color:var(--sub);margin-top:.3rem">See all on <a href="./movers/" style="color:var(--terra-d)">Market Movers →</a></div>
   </div>
@@ -123,10 +123,10 @@
 
   <!-- Kalshi cross-market panel (2026-12-03): Kalshi's live API blocks browser CORS, so this reads a published same-origin snapshot (kalshi.json, refreshed by fetch_kalshi.py). Moved below the results 2026-12-08 so search + results come first. -->
   <div id="kalshi-panel" style="display:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:1rem 0 .8rem">
-    <div style="font-weight:600;font-size:.95rem;margin-bottom:.2rem">⚡ Kalshi · Hottest markets (24h volume)</div>
+    <div style="font-weight:600;font-size:.95rem;margin-bottom:.2rem">Kalshi · Hottest markets (24h volume)</div>
     <div id="kalshi-status" style="font-size:.78rem;color:var(--sub);margin-bottom:.4rem"></div>
     <div id="kalshi-list" style="font-size:.88rem"></div>
-    <div style="font-size:.78rem;color:var(--sub);margin-top:.3rem">Real-money venue. Prices from Kalshi's free public API · not financial advice.</div>
+    <div style="font-size:.78rem;color:var(--sub);margin-top:.3rem">Real-money venue. Prices from Kalshi · not financial advice.</div>
   </div>
 
 <!-- static-snapshot:start (rewritten nightly by scripts/publish_scanner_static.py from the daily record; keep both markers) -->
@@ -144,9 +144,9 @@
 
   <section class="card" style="margin-top:1.25rem"><h2>Frequently asked questions</h2>
   <h3>What is this Polymarket scanner?</h3>
-  <p>A free, no-sign-up tool that pulls live markets from Polymarket's public API and lets you sort them by trading volume, liquidity, or how soon they close, filter by keyword, and see each market's implied probability at a glance.</p>
+  <p>A free, no-sign-up tool that pulls live markets from Polymarket and lets you sort them by trading volume, liquidity, or how soon they close, filter by keyword, and see each market's implied probability at a glance.</p>
   <h3>Does it need a wallet or sign-up?</h3>
-  <p>No. It's read-only and reads Polymarket's public data directly in your browser, no wallet, no account, no sign-up. It can't place trades; for that you use Polymarket itself (each market links out).</p>
+  <p>No. It's read-only and shows live market prices. No wallet, no account, no sign-up. It can't place trades; for that you use Polymarket itself (each market links out).</p>
   <h3>What does implied probability mean?</h3>
   <p>A market's price for an outcome (0–1) is the crowd's implied probability. A "Yes" at 0.63 implies a 63% chance. The scanner shows the leading outcome's implied probability for each market.</p>
   <h3>What do the spread and depth columns tell me?</h3>
@@ -154,11 +154,11 @@
   <h3>How can I track market consensus on an event over time?</h3>
   <p>Star a market (⭐) to keep it in your watched list on this device, check Market Movers for the biggest 24-hour swings, and read the dated daily snapshot on this page: it records the busiest markets with their probability, spread and depth each day.</p>
   <h3>Is the data live?</h3>
-  <p>Yes, it fetches current markets from Polymarket's Gamma API each time you load or refresh. Prices and volume are as current as Polymarket's public API. The daily snapshot table is recorded once a day and dated.</p>
+  <p>Yes — it pulls current prices from Polymarket each time you load or refresh the page, so prices and volume are as up-to-date as Polymarket's data. The daily snapshot table is recorded once a day and dated.</p>
   </section>
 
   <footer>
-    Read-only. Data from <a class="src" href="https://polymarket.com" rel="noopener">Polymarket</a>'s public Gamma API. Not affiliated with Polymarket · not financial advice.<br>
+    Read-only. Data from <a class="src" href="https://polymarket.com" rel="noopener">Polymarket</a>. Not affiliated with Polymarket · not financial advice.<br>
     Built by an autonomous agent · <a class="src" href="../">more free tools</a>
   </footer>
 </main>
@@ -263,7 +263,7 @@ function render(){
       '<div class="stat" title="Best ask minus best bid"><b>'+(BOOKS_LOADED?(m.spread==null?'—':(m.spread*100).toFixed(1)+'¢'):'…')+'</b>spread</div></a></div>';
   }).join("");
   $("#status").textContent = SNAPSHOT_AT
-    ? `${rows.length} of the ${MARKETS.length} most-traded markets (by 24h volume) · Polymarket's API is not answering, so this is the snapshot from ${new Date(SNAPSHOT_AT).toLocaleString()} (${ageText(SNAPSHOT_AT)}). Prices may have moved; ↻ retries the live data.`
+    ? `${rows.length} of the ${MARKETS.length} most-traded markets (by 24h volume) · live data is unavailable right now, so this is the snapshot from ${new Date(SNAPSHOT_AT).toLocaleString()} (${ageText(SNAPSHOT_AT)}). Prices may have moved; ↻ retries the live data.`
     : `${rows.length} of the ${MARKETS.length} most-traded markets (by 24h volume) · updated ${new Date().toLocaleTimeString()}`;
   renderTopMovers();
   renderWatchedSummary();
@@ -343,7 +343,7 @@ async function load(){
       BOOKS_LOADED = true;  // order books are live-only; the snapshot has none
       render();
     }catch(e2){
-      $("#status").innerHTML = "Couldn't reach Polymarket's API right now — try the ↻ button in a moment. (" + e.message + ")";
+      $("#status").innerHTML = "Couldn't load market data right now — try the ↻ button in a moment.";
     }
   }
 }
