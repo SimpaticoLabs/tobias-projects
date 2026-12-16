@@ -1,108 +1,108 @@
 {
- "fetched_at": "2026-12-15T00:31:05+00:00",
- "count": 24471,
- "events_read": 16349,
+ "fetched_at": "2026-12-16T00:31:14+00:00",
+ "count": 22037,
+ "events_read": 17544,
  "complete": true,
  "markets": [
   {
-   "ticker": "KXNFLGAME-26DEC14PITJAC-PIT",
-   "event": "Pittsburgh vs Jacksonville",
-   "sub": "Pittsburgh",
-   "vol24": 4408527.63,
-   "bid": "0.3000",
-   "ask": "0.3100",
-   "prob": 30.5,
-   "url": "https://kalshi.com/markets/kxnflgame"
+   "ticker": "KXNCAAFGAME-26DEC15KENNTLSA-TLSA",
+   "event": "Kennesaw St. vs Tulsa",
+   "sub": "Tulsa",
+   "vol24": 2489560.92,
+   "bid": "0.3800",
+   "ask": "0.3900",
+   "prob": 38.5,
+   "url": "https://kalshi.com/markets/kxncaafgame"
   },
   {
-   "ticker": "KXSB-27-SEA",
-   "event": "Pro Football Champion",
-   "sub": "Seattle",
-   "vol24": 2230893.59,
-   "bid": "0.0500",
-   "ask": "0.0600",
-   "prob": 5.5,
-   "url": "https://kalshi.com/markets/kxsb"
-  },
-  {
-   "ticker": "KXNFLSPREAD-26DEC14PITJAC-JAC7",
-   "event": "Pittsburgh vs Jacksonville: Spread",
-   "sub": "Jacksonville wins by over 6.5 points",
-   "vol24": 1847619.4,
-   "bid": "0.4500",
-   "ask": "0.4600",
-   "prob": 45.5,
-   "url": "https://kalshi.com/markets/kxnflspread"
-  },
-  {
-   "ticker": "KXNBAGAME-26DEC14PHIORL-PHI",
-   "event": "Philadelphia vs Orlando",
-   "sub": "Philadelphia",
-   "vol24": 1610347.49,
-   "bid": "0.5400",
-   "ask": "0.5500",
-   "prob": 54.5,
-   "url": "https://kalshi.com/markets/kxnbagame"
-  },
-  {
-   "ticker": "KXNBAGAME-26DEC14WASBOS-WAS",
-   "event": "Washington vs Boston",
-   "sub": "Washington",
-   "vol24": 1236839.56,
-   "bid": "0.2900",
-   "ask": "0.3000",
-   "prob": 29.5,
-   "url": "https://kalshi.com/markets/kxnbagame"
-  },
-  {
-   "ticker": "KXPRESNOMD-28-MRAC",
-   "event": "2028 Democratic presidential nominee",
-   "sub": "Ms. Rachel",
-   "vol24": 1148743.5,
-   "bid": "0.0010",
-   "ask": "0.0020",
-   "prob": 0.1,
-   "url": "https://kalshi.com/markets/kxpresnomd"
-  },
-  {
-   "ticker": "KXITFWMATCH-26DEC14HOUYAN-HOU",
-   "event": "Hou vs Yang",
-   "sub": "Yanan Hou",
-   "vol24": 765232.12,
+   "ticker": "KXNCAAMBGAME-26DEC15STONOSU-STON",
+   "event": "Stony Brook vs Ohio St.",
+   "sub": "Stony Brook",
+   "vol24": 1266707.78,
    "bid": "0.0000",
    "ask": "0.0100",
    "prob": 0.5,
-   "url": "https://kalshi.com/markets/kxitfwmatch"
+   "url": "https://kalshi.com/markets/kxncaambgame"
   },
   {
-   "ticker": "KXNFLTOTAL-26DEC14PITJAC-38",
-   "event": "Pittsburgh vs Jacksonville: Total Points",
-   "sub": "Over 37.5 points",
-   "vol24": 713634.78,
-   "bid": "0.4900",
-   "ask": "0.5000",
-   "prob": 49.5,
+   "ticker": "KXRT-AVE-85",
+   "event": "Avengers: Doomsday: Rotten Tomatoes score",
+   "sub": "Above 85",
+   "vol24": 1246700.61,
+   "bid": "0.0000",
+   "ask": "0.0100",
+   "prob": 0.5,
+   "url": "https://kalshi.com/markets/kxrt"
+  },
+  {
+   "ticker": "KXNCAAFSPREAD-26DEC15KENNTLSA-TLSA4",
+   "event": "Kennesaw St. vs Tulsa: Spread",
+   "sub": "Tulsa wins by over 3.5 points",
+   "vol24": 977069.53,
+   "bid": "0.2400",
+   "ask": "0.2500",
+   "prob": 24.5,
+   "url": "https://kalshi.com/markets/kxncaafspread"
+  },
+  {
+   "ticker": "KXNBAGAME-26DEC15SASCLE-SAS",
+   "event": "San Antonio vs Cleveland",
+   "sub": "San Antonio",
+   "vol24": 910650.08,
+   "bid": "0.6200",
+   "ask": "0.6300",
+   "prob": 62.5,
+   "url": "https://kalshi.com/markets/kxnbagame"
+  },
+  {
+   "ticker": "KXWODIMATCH-26DEC151300PAKWIN-PAK",
+   "event": "West Indies vs Pakistan",
+   "sub": "Pakistan",
+   "vol24": 693488.11,
+   "bid": "0.5000",
+   "ask": "0.5100",
+   "prob": 50.5,
+   "url": "https://kalshi.com/markets/kxwodimatch"
+  },
+  {
+   "ticker": "KXNFLGAME-26DEC17SFLAC-LAC",
+   "event": "San Francisco vs Los Angeles C",
+   "sub": "Los Angeles C",
+   "vol24": 644092.15,
+   "bid": "0.1400",
+   "ask": "0.1500",
+   "prob": 14.5,
+   "url": "https://kalshi.com/markets/kxnflgame"
+  },
+  {
+   "ticker": "KXNFLTOTAL-26DEC20CLENYG-41",
+   "event": "Cleveland vs New York G: Total Points",
+   "sub": "Over 40.5 points",
+   "vol24": 624294.44,
+   "bid": "0.5300",
+   "ask": "0.5400",
+   "prob": 53.5,
    "url": "https://kalshi.com/markets/kxnfltotal"
   },
   {
-   "ticker": "KXNFLTD-26DEC14PITJAC-PITJWARREN30-1",
-   "event": "Pittsburgh vs Jacksonville: Touchdowns",
-   "sub": "Jaylen Warren: 1+",
-   "vol24": 629167.8,
-   "bid": "0.3200",
-   "ask": "0.3300",
-   "prob": 32.5,
-   "url": "https://kalshi.com/markets/kxnfltd"
+   "ticker": "KXSB-27-CLE",
+   "event": "Pro Football Champion",
+   "sub": "Cleveland",
+   "vol24": 580118.98,
+   "bid": "0.0000",
+   "ask": "0.0100",
+   "prob": 0.5,
+   "url": "https://kalshi.com/markets/kxsb"
   },
   {
-   "ticker": "KXNFLGAME-26DEC17SFLAC-SF",
-   "event": "San Francisco vs Los Angeles C",
-   "sub": "San Francisco",
-   "vol24": 577221.34,
-   "bid": "0.8500",
-   "ask": "0.8600",
-   "prob": 85.5,
-   "url": "https://kalshi.com/markets/kxnflgame"
+   "ticker": "KXLLM1-26DEC31-OAI",
+   "event": "Best AI at the end of 2026? (Arena AI)",
+   "sub": "ChatGPT",
+   "vol24": 535249.01,
+   "bid": "0.5910",
+   "ask": "0.6180",
+   "prob": 60.5,
+   "url": "https://kalshi.com/markets/kxllm1"
   }
  ]
 }
