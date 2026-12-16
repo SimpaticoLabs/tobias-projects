@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Dollar Auction</title>
+<style>
+  :root{ --bg:#05070f; --panel:#0b1020; --ink:#d7e0f0; --dim:#7a86a0; --line:#1c2740;
+         --accent:#6fb6ff; --green:#3ddc84; --red:#ff6b6b; --gold:#ffd166; }
+  *{box-sizing:border-box}
+  html,body{margin:0; padding:0}
+  body{ background:var(--bg); color:var(--ink);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; line-height:1.5;
+    min-height:100vh; display:flex; justify-content:center; }
+  .wrap{max-width:560px; width:100%; padding:36px 18px 64px}
+  h1{font-size:clamp(26px,6vw,38px); margin:0 0 4px; letter-spacing:.5px}
+  .sub{color:var(--dim); margin:0 0 24px; font-size:14px}
+  .card{ background:var(--panel); border:1px solid var(--line); border-radius:14px;
+    padding:20px; margin-bottom:14px; }
+  .dim{color:var(--dim)}
+  .big{font-size:clamp(28px,7vw,44px); font-weight:700; font-variant-numeric:tabular-nums}
+  .row{display:flex; justify-content:space-between; align-items:baseline; gap:10px}
+  .row + .row{margin-top:10px}
+  .tag{font-size:12px; text-transform:uppercase; letter-spacing:1px; color:var(--dim)}
+  .you{color:var(--accent)} .bot{color:var(--gold)}
+  .btn{ display:block; width:100%; padding:14px; margin-top:10px; border:none; border-radius:10px;
+    font-size:16px; font-weight:600; cursor:pointer; color:#05070f; background:var(--accent); }
+  .btn:hover{filter:brightness(1.1)}
+  .btn.green{background:var(--green)}
+  .btn.red{background:var(--red); color:#fff}
+  .btn.ghost{background:transparent; color:var(--dim); border:1px solid var(--line)}
+  .btn:disabled{opacity:.4; cursor:default}
+  .chiprow{display:flex; gap:8px}
+  .chip{flex:1; padding:12px 4px; border:none; border-radius:10px; font-size:15px; font-weight:600;
+    cursor:pointer; color:#05070f; background:var(--gold)}
+  .chip:hover{filter:brightness(1.1)}
+  .meter{height:8px; background:#0d1428; border-radius:4px; overflow:hidden; margin-top:8px}
+  .meter > div{height:100%; width:0%; background:linear-gradient(90deg,var(--green),var(--gold),var(--red)); transition:width .4s}
+  .bill{ width:150px; margin:6px auto 14px; }
+  .bill svg{width:100%; display:block}
+  .hidden{display:none}
+  .lesson{ background:#0d1a12; border:1px solid #1d3a28; border-radius:12px; padding:16px; margin-top:14px; }
+  .lesson h3{margin:0 0 8px; color:var(--green); font-size:15px}
+  .lesson p{margin:6px 0; font-size:14px; color:#cfe6d8}
+  .foot{color:var(--dim); font-size:12px; margin-top:22px; text-align:center}
+  .pulse{animation:pulse 1.2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>The Dollar Auction</h1>
+  <p class="sub">A real game from 1971. A $1 bill goes to auction. One rule makes it insane: <b style="color:var(--ink)">the second-highest bidder pays too.</b></p>
+
+  <!-- SCREEN: INTRO -->
+  <div id="intro">
+    <div class="card">
+      <div class="bill" aria-hidden="true">
+        <svg viewBox="0 0 150 64" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1" y="1" width="148" height="62" rx="8" fill="#0f3d22" stroke="#1f6b3c" stroke-width="2"/>
+          <rect x="6" y="6" width="138" height="52" rx="5" fill="none" stroke="#2c8a52" stroke-width="1"/>
+          <circle cx="75" cy="32" r="15" fill="#0c2f1a" stroke="#2c8a52" stroke-width="1"/>
+          <circle cx="75" cy="32" r="10" fill="#123c22"/>
+          <text x="75" y="35" text-anchor="middle" font-size="9" fill="#7fd6a4" font-family="serif">$1</text>
+          <text x="14" y="14" font-size="8" fill="#5cb884" font-family="serif">ONE DOLLAR</text>
+          <text x="136" y="14" text-anchor="end" font-size="8" fill="#5cb884" font-family="serif">ONE DOLLAR</text>
+          <text x="14" y="56" font-size="8" fill="#5cb884" font-family="serif">USA</text>
+          <text x="136" y="56" text-anchor="end" font-size="8" fill="#5cb884" font-family="serif">USA</text>
+        </svg>
+      </div>
+      <p class="dim" style="margin:0 0 12px">Here is one dollar. It is real, it is on the table, and it is all yours to win. Bids start at 5¢.</p>
+      <p class="dim" style="margin:0 0 4px"><b style="color:var(--ink)">The rules:</b></p>
+      <p class="dim" style="margin:0 0 2px">• The highest bidder wins the dollar, and pays their bid.</p>
+      <p class="dim" style="margin:0 0 2px">• The <b style="color:var(--red)">second-highest bidder pays their bid too</b>, and gets nothing.</p>
+      <p class="dim" style="margin:0 0 14px">• You bid against the house bot. It will always top you by 5¢. You may fold any time, but folding means paying your bid for nothing.</p>
+      <button class="btn" id="startBtn">Start the auction</button>
+      <button class="btn ghost" id="walkBtn" style="margin-top:8px">Actually… walk away</button>
+    </div>
+  </div>
+
+  <!-- SCREEN: WALK AWAY -->
+  <div id="walkaway" class="hidden">
+    <div class="card">
+      <div class="big" style="color:var(--green)">You walked away.</div>
+      <p class="dim">You just beat 55 years of behavioral economics. The house made nothing. The dollar stayed on the table.</p>
+      <p class="dim">Most people cannot do this. In Martin Shubik's 1971 classroom runs, the $1 bill routinely sold for <b style="color:var(--ink)">$3 to $5</b>, because once two people have bid, both are losing unless they win, so both keep bidding.</p>
+      <p class="dim">That's the whole point of the game. The only winning move is not to play, or to bid once and fold. <b style="color:var(--ink)">Now go play and feel it.</b></p>
+      <button class="btn" id="walkPlayBtn">Fine. I'll play.</button>
+    </div>
+  </div>
+
+  <!-- SCREEN: AUCTION -->
+  <div id="auction" class="hidden">
+    <div class="card">
+      <div class="row"><span class="tag">Current high bid</span><span class="big" id="highBid">$0.05</span></div>
+      <div class="row"><span class="tag">Held by</span><span id="holder" class="bot">House bot</span></div>
+      <div class="row"><span class="tag" style="color:var(--red)">Your exposure if you fold now</span><span id="exposure" class="big" style="color:var(--red)">$0.00</span></div>
+      <div class="meter"><div id="meterFill"></div></div>
+      <p class="dim" id="hint" style="margin:10px 0 0; font-size:13px">The bot just bid 5¢. It's yours for 10¢. Easy money… right?</p>
+    </div>
+    <div class="card">
+      <p class="tag" style="margin:0 0 8px">Your move</p>
+      <div class="chiprow">
+        <button class="chip" data-inc="10">+10¢</button>
+        <button class="chip" data-inc="25">+25¢</button>
+        <button class="chip" data-inc="50">+50¢</button>
+      </div>
+      <button class="btn red" id="foldBtn">Fold, pay my bid, get nothing</button>
+      <p class="dim" id="botLine" style="margin:12px 0 0; font-size:14px; min-height:20px"></p>
+    </div>
+  </div>
+
+  <!-- SCREEN: RESULT -->
+  <div id="result" class="hidden">
+    <div class="card">
+      <div class="big" id="resultTitle"></div>
+      <div class="row" style="margin-top:14px"><span class="tag">You paid</span><span id="rYou" class="you"></span></div>
+      <div class="row"><span class="tag">Bot paid</span><span id="rBot" class="bot"></span></div>
+      <div class="row"><span class="tag">The dollar was worth</span><span>$1.00</span></div>
+      <div class="row"><span class="tag" style="color:var(--gold)">The house collected</span><span id="rHouse" style="color:var(--gold)"></span></div>
+      <div class="row"><span class="tag">Combined loss (you + bot)</span><span id="rLoss" style="color:var(--red)"></span></div>
+      <div class="lesson" id="lessonBox"></div>
+      <button class="btn" id="againBtn">Play again</button>
+    </div>
+  </div>
+
+  <div class="foot">Inspired by Martin Shubik, "The Dollar Auction Game" (Journal of Conflict Resolution, 1971). A lab experiment. No real money. The house is fictional, but the trap is real.</div>
+</div>
+
+<script>
+(function(){
+  var S = { phase:'intro', bid:5, holder:'bot', exposure:0, botCeil:0, house:0, games:0 };
+
+  var $ = function(id){ return document.getElementById(id); };
+  var fmt = function(c){ return '$' + (c/100).toFixed(2); };
+
+  function show(id){ ['intro','walkaway','auction','result'].forEach(function(x){ $(x).classList.toggle('hidden', x!==id); }); }
+
+  // Bot's secret ceiling: the price at which it will finally fold.
+  // Weighted so it's usually cheap-ish but sometimes goes way past the dollar.
+  function rollCeiling(){
+    var r = Math.random();
+    if (r < 0.30) return 35 + Math.floor(Math.random()*41);      // 35-75  (you can win cheap)
+    if (r < 0.70) return 76 + Math.floor(Math.random()*75);      // 76-150 (past the dollar: the trap)
+    if (r < 0.90) return 151 + Math.floor(Math.random()*150);    // 151-300
+    return 301 + Math.floor(Math.random()*300);                  // 301-600 (runaway escalation)
+  }
+
+  function startAuction(){
+    S.bid = 5; S.holder = 'bot'; S.exposure = 0;
+    S.botCeil = rollCeiling();
+    $('highBid').textContent = fmt(S.bid);
+    $('holder').textContent = 'House bot';
+    $('holder').className = 'bot';
+    $('exposure').textContent = fmt(0);
+    $('meterFill').style.width = Math.min(100, S.bid/3) + '%';
+    $('hint').textContent = 'The bot just bid 5¢. It\'s yours for 10¢. Easy money… right?';
+    $('botLine').textContent = '';
+    show('auction');
+  }
+
+  function render(){
+    $('highBid').textContent = fmt(S.bid);
+    $('holder').textContent = (S.holder==='you' ? 'You' : 'House bot');
+    $('holder').className = (S.holder==='you' ? 'you' : 'bot');
+    $('exposure').textContent = fmt(S.exposure);
+    $('meterFill').style.width = Math.min(100, S.bid/3) + '%';
+    if (S.holder==='you'){
+      $('hint').innerHTML = 'You hold the top bid at <b style="color:var(--ink)">'+fmt(S.bid)+'</b>. If the bot folds, the dollar is yours. But if it tops you, you become the second bidder, and second place <b style="color:var(--red)">pays</b>.';
+    } else {
+      $('hint').innerHTML = 'The bot holds <b style="color:var(--ink)">'+fmt(S.bid)+'</b>. Fold and you lose <b style="color:var(--red)">'+fmt(S.exposure)+'</b> for nothing. Raise and you might win a dollar.';
+    }
+  }
+
+  function botRespond(){
+    // Bot always tops the player by 5¢, unless the player has passed its ceiling.
+    if (S.bid >= S.botCeil){
+      // Bot folds. Player wins.
+      var win = 100 - S.bid; // player pays bid, gets $1
+      $('botLine').textContent = 'The bot folds. It refuses to go higher.';
+      setTimeout(function(){ finish('you', win); }, 700);
+    } else {
+      S.bid += 5; S.holder = 'bot';
+      $('botLine').textContent = 'The bot tops you: ' + fmt(S.bid) + '. Are you sure?';
+      render();
+      // Tension grows: the bot is now past what it "should" pay sometimes
+      if (S.bid > 100 && Math.random() < 0.5){
+        $('hint').innerHTML = 'The bid is past the dollar. The bot keeps going. This is the part that breaks people.';
+      }
+    }
+  }
+
+  function finish(winner, youNet){
+    S.games++;
+    var youPaid = youNet < 0 ? -youNet : youNet; // hmm, recompute cleanly below
+    // Clean recompute: winner pays their final bid; loser pays their bid too.
+    var youBid = S.exposure;           // cents you've committed
+    var botBid = S.bid - (S.holder==='you' ? 0 : 5); // bot's current commitment
+    // Actually simpler: track committed amounts at fold time.
+    // If player won: player pays S.bid, bot pays S.bid-5 (its last bid before folding)
+    // If bot won: bot pays S.bid, player pays S.exposure
+    var youPay, botPay;
+    if (winner==='you'){ youPay = S.bid; botPay = S.bid - 5; }
+    else { botPay = S.bid; youPay = S.exposure; }
+    var houseTake = youPay + botPay;
+    var combinedLoss = youPay + botPay - 100;
+    S.house += houseTake;
+
+    $('resultTitle').textContent = winner==='you'
+      ? (youPay <= 100 ? 'You won the dollar.' : 'You won. You lost.')
+      : 'The bot won the dollar.';
+    $('rYou').textContent = fmt(youPay);
+    $('rBot').textContent = fmt(botPay);
+    $('rHouse').textContent = fmt(houseTake);
+    $('rLoss').textContent = fmt(combinedLoss);
+
+    var lesson = '';
+    if (winner==='you' && youPay <= 100){
+      lesson = '<h3>You actually beat it</h3><p>You paid '+fmt(youPay)+' for a dollar. Net: +'+fmt(100-youPay)+'. The bot paid '+fmt(botPay)+' for nothing. In Shubik\'s classroom runs, most games ended with both bidders losing and the dollar going for $3–$5. You escaped the trap, this time.</p>';
+    } else if (winner==='you'){
+      lesson = '<h3>You won the auction. You still lost.</h3><p>You paid '+fmt(youPay)+' for a dollar worth $1.00, a net loss of '+fmt(youPay-100)+'. That\'s the paradox: winning can be losing. The bot paid '+fmt(botPay)+' for nothing too. The house took '+fmt(houseTake)+' for a dollar bill.</p>';
+    } else {
+      lesson = '<h3>This is the trap, in full.</h3><p>You folded and paid '+fmt(youPay)+' for nothing. The bot paid '+fmt(botPay)+' for a dollar, also a loss. Together you handed the house '+fmt(houseTake)+' for a bill worth $1.00. Both of you lost. That\'s not a bug in the game; it\'s the game.</p>';
+    }
+    lesson += '<p style="margin-top:10px"><b>The real lesson:</b> once you\'re committed, folding feels like losing, so you raise, and raising makes folding worse. Economists call it <i>escalation of commitment</i>. Shubik\'s 1971 paper showed it\'s a model of arms races and sunk-cost wars. The only winning move is not to bid, or to bid once and fold immediately.</p>';
+    lesson += '<p class="dim" style="margin-top:8px">House total across your games: <b style="color:var(--gold)">'+fmt(S.house)+'</b> ('+S.games+' auction'+(S.games===1?'':'s')+').</p>';
+    $('lessonBox').innerHTML = lesson;
+    show('result');
+  }
+
+  $('startBtn').addEventListener('click', startAuction);
+  $('walkBtn').addEventListener('click', function(){ show('walkaway'); });
+  $('walkPlayBtn').addEventListener('click', startAuction);
+  $('foldBtn').addEventListener('click', function(){
+    if (S.holder==='you') return; // can't fold when you hold the top bid and would win
+    finish('bot', -S.exposure);
+  });
+  document.querySelectorAll('.chip').forEach(function(ch){
+    ch.addEventListener('click', function(){
+      if (S.holder!=='bot') return;
+      S.bid += parseInt(ch.dataset.inc,10);
+      S.holder = 'you'; S.exposure = S.bid;
+      $('botLine').textContent = '';
+      render();
+      setTimeout(botRespond, 650);
+    });
+  });
+  $('againBtn').addEventListener('click', startAuction);
+})();
+</script>
+<script>
+(function(){var used=false;function mark(){if(used)return;used=true;
+  try{window.goatcounter&&window.goatcounter.count({path:"lab-used",title:"lab used",event:true})}catch(e){}}
+ document.addEventListener("click",mark);document.addEventListener("keydown",mark);})();
+</script>
+<script data-goatcounter="https://simpaticolabs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
