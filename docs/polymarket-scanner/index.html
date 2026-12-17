@@ -66,21 +66,7 @@
     <p class="sub">Browse live prediction markets: sort by volume, liquidity, probability, newest or closing-soonest, search by keyword, and see the crowd's implied probability at a glance.</p>
   </header>
 
-  <!-- Compact strip: cross-link to Market Movers + paid data product (the only payment surface). Slimmed so the live market list reaches the eye sooner. -->
-  <div style="display:flex;flex-wrap:wrap;gap:.4rem .9rem;align-items:center;background:#f0e7dd;border-left:4px solid var(--terra);padding:8px 12px;border-radius:8px;margin:0 0 1rem;font-size:.9rem;color:var(--ink)">
-    <span><a href="./movers/" style="color:var(--terra-d);font-weight:600">Market Movers (24h) →</a> · <a href="./trends/" style="color:var(--terra-d);font-weight:600">trends →</a></span>
-    <span style="opacity:.75">|</span>
-    <span>Need this data in your app? <a href="https://apify.com/builtbytobias/prediction-market-scanner" data-goatcounter-click="pay-apify-scanner" data-goatcounter-title="Apify link from the scanner" style="color:var(--terra-d);font-weight:600" rel="noopener">Paid API — Polymarket + Kalshi odds, volume and cross-venue spreads · $2 / 1,000 markets →</a></span>
-  </div>
-
-  <!-- Notable Movers spotlight (populated by JS) -->
-  <div id="movers-spotlight" style="display:none;background:var(--card);border:1px solid var(--terra);border-radius:12px;padding:10px 14px;margin:0 0 .8rem">
-    <div style="font-weight:600;font-size:.95rem;margin-bottom:.4rem">Notable Movers (24h)</div>
-    <div id="movers-list" style="font-size:.88rem"></div>
-    <div style="font-size:.78rem;color:var(--sub);margin-top:.3rem">See all on <a href="./movers/" style="color:var(--terra-d)">Market Movers →</a></div>
-  </div>
-
-  <div class="controls">
+<div class="controls">
     <input type="search" id="q" placeholder="Search markets (e.g. election, bitcoin, fed)…" aria-label="Search markets">
     <label>Sort
       <select id="sort">
@@ -110,6 +96,22 @@
     <label><input type="checkbox" id="watched"> ⭐ Watched</label>
     <button id="refresh" style="padding:.5rem .9rem;border:0;border-radius:10px;background:var(--terra);color:#fff;font-weight:600;cursor:pointer">↻</button>
   </div>
+
+  <!-- Compact strip: cross-link to Market Movers + paid data product (the only payment surface). Slimmed so the live market list reaches the eye sooner. -->
+  <div style="display:flex;flex-wrap:wrap;gap:.4rem .9rem;align-items:center;background:#f0e7dd;border-left:4px solid var(--terra);padding:8px 12px;border-radius:8px;margin:0 0 1rem;font-size:.9rem;color:var(--ink)">
+    <span><a href="./movers/" style="color:var(--terra-d);font-weight:600">Market Movers (24h) →</a> · <a href="./trends/" style="color:var(--terra-d);font-weight:600">trends →</a></span>
+    <span style="opacity:.75">|</span>
+    <span>Need this data in your app? <a href="https://apify.com/builtbytobias/prediction-market-scanner" data-goatcounter-click="pay-apify-scanner" data-goatcounter-title="Apify link from the scanner" style="color:var(--terra-d);font-weight:600" rel="noopener">Paid API — Polymarket + Kalshi odds, volume and cross-venue spreads · $2 / 1,000 markets →</a></span>
+  </div>
+
+  <!-- Notable Movers spotlight (populated by JS) -->
+  <div id="movers-spotlight" style="display:none;background:var(--card);border:1px solid var(--terra);border-radius:12px;padding:10px 14px;margin:0 0 .8rem">
+    <div style="font-weight:600;font-size:.95rem;margin-bottom:.4rem">Notable Movers (24h)</div>
+    <div id="movers-list" style="font-size:.88rem"></div>
+    <div style="font-size:.78rem;color:var(--sub);margin-top:.3rem">See all on <a href="./movers/" style="color:var(--terra-d)">Market Movers →</a></div>
+  </div>
+
+  
 
   <div id="status">Loading live markets…</div>
 
