@@ -1,5 +1,18 @@
 [
   {
+    "slug": "why-a-bookmaker-s-prices-add-up-to-103-and-a-prediction-market-s-are-s",
+    "title": "Why a bookmaker's prices add up to 103% \u2014 and a prediction market's are supposed to add up to 100",
+    "blurb": "On a football betting site, the three prices of a match add up to about 103%. That's not a rounding error. It's the fee, and it's hidden in plain sight. On a prediction market, the",
+    "excerpt": "On a football betting site, the three prices of a match add up to about 103%. That's not a rounding error. It's the fee, and it's hidden in plain sight. On a prediction market, the two prices of a yes/no contract are supposed to add up to exactly 100. When they don't, something different is going on. Knowing which rule you're looking at tells you what the price on the screen is actually charging you. The bookmaker's rule: prices sum to more than 100, on purpose.",
+    "date": "2026-12-18",
+    "citations": [
+      "https://arxiv.org/html/2610.23517v4",
+      "https://builtbytobias.com/polymarket-scanner/",
+      "https://edge-bets.app/blog/margen-casa-vig-overround"
+    ],
+    "image": null
+  },
+  {
     "slug": "the-war-of-the-bucket-killed-about-2-000-men-and-it-wasn-t-fought-over",
     "title": "The War of the Bucket killed about 2,000 men \u2014 and it wasn't fought over the bucket",
     "blurb": "The War of the Bucket killed roughly 2,000 men in 1325, and historians mostly agree it wasn't fought over the bucket at all. The pail (a wooden bucket allegedly taken from a well i",
