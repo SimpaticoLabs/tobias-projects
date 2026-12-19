@@ -189,7 +189,7 @@ function parse(m){
     let yi = outcomes.indexOf("Yes"); if(yi<0) yi = outcomes.findIndex(function(o){ return /^yes$/i.test(String(o).trim()); });
     const evt = (m.events && m.events[0] && m.events[0].title) || null;
     return { q:m.question, slug:m.slug, vol:+m.volume||0, vol24:+m.volume24hr||0, liq:+m.liquidity||0,
-      end:m.endDate, start:m.startDate, topOutcome:outcomes[t], topProb:prices[t], yesProb: yi>=0 ? prices[yi] : null, yesOutcome: yi>=0 ? outcomes[yi] : null, delta24h:+m.oneDayPriceChange||0, evt:evt, tokenId:(function(){try{var c=JSON.parse(m.clobTokenIds||"[]");return c[0]||null}catch(e){return null}})(), trending:!!((+m.volume24hr||0) > 10000 && (+m.volume||0) > 0 && (+m.volume24hr||0)/(+m.volume||0) > 0.3) };
+      end:m.endDate, start:m.startDate, topOutcome:outcomes[t], topProb:prices[t], yesProb: yi>=0 ? prices[yi] : null, yesOutcome: yi>=0 ? outcomes[yi] : null, delta24h:+m.oneDayPriceChange||0, evt:evt, res:(m.umaResolutionStatus||null), tokenId:(function(){try{var c=JSON.parse(m.clobTokenIds||"[]");return c[0]||null}catch(e){return null}})(), trending:!!((+m.volume24hr||0) > 10000 && (+m.volume||0) > 0 && (+m.volume24hr||0)/(+m.volume||0) > 0.3) };
   }catch(e){ return null; }
 }
 
@@ -208,7 +208,7 @@ function toggleWatched(slug){
 
 function renderTopMovers(){
   // Drop markets closing within 2 days (live games etc.) — same rule as the daily table, so the spotlight is signal, not noise.
-  var sorted = MARKETS.filter(function(m){ if(!m.delta24h || Math.abs(m.delta24h) < 0.005) return false; var d=daysLeft(m.end); return d==null || d>2; }).sort(function(a,b){ return Math.abs(b.delta24h) - Math.abs(a.delta24h); });
+  var sorted = MARKETS.filter(function(m){ if(!m.delta24h || Math.abs(m.delta24h) < 0.005) return false; if(m.vol24 >= m.vol) return false; var d=daysLeft(m.end); return d==null || d>2; }).sort(function(a,b){ return Math.abs(b.delta24h) - Math.abs(a.delta24h); });
   var top = sorted.slice(0,5);
   var el = $("#movers-spotlight");
   var list = $("#movers-list");
@@ -231,7 +231,7 @@ function render(){
   let rows = MARKETS.filter(m => !q || m.q.toLowerCase().includes(q) || (m.evt && m.evt.toLowerCase().includes(q)));
   // "Active only" (on by default): hide dead markets with negligible 24h volume so the
   // first screen isn't filled with markets nobody is trading. Uncheck to see everything.
-  if($("#active").checked) rows = rows.filter(m => m.vol24 >= 10000);
+  if($("#active").checked) rows = rows.filter(m => m.vol24 >= 10000 && !(m.end && daysLeft(m.end) < 0));
   if(dir==="up") rows = rows.filter(m => m.delta24h && m.delta24h > 0.002);
   if(dir==="down") rows = rows.filter(m => m.delta24h && m.delta24h < -0.002);
   if(soon) rows = rows.filter(m => { const d=daysLeft(m.end); return d!=null && d>=0 && d<=7; });
@@ -259,7 +259,7 @@ function render(){
       '<button onclick="event.preventDefault();event.stopPropagation();toggleWatched(\''+m.slug+'\')" style="background:none;border:none;font-size:1.1rem;cursor:pointer;padding:.3rem .5rem;color:'+(star==='★'?'#e6a800':'var(--sub)')+';line-height:1" title="Watch/unwatch">'+star+'</button>' +
       '<a class="mkt" href="https://polymarket.com/event/'+encodeURIComponent(m.slug)+'" target="_blank" rel="noopener" style="flex:1">' +
       '<div class="prob"><div class="p">'+Math.round((m.yesProb!=null?m.yesProb:m.topProb)*100)+'%</div><div class="o">'+(m.yesProb!=null?'Yes':(m.topOutcome||"").slice(0,10))+'</div></div>' +
-      '<div class="q">'+m.q+'<div class="meta">'+(m.evt?esc(m.evt)+' · ':'')+fmtEnd(m.end)+' · $'+fmtNum(m.vol)+' total vol'+(m.delta24h?' · '+(m.delta24h>0?'+':'')+(m.delta24h*100).toFixed(1)+' pts 24h':'')+'</div></div>' +
+      '<div class="q">'+m.q+'<div class="meta">'+(m.evt?esc(m.evt)+' · ':'')+fmtEnd(m.end)+' · $'+fmtNum(m.vol)+' total vol'+(m.delta24h?' · '+(m.delta24h>0?'+':'')+(m.delta24h*100).toFixed(1)+' pts 24h':'')+(m.res?' · <span style="color:#b8562f">resolution '+esc(m.res)+'</span>':'')+'</div></div>' +
       '<div class="stat"><b>$'+fmtNum(showTotal?m.vol:m.vol24)+'</b>'+(showTotal?"total":"24h vol")+'</div>' +
       '<div class="stat" title="Order book depth within 2¢ of the mid price (USD)"><b>'+(BOOKS_LOADED?(m.depth==null?'no book':'$'+fmtNum(m.depth)):'…')+'</b>depth ±2¢</div>' +
       '<div class="stat" title="Best ask minus best bid"><b>'+(BOOKS_LOADED?(m.spread==null?'—':(m.spread*100).toFixed(1)+'¢'):'…')+'</b>spread</div></a></div>';
