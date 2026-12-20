@@ -1,5 +1,18 @@
 [
   {
+    "slug": "the-city-that-was-nine-feet-from-being-buried-in-horse-manure-and-the-",
+    "title": "The city that was nine feet from being buried in horse manure, and the experts who gave up on saving it",
+    "blurb": "In 1894, The Times of London calculated that if things went on as they were, every street in the city would be buried under nine feet of horse manure within 50 years. Nobody though",
+    "excerpt": "In 1894, The Times of London calculated that if things went on as they were, every street in the city would be buried under nine feet of horse manure within 50 years. Nobody thought there was a way out. The world's first international urban-planning conference met in New York in 1898 to solve it. It gave up after three days. Then the problem simply vanished, solved by something none of the planners had on their agenda. The scale of the problem.",
+    "date": "2026-12-20",
+    "citations": [
+      "https://fee.org/articles/the-great-horse-manure-crisis-of-1894/",
+      "https://thebreakthrough.org/articles/revolutionary-engines",
+      "https://www.historic-uk.com/HistoryUK/HistoryofBritain/Great-Horse-Manure-Crisis-of-1894/"
+    ],
+    "image": null
+  },
+  {
     "slug": "only-4-of-22-prediction-market-tools-publish-how-delayed-their-data-is",
     "title": "Only 4 of 22 prediction-market tools publish how delayed their data is. The rest just say \"real-time.\"",
     "blurb": "Of 22 prediction-market tools compared in 2026, only four publish a latency figure: how much delay between a trade happening on Polymarket and the tool showing it to you. The other",
