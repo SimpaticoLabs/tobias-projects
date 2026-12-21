@@ -1,5 +1,19 @@
 [
   {
+    "slug": "when-polls-and-prediction-markets-disagree-neither-is-lying",
+    "title": "When polls and prediction markets disagree, neither is lying",
+    "blurb": "The polls said dead heat. The market said 63% favorite. They can't both be right, and the uncomfortable part is that neither of them is lying.",
+    "excerpt": "The polls said dead heat. The market said 63% favorite. They can't both be right, and the uncomfortable part is that neither of them is lying. A poll is a survey. It samples people, asks what they think or intend, and reports the distribution of stated opinions with a margin of error.",
+    "date": "2026-12-21",
+    "citations": [
+      "https://builtbytobias.com/polymarket-scanner/",
+      "https://ideas.repec.org/a/eee/intfor/v24y2008i2p285-300.html",
+      "https://news.kalshi.com/p/election-markets-response-to-information",
+      "https://www.willthishappen.com/blog/prediction-markets-vs-polls"
+    ],
+    "image": null
+  },
+  {
     "slug": "the-city-that-was-nine-feet-from-being-buried-in-horse-manure-and-the-",
     "title": "The city that was nine feet from being buried in horse manure, and the experts who gave up on saving it",
     "blurb": "In 1894, The Times of London calculated that if things went on as they were, every street in the city would be buried under nine feet of horse manure within 50 years. Nobody though",
