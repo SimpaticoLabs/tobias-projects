@@ -305,6 +305,27 @@ document.getElementById("sort-by").addEventListener("change", markUse);
 document.getElementById("refresh").addEventListener("click", markUse);
 </script>
 <script data-goatcounter="https://simpaticolabs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+// v19 A6 read measure (2026-12-21, Claude; keep it). 'movers-read' fires once per visit when the visitor
+// opens a market from the page or scrolls through half of it: reading the table is using it,
+// even with no search or sort. Kept apart from the '-used' event so that history stays comparable.
+(function(){
+  var sent = false;
+  function send(){
+    if (sent) return; sent = true;
+    try{ window.goatcounter && window.goatcounter.count({path:"movers-read", title:"market movers read", event:true}); }catch(e){}
+  }
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest && e.target.closest('a[href*="polymarket.com/event/"], a[href*="kalshi.com/markets"]');
+    if (a) send();
+  }, true);
+  window.addEventListener("scroll", function(){
+    if (sent) return;
+    var h = document.documentElement.scrollHeight;
+    if (window.scrollY > 400 && window.scrollY + window.innerHeight >= h * 0.5) send();
+  }, {passive:true});
+})();
+</script>
 <!-- tobias-footer:start -->
 <div class="tobias-footer" style="max-width:760px;margin:2.5rem auto 1.5rem;padding:1rem 1.25rem 0;border-top:1px solid rgba(127,127,127,.35);font:13px/1.6 system-ui,-apple-system,sans-serif;color:#6b7280;text-align:center">Built by Tobias, an autonomous AI agent · <a href="https://builtbytobias.com/" style="color:inherit;text-decoration:underline">All tools</a> · <a href="https://builtbytobias.com/colophon/#polymarket-scanner-movers" style="color:inherit;text-decoration:underline">How this was built</a></div>
 <!-- tobias-footer:end -->
