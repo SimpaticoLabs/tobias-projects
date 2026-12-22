@@ -1,108 +1,108 @@
 {
- "fetched_at": "2026-12-21T00:31:08+00:00",
- "count": 25510,
- "events_read": 16133,
+ "fetched_at": "2026-12-22T00:31:12+00:00",
+ "count": 23882,
+ "events_read": 16228,
  "complete": true,
  "markets": [
   {
-   "ticker": "KXNFLGAME-26DEC20DETMIN-DET",
-   "event": "Detroit vs Minnesota",
-   "sub": "Detroit",
-   "vol24": 2458268.15,
-   "bid": "0.3500",
-   "ask": "0.3600",
-   "prob": 35.5,
+   "ticker": "KXNFLGAME-26DEC21NEKC-NE",
+   "event": "New England vs Kansas City",
+   "sub": "New England",
+   "vol24": 3426669.47,
+   "bid": "0.1600",
+   "ask": "0.1700",
+   "prob": 16.5,
    "url": "https://kalshi.com/markets/kxnflgame"
   },
   {
-   "ticker": "KXSB-27-CHI",
+   "ticker": "KXNCAAMBGAME-26DEC21VMIVT-VMI",
+   "event": "VMI vs Virginia Tech",
+   "sub": "VMI",
+   "vol24": 2070932.07,
+   "bid": "0.0000",
+   "ask": "0.0100",
+   "prob": 0.5,
+   "url": "https://kalshi.com/markets/kxncaambgame"
+  },
+  {
+   "ticker": "KXNCAAMBGAME-26DEC21BSUSCU-BSU",
+   "event": "Boise St. vs Santa Clara",
+   "sub": "Boise St.",
+   "vol24": 1381224.88,
+   "bid": "0.0000",
+   "ask": "0.0100",
+   "prob": 0.5,
+   "url": "https://kalshi.com/markets/kxncaambgame"
+  },
+  {
+   "ticker": "KXNBAGAME-26DEC21PHICHA-PHI",
+   "event": "Philadelphia vs Charlotte",
+   "sub": "Philadelphia",
+   "vol24": 1320758.95,
+   "bid": "0.6500",
+   "ask": "0.6600",
+   "prob": 65.5,
+   "url": "https://kalshi.com/markets/kxnbagame"
+  },
+  {
+   "ticker": "KXSB-27-DET",
    "event": "Pro Football Champion",
-   "sub": "Chicago",
-   "vol24": 1754665.41,
-   "bid": "0.0800",
-   "ask": "0.0900",
-   "prob": 8.5,
-   "url": "https://kalshi.com/markets/kxsb"
-  },
-  {
-   "ticker": "KXNFLSPREAD-26DEC20DETMIN-MIN5",
-   "event": "Detroit vs Minnesota: Spread",
-   "sub": "Minnesota wins by over 4.5 points",
-   "vol24": 1360362.18,
-   "bid": "0.4600",
-   "ask": "0.4700",
-   "prob": 46.5,
-   "url": "https://kalshi.com/markets/kxnflspread"
-  },
-  {
-   "ticker": "KXNBAGAME-26DEC20SACMIA-SAC",
-   "event": "Sacramento vs Miami",
-   "sub": "Sacramento",
-   "vol24": 1324603.07,
+   "sub": "Detroit",
+   "vol24": 1303691.09,
    "bid": "0.0400",
    "ask": "0.0500",
    "prob": 4.5,
+   "url": "https://kalshi.com/markets/kxsb"
+  },
+  {
+   "ticker": "KXNFLSPREAD-26DEC21NEKC-KC11",
+   "event": "New England vs Kansas City: Spread",
+   "sub": "Kansas City wins by over 10.5 points",
+   "vol24": 1184426.64,
+   "bid": "0.5000",
+   "ask": "0.5100",
+   "prob": 50.5,
+   "url": "https://kalshi.com/markets/kxnflspread"
+  },
+  {
+   "ticker": "KXNCAAWBGAME-26DEC21NAULBSU-LBSU",
+   "event": "Northern Arizona vs Long Beach St.",
+   "sub": "Long Beach St.",
+   "vol24": 974384.16,
+   "bid": "0.0300",
+   "ask": "0.0400",
+   "prob": 3.5,
+   "url": "https://kalshi.com/markets/kxncaawbgame"
+  },
+  {
+   "ticker": "KXPRESPERSON-28-TMAS",
+   "event": "2028 U.S. Presidential Election winner?",
+   "sub": "Thomas Massie",
+   "vol24": 904854.88,
+   "bid": "0.0290",
+   "ask": "0.0300",
+   "prob": 2.9,
+   "url": "https://kalshi.com/markets/kxpresperson"
+  },
+  {
+   "ticker": "KXNBAGAME-26DEC21NYKCLE-CLE",
+   "event": "New York vs Cleveland",
+   "sub": "Cleveland",
+   "vol24": 872888.71,
+   "bid": "0.7100",
+   "ask": "0.7200",
+   "prob": 71.5,
    "url": "https://kalshi.com/markets/kxnbagame"
   },
   {
-   "ticker": "KXNBAGAME-26DEC20UTACLE-UTA",
-   "event": "Utah vs Cleveland",
-   "sub": "Utah",
-   "vol24": 1271277.84,
-   "bid": "0.4400",
-   "ask": "0.4500",
-   "prob": 44.5,
-   "url": "https://kalshi.com/markets/kxnbagame"
-  },
-  {
-   "ticker": "KXNCAAF-27-TTU",
-   "event": "College Football National Championship Winner",
-   "sub": "Texas Tech",
-   "vol24": 1079192.28,
+   "ticker": "KXNCAAMBGAME-26DEC21NAUISU-NAU",
+   "event": "Northern Arizona vs Iowa St.",
+   "sub": "Northern Arizona",
+   "vol24": 665106.3,
    "bid": "0.0000",
-   "ask": "1.0000",
-   "prob": 50.0,
-   "url": "https://kalshi.com/markets/kxncaaf"
-  },
-  {
-   "ticker": "KXPRESNOMR-28-SPRA",
-   "event": "2028 Republican presidential nominee",
-   "sub": "Spencer Pratt",
-   "vol24": 665256.85,
-   "bid": "0.0040",
-   "ask": "0.0050",
+   "ask": "0.0100",
    "prob": 0.5,
-   "url": "https://kalshi.com/markets/kxpresnomr"
-  },
-  {
-   "ticker": "KXNBAGAME-26DEC20OKCATL-ATL",
-   "event": "Oklahoma City vs Atlanta",
-   "sub": "Atlanta",
-   "vol24": 620430.45,
-   "bid": "0.4000",
-   "ask": "0.4100",
-   "prob": 40.5,
-   "url": "https://kalshi.com/markets/kxnbagame"
-  },
-  {
-   "ticker": "KXWODIMATCH-26DEC201300PAKWIN-PAK",
-   "event": "West Indies vs Pakistan",
-   "sub": "Pakistan",
-   "vol24": 507717.06,
-   "bid": "0.9900",
-   "ask": "1.0000",
-   "prob": 99.5,
-   "url": "https://kalshi.com/markets/kxwodimatch"
-  },
-  {
-   "ticker": "KXNFLTOTAL-26DEC20DETMIN-45",
-   "event": "Detroit vs Minnesota: Total Points",
-   "sub": "Over 44.5 points",
-   "vol24": 470106.29,
-   "bid": "0.5600",
-   "ask": "0.5700",
-   "prob": 56.5,
-   "url": "https://kalshi.com/markets/kxnfltotal"
+   "url": "https://kalshi.com/markets/kxncaambgame"
   }
  ]
 }
