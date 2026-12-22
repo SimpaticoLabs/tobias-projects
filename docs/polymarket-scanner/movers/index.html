@@ -147,7 +147,7 @@ function fmtDollar(v){
   return "$"+Math.round(v);
 }
 
-function fmtPct(v){ return (v>0?"+":"")+v.toFixed(2)+"%"; }
+function fmtPct(v){ return (v>0?"+":"")+v.toFixed(1)+" pts"; } // moves are percentage POINTS, one unit everywhere (matches the daily snapshot's "35.9 pts")
 
 function getYesProb(m){
   try{
@@ -212,7 +212,7 @@ function render(movers){
   document.getElementById("s-total").textContent = total;
   document.getElementById("s-up").textContent = up;
   document.getElementById("s-dn").textContent = dn;
-  document.getElementById("s-avg").textContent = avg.toFixed(2)+"pp";
+  document.getElementById("s-avg").textContent = avg.toFixed(1)+" pts";
 
   var q = (document.getElementById("q").value||"").toLowerCase().trim();
   var dirFilter = document.getElementById("dir-filter").value;
