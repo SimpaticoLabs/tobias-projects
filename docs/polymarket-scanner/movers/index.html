@@ -169,10 +169,14 @@ function significance(m){
 function established(m){
   // A market can rank only if it is not brand new and not finished: when 24h volume
   // equals total volume the market just opened, and an ended market's move is a
-  // resolution artifact. Both are noise on the movers list.
+  // resolution artifact. Both are noise on the movers list. The last two checks
+  // enforce the page's own promise ("at least $5k traded in 24 hours, and not
+  // closing within two days, which leaves out games being played").
   if((m.volume24hr||0) <= 0) return false;
   if((m.volume||0) <= (m.volume24hr||0)) return false;
+  if((m.volume24hr||0) < 5000) return false;
   if(m.endDate && new Date(m.endDate).getTime() < Date.now()) return false;
+  if(m.endDate && (new Date(m.endDate).getTime() - Date.now()) < 2*864e5) return false;
   return true;
 }
 
