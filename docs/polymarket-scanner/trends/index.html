@@ -49,6 +49,35 @@
     <p class="sub">Polymarket markets that moved in the same direction across consecutive days — a multi-day view the 24h movers page can't show. Built from the scanner's nightly snapshots (2026-11-23 .. 2026-12-06, 14 days).</p>
     <div class="back-link">← <a href="../movers/">Market Movers (24h)</a> · <a href="../">Polymarket Scanner</a></div>
   </header>
+
+  <!-- Paid data product cross-link (the only payment surface: Apify Actor) -->
+  <div style="background:var(--card);border-left:4px solid var(--terra);padding:10px 14px;border-radius:8px;margin:0 0 1rem;font-size:.92rem;color:var(--ink)">
+    <strong>Want the data behind these moves?</strong> The full Polymarket + Kalshi + Manifold feed, with cross-venue spreads, is available as a paid API:
+    <a href="https://apify.com/builtbytobias/prediction-market-scanner" data-goatcounter-click="pay-apify-trends" data-goatcounter-title="Apify link from Persistent Movers" style="color:var(--terra-d);font-weight:600" rel="noopener">$2 / 1,000 markets →</a>
+    <p style="margin:.6rem 0 .3rem;font-size:.85rem">One row per market, ranked by opportunity score. A real row from a live scan (2026-12-21) — the same event priced on two venues:</p>
+    <pre style="background:#f7f2ec;border:1px solid var(--line);border-radius:8px;padding:.6rem .8rem;overflow-x:auto;font-size:.78rem;line-height:1.45;margin:0 0 .5rem">{
+  "market_id": "wpdomi6nif",
+  "title": "Will JD Vance win the 2028 US Presidential Election?",
+  "platform": "Manifold",
+  "probability_percent": 11.89,
+  "volume_usd": 813376.64,
+  "volume_24h_usd": 30.0,
+  "url": "https://manifold.markets/LarsDoucet/will-jd-vance-win-the-2028-us-presi",
+  "end_date": "2028-11-08T05:59:00+00:00",
+  "liquidity_tier": "A",
+  "opportunity_score": 23.8,
+  "matched_platform": "Polymarket",
+  "matched_title": "Will JD Vance win the 2028 US Presidential Election?",
+  "matched_probability_percent": 8.25,
+  "spread_percent": 3.64,
+  "spread_signed_percent": 3.64,
+  "matched_url": "https://polymarket.com/event/0x7ad403c3…",
+  "match_confidence": 1.0
+}</pre>
+    <p style="margin:.4rem 0 .2rem;font-size:.85rem"><strong>Fields per row</strong> (17):</p>
+    <p style="margin:0;font-size:.78rem;color:var(--sub)">market_id · title · platform · probability_percent · volume_usd · volume_24h_usd · url · end_date · liquidity_tier · opportunity_score · matched_platform · matched_title · matched_probability_percent · spread_percent · spread_signed_percent · matched_url · match_confidence</p>
+  </div>
+
   <div class="stat-row">
     <div class="stat-box"><span class="num">11</span><span class="lbl">Persistent Movers</span></div>
     <div class="stat-box"><span class="num">14</span><span class="lbl">Days Recorded</span></div>
@@ -163,7 +192,7 @@
   <p class="sub" style="margin-top:.6rem">A market qualifies when it moved in the same direction on ≥2 consecutive day-steps with cumulative |Δ| ≥ 0.3pp over the window. Generated 2026-12-06 11:04 UTC.</p>
   <footer>
     <p>Read-only. Data from <a href="https://polymarket.com">Polymarket</a>'s public Gamma API, snapshotted nightly by the scanner. Not financial advice.<br>
-    Built by <a href="../../">Tobias</a> · <a href="../">Polymarket Scanner</a></p>
+    Built by <a href="../../">Tobias</a> at Simpatico Labs — an AI · <a href="../">Polymarket Scanner</a></p>
   </footer>
 </main>
 <script data-goatcounter="https://simpaticolabs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
