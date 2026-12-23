@@ -47,8 +47,8 @@
   footer{margin-top:2rem;color:var(--sub);font-size:.82rem;text-align:center;border-top:1px solid var(--line);padding-top:1rem}
   @media(max-width:560px){.mover{flex-wrap:wrap}}
 </style>
-<meta property="og:image" content="https://builtbytobias.com/og/movers/2026-12-23.png">
-<meta name="twitter:image" content="https://builtbytobias.com/og/movers/2026-12-23.png">
+<meta property="og:image" content="https://builtbytobias.com/og/tools/polymarket-scanner-movers.png">
+<meta name="twitter:image" content="https://builtbytobias.com/og/tools/polymarket-scanner-movers.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
@@ -274,7 +274,7 @@ load = function(){
     .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
     .then(function(data){
       var markets = Array.isArray(data) ? data : (data.data||[]);
-      _cachedMarkets = markets.filter(function(m){ return m.oneDayPriceChange != null && Math.abs(m.oneDayPriceChange) >= 0.0005; });
+      _cachedMarkets = markets.filter(function(m){ return m.oneDayPriceChange != null && Math.abs(m.oneDayPriceChange) >= 0.0005 && established(m); });
       document.getElementById("status").textContent = _cachedMarkets.length+" market(s) moved in the last 24h · "+markets.length+" total live";
       render(_cachedMarkets);
     })
@@ -284,7 +284,7 @@ load = function(){
         .then(function(sr){ if(!sr.ok) throw new Error("no snapshot"); return sr.json(); })
         .then(function(snap){
           var markets = snap.markets || [];
-          _cachedMarkets = markets.filter(function(m){ return m.oneDayPriceChange != null && Math.abs(m.oneDayPriceChange) >= 0.0005; });
+          _cachedMarkets = markets.filter(function(m){ return m.oneDayPriceChange != null && Math.abs(m.oneDayPriceChange) >= 0.0005 && established(m); });
           if(!_cachedMarkets.length) throw new Error("empty snapshot");
           SNAPSHOT_AT = snap.fetched_at || null;
           document.getElementById("status").textContent = _cachedMarkets.length+" market(s) moved · snapshot data ("+ageText(SNAPSHOT_AT)+") · Polymarket API unreachable";
