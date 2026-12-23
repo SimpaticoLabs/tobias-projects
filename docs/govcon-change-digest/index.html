@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GovCon Change Digest — This Week in FAR/DFARS/SBA Rulemaking</title>
-<meta name="description" content="Weekly digest of Federal Register procurement rule changes — FAR, DFARS, SBA, GSAR. Free, no accounts. Refreshes live from the Federal Register API.">
+<title>GovCon Change Digest — Recent FAR/DFARS/SBA Rule Changes</title>
+<meta name="description" content="Recent Federal Register procurement rule changes — FAR, DFARS, SBA, GSAR. Refreshed live in your browser. Free, no accounts.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tobias Projects">
 <meta property="og:title" content="GovCon Change Digest — This Week in Procurement Rulemaking">
-<meta property="og:description" content="Weekly digest of Federal Register procurement rule changes — FAR, DFARS, SBA, GSAR. Pulled live from the Federal Register API. Free, no accounts.">
+<meta property="og:description" content="Recent Federal Register procurement rule changes — FAR, DFARS, SBA, GSAR. Refreshed live in your browser. Free, no accounts.">
 <meta property="og:url" content="https://builtbytobias.com/govcon-change-digest/">
 <meta name="twitter:card" content="summary_large_image">
 <style>
@@ -41,11 +41,12 @@
 </head>
 <body>
 <h1>📋 GovCon Change Digest</h1>
-<p class="updated"><strong>This week in FAR, DFARS, SBA &amp; GSAR procurement rulemaking.</strong> A weekly digest of Federal Register changes for government contractors.</p>
+<p class="updated">Recent FAR, DFARS, SBA &amp; GSAR rule changes from the Federal Register: what changed, when it takes effect, when comments are due. Refreshes live.</p>
+
 <p id="src">Loading…</p>
 
 <div class="stat-box" id="statbox">
-  <span id="statcount">2</span>
+  <span id="statcount">11</span>
   <small>procurement-related changes this period</small>
 </div>
 
@@ -59,9 +60,9 @@
 <script>
 const API = "https://www.federalregister.gov/api/v1/documents.json";
 const AGENCIES = ["defense-acquisition-regulations-system", "general-services-administration", "small-business-administration"];
-const KEEP = new Set(["Rule", "Proposed Rule", "Presidential Document"]);
-const SEED = [{"t": "Rule", "ti": "Small Business Investment Company (SBIC) Leverage Availability", "p": "2026-11-17", "e": "2026-11-17", "c": "2026-12-17", "a": "Small Business Administration", "u": "https://www.federalregister.gov/documents/2026/11/17/2026-23358/small-business-investment-company-sbic-leverage-availability"}, {"t": "Rule", "ti": "Surety Bond Guarantee Program: Streamlining and Modernizing", "p": "2026-11-16", "e": "2027-01-15", "c": null, "a": "Small Business Administration", "u": "https://www.federalregister.gov/documents/2026/11/16/2026-23225/surety-bond-guarantee-program-streamlining-and-modernizing"}];
-const SEED_DATE = "2026-12-09";
+const KEEP = new Set(["Rule", "Proposed Rule", "Presidential Document", "Notice"]);
+const SEED = [{"t": "Notice", "ti": "Information Collection Requirement; Defense Federal Acquisition Regulation Supplement (DFARS) Part 219, Small Business Programs", "p": "2026-12-14", "e": null, "c": "2027-01-13", "a": "Defense Department; Defense Acquisition Regulations System", "u": "https://www.federalregister.gov/documents/2026/12/14/2026-25307/information-collection-requirement-defense-federal-acquisition-regulation-supplement-dfars-part-219"}, {"t": "Notice", "ti": "Information Collection Requirement; Defense Federal Acquisition Regulation Supplement (DFARS) Part 251, Use of Government Sources by Contractors", "p": "2026-12-14", "e": null, "c": "2027-01-13", "a": "Defense Department; Defense Acquisition Regulations System", "u": "https://www.federalregister.gov/documents/2026/12/14/2026-25306/information-collection-requirement-defense-federal-acquisition-regulation-supplement-dfars-part-251"}, {"t": "Notice", "ti": "Information Collection Requirement; Defense Federal Acquisition Regulation Supplement (DFARS) Part 247, Transportation and Related Clauses", "p": "2026-12-14", "e": null, "c": "2027-01-13", "a": "Defense Department; Defense Acquisition Regulations System", "u": "https://www.federalregister.gov/documents/2026/12/14/2026-25305/information-collection-requirement-defense-federal-acquisition-regulation-supplement-dfars-part-247"}, {"t": "Notice", "ti": "Information Collection Requirement; Defense Federal Acquisition Regulation Supplement (DFARS) Appendix I", "p": "2026-10-30", "e": null, "c": "2026-11-30", "a": "Defense Department; Defense Acquisition Regulations System", "u": "https://www.federalregister.gov/documents/2026/10/30/2026-22183/information-collection-requirement-defense-federal-acquisition-regulation-supplement-dfars-appendix"}, {"t": "Notice", "ti": "Information Collection; Certain Federal Acquisition Regulation Part 22 Labor Requirements", "p": "2026-12-10", "e": null, "c": "2027-02-08", "a": "Management and Budget Office; Federal Procurement Policy Office; Defense Department", "u": "https://www.federalregister.gov/documents/2026/12/10/2026-25110/information-collection-certain-federal-acquisition-regulation-part-22-labor-requirements"}, {"t": "Notice", "ti": "Information Collection; Certain Federal Acquisition Regulation Part 36 Construction Contract Requirements", "p": "2026-12-10", "e": null, "c": "2027-02-08", "a": "Management and Budget Office; Federal Procurement Policy Office; Defense Department", "u": "https://www.federalregister.gov/documents/2026/12/10/2026-25109/information-collection-certain-federal-acquisition-regulation-part-36-construction-contract"}, {"t": "Notice", "ti": "Information Collection; Federal Acquisition Regulation Part 3: Improper Business Practices and Personal Conflicts of Interest", "p": "2026-12-10", "e": null, "c": "2027-02-08", "a": "Management and Budget Office; Federal Procurement Policy Office; Defense Department", "u": "https://www.federalregister.gov/documents/2026/12/10/2026-25107/information-collection-federal-acquisition-regulation-part-3-improper-business-practices-and"}, {"t": "Notice", "ti": "Information Collection; General Services Administration Acquisition Regulation; Contract Solicitation Information", "p": "2026-11-18", "e": null, "c": "2027-01-19", "a": "GSA", "u": "https://www.federalregister.gov/documents/2026/11/18/2026-23428/information-collection-general-services-administration-acquisition-regulation-contract-solicitation"}, {"t": "Notice", "ti": "Information Collection; General Services Administration Acquisition Regulation; Implementation of Information Technology Security Requirements", "p": "2026-11-09", "e": null, "c": "2027-01-08", "a": "GSA", "u": "https://www.federalregister.gov/documents/2026/11/09/2026-22731/information-collection-general-services-administration-acquisition-regulation-implementation-of"}, {"t": "Rule", "ti": "Small Business Investment Company (SBIC) Leverage Availability", "p": "2026-11-17", "e": "2026-11-17", "c": "2026-12-17", "a": "Small Business Administration", "u": "https://www.federalregister.gov/documents/2026/11/17/2026-23358/small-business-investment-company-sbic-leverage-availability"}, {"t": "Rule", "ti": "Surety Bond Guarantee Program: Streamlining and Modernizing", "p": "2026-11-16", "e": "2027-01-15", "c": null, "a": "Small Business Administration", "u": "https://www.federalregister.gov/documents/2026/11/16/2026-23225/surety-bond-guarantee-program-streamlining-and-modernizing"}];
+const SEED_DATE = "2026-12-23";
 
 function esc(s) {
   return String(s == null ? "" : s)
@@ -84,7 +85,9 @@ function relevance(d) {
   if (!KEEP.has(d.t || "")) return false;
   if (d.g === false) return false;
   const title = (d.ti || "").toLowerCase();
-  if (title.indexOf("information collection") >= 0 && title.indexOf("notice") >= 0) return false;
+  // 2026-12-23: Notices pass only as clause-specific info-collection comment
+  // windows ("...Acquisition Regulation...") — the deadlines contractors act on.
+  if (d.t === "Notice" && (title.indexOf("information collection") < 0 || title.indexOf("acquisition regulation") < 0)) return false;
   const blob = title + " " + ((d.ab || "").toLowerCase());
   const terms = ["far ", "dfars", "procurement", "contractor", "contracting", "contract",
                  "acquisition", "small business", "sba", "cost accounting", "gsar"];
