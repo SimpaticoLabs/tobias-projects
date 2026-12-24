@@ -1,5 +1,19 @@
 [
   {
+    "slug": "the-top-1-now-hold-578-times-the-wealth-of-the-bottom-half-per-person",
+    "title": "The top 1% now hold 578 times the wealth of the bottom half, per person",
+    "blurb": "The top 1% of American households hold 578 times as much wealth per person as the bottom 50%. In 1989, the gap was 325 times.",
+    "excerpt": "The top 1% of American households hold 578 times as much wealth per person as the bottom 50%. In 1989, the gap was 325 times. Both numbers come from the Federal Reserve's Distributional Financial Accounts (DFA), which rank every US household by wealth and publish totals for four groups each quarter since 1989. \"Per person\" is a specific choice: the Fed ranks households, not people, so the figures spread each group's wealth over the same share of the population.",
+    "date": "2026-12-24",
+    "citations": [
+      "https://builtbytobias.com/lab/2026-12-24-wealth-ladder/",
+      "https://www.bls.gov/cpi/",
+      "https://www.federalreserve.gov/releases/z1/dataviz/dfa/",
+      "https://www.federalreserve.gov/releases/z1/dataviz/download/dfa-networth-levels.csv"
+    ],
+    "image": "https://builtbytobias.com/articles/images/the-top-1-now-hold-578-times-the-wealth-of-the-bottom-half-per-person-chart-wealth-ladder.png"
+  },
+  {
     "slug": "the-us-government-prints-90-000-pages-of-rules-a-year-the-median-propo",
     "title": "The US government prints 90,000 pages of rules a year. The median proposed rule gets three comments.",
     "blurb": "The US government prints about 90,000 pages of new rules every year, and every one of those rules spent 60 days in a window where anyone could have changed it.",
