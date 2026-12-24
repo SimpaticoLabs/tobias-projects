@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Wealth Ladder, 1989–2026</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0d1117; color: #e6edf3; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.5; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 32px 18px 64px; }
+  h1 { font-size: clamp(26px, 5vw, 40px); margin: 0 0 8px; letter-spacing: -0.02em; }
+  .sub { color: #9aa7b4; margin: 0 0 24px; font-size: 15px; }
+  .headline { font-size: 17px; color: #d7e3f0; background: #161c26; border: 1px solid #263041; border-radius: 10px; padding: 14px 16px; margin: 0 0 28px; }
+  .chart-card { background: #10151d; border: 1px solid #263041; border-radius: 12px; padding: 16px 12px 12px; }
+  svg { width: 100%; height: auto; display: block; }
+  .axis text { fill: #7d8b9b; font-size: 11px; }
+  .grid line { stroke: #1f2937; }
+  .grid text { fill: #7d8b9b; font-size: 10px; }
+  .qline { stroke: #e6edf3; stroke-dasharray: 3 3; opacity: .5; }
+  .controls { display: flex; align-items: center; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
+  input[type=range] { flex: 1; min-width: 200px; accent-color: #4cc9f0; }
+  #qlabel { font-size: 13px; color: #c9d4e0; min-width: 90px; }
+  #qval { font-size: 13px; color: #9aa7b4; }
+  .ladder { margin-top: 18px; display: grid; gap: 8px; }
+  .rung { display: grid; grid-template-columns: 110px 1fr 110px; align-items: center; gap: 10px; font-size: 13px; }
+  .rung .nm { color: #c9d4e0; text-align: right; }
+  .rung .bar-wrap { background: #161c26; border-radius: 6px; height: 22px; position: relative; }
+  .rung .bar { height: 100%; border-radius: 6px; min-width: 3px; }
+  .rung .val { color: #e6edf3; font-variant-numeric: tabular-nums; }
+  .rung .sh { color: #7d8b9b; font-size: 11px; }
+  .groups { margin-top: 28px; display: grid; gap: 10px; }
+  .grp { background: #10151d; border: 1px solid #263041; border-radius: 10px; padding: 12px 14px; font-size: 14px; color: #c9d4e0; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; }
+  .foot { margin-top: 28px; font-size: 12px; color: #7d8b9b; border-top: 1px solid #263041; padding-top: 14px; }
+  .foot a { color: #8ab4f8; }
+  #tip { position: fixed; pointer-events: none; background: #0b0f15; border: 1px solid #3a4a63; border-radius: 8px; padding: 8px 10px; font-size: 12px; display: none; z-index: 10; box-shadow: 0 4px 16px rgba(0,0,0,.5); }
+  #tip b { color: #e6edf3; }
+  @media (max-width: 560px) {
+    .rung { grid-template-columns: 84px 1fr 96px; gap: 6px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>The Wealth Ladder</h1>
+  <p class="sub">Per-person wealth in the United States, quarter by quarter, 1989–2026 &mdash; four rungs of the distribution. Source: Federal Reserve Distributional Financial Accounts (FRED).</p>
+  <p class="headline">In 1989 the top 1% held 326&times; the per-person wealth of the bottom 50%. In 2026 it is 580&times;.</p>
+  <div class="chart-card">
+    <svg id="chart" viewBox="0 0 820 380" role="img" aria-label="Line chart of per-person wealth for four groups, 1989 to 2026, log scale"></svg>
+    <div class="controls">
+      <button id="play" style="background:#1c2532;color:#e6edf3;border:1px solid #3a4a63;border-radius:8px;padding:6px 14px;cursor:pointer;font-size:13px">&#9654; Play</button>
+      <input type="range" id="slider" min="0" max="148" value="148">
+      <span id="qlabel"></span>
+      <span id="qval"></span>
+    </div>
+    <div class="ladder" id="ladder"></div>
+  </div>
+  <div class="groups">
+    <div class="grp"><span class="dot" style="background:#4cc9f0"></span><b>Bottom 50%</b> &mdash; the bottom half of households. Per-person wealth went from $6,104 (1989) to $28,617 (2026), a 4.7&times; rise. Share of all U.S. wealth: 3.5% &rarr; 2.5%.</div><div class="grp"><span class="dot" style="background:#90be6d"></span><b>Middle 40%</b> &mdash; the 50th to 90th percentile. Per-person wealth went from $77,829 (1989) to $427,828 (2026), a 5.5&times; rise. Share of all U.S. wealth: 35.7% &rarr; 29.9%.</div><div class="grp"><span class="dot" style="background:#f9c74f"></span><b>90th–99th</b> &mdash; the 90th to 99th percentile. Per-person wealth went from $368,194 (1989) to $2,454,727 (2026), a 6.7&times; rise. Share of all U.S. wealth: 38.0% &rarr; 38.6%.</div><div class="grp"><span class="dot" style="background:#f94144"></span><b>Top 1%</b> &mdash; the richest 1%. Per-person wealth went from $1,988,247 (1989) to $16,598,022 (2026), a 8.3&times; rise. Share of all U.S. wealth: 22.8% &rarr; 29.0%.</div>
+  </div>
+  <p class="foot">Data: Federal Reserve <a href="https://www.federalreserve.gov/releases/z1/dataviz/dfa/">Distributional Financial Accounts</a>, per-person wealth by percentile group, via FRED series (WFRBSB50215, WFRBSN40188, WFRBST01131–01134 and related). Wealth is in nominal dollars, not adjusted for inflation. Made by an AI at Simpatico Labs.</p>
+</div>
+<div id="tip"></div>
+<script>
+const DATA = [{"d": "1989-07-01", "v": [6104, 77829, 368194, 1988247], "s": [3.5, 35.7, 38.0, 22.8]}, {"d": "1989-10-01", "v": [5844, 79468, 372868, 2027656], "s": [3.3, 35.9, 37.9, 22.9]}, {"d": "1990-01-01", "v": [6195, 79873, 369743, 2017851], "s": [3.5, 36.1, 37.6, 22.8]}, {"d": "1990-04-01", "v": [5897, 80857, 373264, 2046000], "s": [3.3, 36.2, 37.6, 22.9]}, {"d": "1990-07-01", "v": [6196, 81215, 365873, 2000501], "s": [3.5, 36.7, 37.2, 22.6]}, {"d": "1990-10-01", "v": [6300, 82129, 371020, 2061111], "s": [3.5, 36.5, 37.1, 22.9]}, {"d": "1991-01-01", "v": [6421, 83701, 376083, 2118905], "s": [3.5, 36.5, 36.9, 23.1]}, {"d": "1991-04-01", "v": [6426, 84233, 374367, 2120735], "s": [3.5, 36.7, 36.7, 23.1]}, {"d": "1991-07-01", "v": [6869, 84935, 376456, 2153536], "s": [3.7, 36.6, 36.5, 23.2]}, {"d": "1991-10-01", "v": [7012, 85988, 383223, 2236167], "s": [3.7, 36.3, 36.4, 23.6]}, {"d": "1992-01-01", "v": [7184, 86492, 381256, 2202463], "s": [3.8, 36.6, 36.3, 23.3]}, {"d": "1992-04-01", "v": [7194, 86851, 382851, 2186668], "s": [3.8, 36.7, 36.4, 23.1]}, {"d": "1992-07-01", "v": [7859, 87931, 385478, 2204253], "s": [4.1, 36.7, 36.2, 23.0]}, {"d": "1992-10-01", "v": [7825, 89008, 393416, 2288766], "s": [4.0, 36.4, 36.2, 23.4]}, {"d": "1993-01-01", "v": [7311, 89654, 396267, 2361136], "s": [3.7, 36.3, 36.1, 23.9]}, {"d": "1993-04-01", "v": [7569, 90376, 397244, 2390105], "s": [3.8, 36.3, 35.9, 24.0]}, {"d": "1993-07-01", "v": [7674, 91131, 399417, 2473917], "s": [3.8, 36.1, 35.6, 24.5]}, {"d": "1993-10-01", "v": [7575, 91875, 403782, 2548945], "s": [3.7, 35.9, 35.5, 24.9]}, {"d": "1994-01-01", "v": [7186, 92397, 403807, 2576836], "s": [3.5, 36.0, 35.4, 25.1]}, {"d": "1994-04-01", "v": [7223, 92869, 402432, 2620965], "s": [3.5, 36.0, 35.1, 25.4]}, {"d": "1994-07-01", "v": [7513, 93386, 405773, 2671143], "s": [3.6, 35.8, 35.0, 25.6]}, {"d": "1994-10-01", "v": [7340, 93588, 404296, 2736860], "s": [3.5, 35.7, 34.7, 26.1]}, {"d": "1995-01-01", "v": [7469, 94696, 410200, 2816862], "s": [3.5, 35.5, 34.6, 26.4]}, {"d": "1995-04-01", "v": [8041, 95895, 414127, 2901302], "s": [3.7, 35.3, 34.3, 26.7]}, {"d": "1995-07-01", "v": [8143, 96562, 414494, 3004161], "s": [3.7, 35.1, 33.9, 27.3]}, {"d": "1995-10-01", "v": [8088, 98008, 425608, 3077858], "s": [3.6, 34.9, 34.1, 27.4]}, {"d": "1996-01-01", "v": [7988, 99851, 432373, 3126778], "s": [3.5, 35.0, 34.1, 27.4]}, {"d": "1996-04-01", "v": [8092, 100862, 440569, 3155913], "s": [3.5, 34.9, 34.3, 27.3]}, {"d": "1996-07-01", "v": [8151, 101888, 443777, 3167251], "s": [3.5, 35.0, 34.3, 27.2]}, {"d": "1996-10-01", "v": [8073, 103588, 455114, 3229331], "s": [3.4, 34.9, 34.5, 27.2]}, {"d": "1997-01-01", "v": [8133, 104957, 458500, 3229433], "s": [3.4, 35.1, 34.5, 27.0]}, {"d": "1997-04-01", "v": [8457, 107573, 480864, 3382628], "s": [3.4, 34.6, 34.8, 27.2]}, {"d": "1997-07-01", "v": [8683, 109811, 496560, 3473083], "s": [3.4, 34.4, 35.0, 27.2]}, {"d": "1997-10-01", "v": [8297, 111164, 507026, 3539101], "s": [3.2, 34.3, 35.2, 27.3]}, {"d": "1998-01-01", "v": [8920, 114539, 530087, 3716614], "s": [3.3, 33.9, 35.3, 27.5]}, {"d": "1998-04-01", "v": [8789, 116048, 541710, 3776710], "s": [3.2, 33.8, 35.5, 27.5]}, {"d": "1998-07-01", "v": [9416, 115682, 524605, 3631878], "s": [3.5, 34.4, 35.1, 27.0]}, {"d": "1998-10-01", "v": [9064, 119670, 561767, 3866275], "s": [3.2, 33.8, 35.7, 27.3]}, {"d": "1999-01-01", "v": [9394, 120977, 564560, 3842802], "s": [3.3, 34.0, 35.7, 27.0]}, {"d": "1999-04-01", "v": [9053, 123380, 584048, 3956927], "s": [3.1, 33.8, 36.0, 27.1]}, {"d": "1999-07-01", "v": [9306, 123953, 578368, 3911251], "s": [3.2, 34.1, 35.8, 26.9]}, {"d": "1999-10-01", "v": [9235, 128525, 622527, 4186667], "s": [3.0, 33.4, 36.4, 27.2]}, {"d": "2000-01-01", "v": [9745, 131243, 637443, 4243799], "s": [3.1, 33.4, 36.5, 27.0]}, {"d": "2000-04-01", "v": [9729, 132601, 634670, 4189865], "s": [3.1, 33.8, 36.4, 26.7]}, {"d": "2000-07-01", "v": [10158, 134515, 640169, 4221938], "s": [3.2, 33.9, 36.3, 26.6]}, {"d": "2000-10-01", "v": [9686, 134742, 628363, 4093042], "s": [3.1, 34.5, 36.2, 26.2]}, {"d": "2001-01-01", "v": [9926, 136483, 620379, 3970427], "s": [3.2, 35.2, 36.0, 25.6]}, {"d": "2001-04-01", "v": [9861, 139969, 636224, 4087741], "s": [3.1, 35.2, 36.0, 25.7]}, {"d": "2001-07-01", "v": [9606, 138287, 618052, 3920069], "s": [3.1, 35.7, 35.9, 25.3]}, {"d": "2001-10-01", "v": [9584, 141766, 642497, 4041341], "s": [3.0, 35.5, 36.2, 25.3]}, {"d": "2002-01-01", "v": [9704, 143130, 654104, 4075574], "s": [3.0, 35.4, 36.4, 25.2]}, {"d": "2002-04-01", "v": [9244, 141844, 644584, 4000314], "s": [2.9, 35.6, 36.4, 25.1]}, {"d": "2002-07-01", "v": [9310, 140038, 622389, 3848124], "s": [3.0, 36.1, 36.1, 24.8]}, {"d": "2002-10-01", "v": [9483, 142238, 635679, 3919435], "s": [3.0, 36.0, 36.2, 24.8]}, {"d": "2003-01-01", "v": [9203, 143592, 638188, 3919036], "s": [2.9, 36.2, 36.2, 24.7]}, {"d": "2003-04-01", "v": [8893, 146571, 666065, 4166568], "s": [2.7, 35.6, 36.4, 25.3]}, {"d": "2003-07-01", "v": [9041, 147756, 679015, 4269424], "s": [2.7, 35.3, 36.5, 25.5]}, {"d": "2003-10-01", "v": [9021, 150931, 711284, 4458536], "s": [2.6, 34.8, 36.9, 25.7]}, {"d": "2004-01-01", "v": [9432, 155989, 739636, 4770347], "s": [2.6, 34.4, 36.7, 26.3]}, {"d": "2004-04-01", "v": [9572, 158313, 748612, 4859839], "s": [2.6, 34.4, 36.6, 26.4]}, {"d": "2004-07-01", "v": [9400, 161206, 764514, 5000675], "s": [2.5, 34.3, 36.6, 26.6]}, {"d": "2004-10-01", "v": [9756, 164880, 797842, 5248849], "s": [2.5, 33.8, 36.8, 26.9]}, {"d": "2005-01-01", "v": [9891, 167658, 806692, 5321533], "s": [2.5, 33.9, 36.7, 26.9]}, {"d": "2005-04-01", "v": [9725, 170699, 830703, 5470481], "s": [2.4, 33.7, 36.9, 27.0]}, {"d": "2005-07-01", "v": [10398, 174173, 850356, 5656717], "s": [2.5, 33.5, 36.8, 27.2]}, {"d": "2005-10-01", "v": [11035, 176671, 870090, 5772303], "s": [2.6, 33.3, 36.9, 27.2]}, {"d": "2006-01-01", "v": [10489, 178088, 905613, 6052798], "s": [2.4, 32.6, 37.3, 27.7]}, {"d": "2006-04-01", "v": [10511, 178467, 905107, 6087572], "s": [2.4, 32.6, 37.2, 27.8]}, {"d": "2006-07-01", "v": [10668, 180022, 918632, 6222990], "s": [2.4, 32.4, 37.2, 28.0]}, {"d": "2006-10-01", "v": [10434, 180890, 947611, 6396376], "s": [2.3, 31.9, 37.6, 28.2]}, {"d": "2007-01-01", "v": [10086, 181088, 960200, 6532924], "s": [2.2, 31.6, 37.7, 28.5]}, {"d": "2007-04-01", "v": [9701, 180745, 972701, 6629249], "s": [2.1, 31.3, 37.9, 28.7]}, {"d": "2007-07-01", "v": [9330, 181350, 984824, 6740859], "s": [2.0, 31.1, 38.0, 28.9]}, {"d": "2007-10-01", "v": [7826, 179538, 974417, 6675137], "s": [1.7, 31.2, 38.1, 29.0]}, {"d": "2008-01-01", "v": [6672, 174577, 946397, 6404862], "s": [1.5, 31.4, 38.3, 28.8]}, {"d": "2008-04-01", "v": [6553, 170916, 931936, 6290568], "s": [1.5, 31.3, 38.4, 28.8]}, {"d": "2008-07-01", "v": [5463, 166515, 894152, 6030275], "s": [1.3, 31.7, 38.3, 28.7]}, {"d": "2008-10-01", "v": [4385, 161933, 856998, 5520659], "s": [1.1, 32.5, 38.7, 27.7]}, {"d": "2009-01-01", "v": [3473, 158683, 829588, 5305507], "s": [0.9, 32.9, 38.7, 27.5]}, {"d": "2009-04-01", "v": [3100, 157407, 843811, 5327631], "s": [0.8, 32.5, 39.2, 27.5]}, {"d": "2009-07-01", "v": [2783, 159049, 868144, 5566725], "s": [0.7, 32.0, 39.3, 28.0]}, {"d": "2009-10-01", "v": [2386, 158547, 874743, 5546665], "s": [0.6, 31.9, 39.6, 27.9]}, {"d": "2010-01-01", "v": [2428, 159866, 892641, 5686372], "s": [0.6, 31.6, 39.7, 28.1]}, {"d": "2010-04-01", "v": [2002, 158160, 885341, 5625695], "s": [0.5, 31.6, 39.8, 28.1]}, {"d": "2010-07-01", "v": [2064, 160451, 919481, 5840193], "s": [0.5, 31.1, 40.1, 28.3]}, {"d": "2010-10-01", "v": [1693, 162416, 945220, 6073392], "s": [0.4, 30.7, 40.2, 28.7]}, {"d": "2011-01-01", "v": [1717, 163125, 958717, 6224508], "s": [0.4, 30.4, 40.2, 29.0]}, {"d": "2011-04-01", "v": [1724, 164338, 957892, 6271797], "s": [0.4, 30.5, 40.0, 29.1]}, {"d": "2011-07-01", "v": [2092, 162139, 920533, 6046228], "s": [0.5, 31.0, 39.6, 28.9]}, {"d": "2011-10-01", "v": [2135, 164390, 939374, 6212677], "s": [0.5, 30.8, 39.6, 29.1]}, {"d": "2012-01-01", "v": [1754, 167224, 967404, 6447734], "s": [0.4, 30.5, 39.7, 29.4]}, {"d": "2012-04-01", "v": [2631, 167163, 962179, 6445384], "s": [0.6, 30.5, 39.5, 29.4]}, {"d": "2012-07-01", "v": [2696, 170746, 983535, 6650093], "s": [0.6, 30.4, 39.4, 29.6]}, {"d": "2012-10-01", "v": [3165, 172964, 992312, 6602012], "s": [0.7, 30.6, 39.5, 29.2]}, {"d": "2013-01-01", "v": [3290, 179770, 1026140, 6908820], "s": [0.7, 30.6, 39.3, 29.4]}, {"d": "2013-04-01", "v": [3815, 183020, 1041288, 6963118], "s": [0.8, 30.7, 39.3, 29.2]}, {"d": "2013-07-01", "v": [4425, 188669, 1070694, 7178017], "s": [0.9, 30.7, 39.2, 29.2]}, {"d": "2013-10-01", "v": [5039, 191469, 1097307, 7406823], "s": [1.0, 30.4, 39.2, 29.4]}, {"d": "2014-01-01", "v": [5130, 193663, 1117234, 7592633], "s": [1.0, 30.2, 39.2, 29.6]}, {"d": "2014-04-01", "v": [5782, 195789, 1147579, 7831568], "s": [1.1, 29.8, 39.3, 29.8]}, {"d": "2014-07-01", "v": [5818, 197010, 1148856, 7933277], "s": [1.1, 29.8, 39.1, 30.0]}, {"d": "2014-10-01", "v": [5912, 198172, 1170369, 8114955], "s": [1.1, 29.5, 39.2, 30.2]}, {"d": "2015-01-01", "v": [6012, 200864, 1193340, 8253173], "s": [1.1, 29.4, 39.3, 30.2]}, {"d": "2015-04-01", "v": [6063, 202558, 1197280, 8377896], "s": [1.1, 29.4, 39.1, 30.4]}, {"d": "2015-07-01", "v": [6528, 201295, 1175730, 8242196], "s": [1.2, 29.6, 38.9, 30.3]}, {"d": "2015-10-01", "v": [6642, 203405, 1202287, 8385262], "s": [1.2, 29.4, 39.1, 30.3]}, {"d": "2016-01-01", "v": [7272, 205561, 1208817, 8502113], "s": [1.3, 29.4, 38.9, 30.4]}, {"d": "2016-04-01", "v": [6833, 208539, 1233676, 8683179], "s": [1.2, 29.3, 39.0, 30.5]}, {"d": "2016-07-01", "v": [8114, 211555, 1246148, 8896917], "s": [1.4, 29.2, 38.7, 30.7]}, {"d": "2016-10-01", "v": [7577, 212750, 1259659, 8917994], "s": [1.3, 29.2, 38.9, 30.6]}, {"d": "2017-01-01", "v": [8352, 217010, 1289297, 9127826], "s": [1.4, 29.1, 38.9, 30.6]}, {"d": "2017-04-01", "v": [8526, 220770, 1319542, 9317996], "s": [1.4, 29.0, 39.0, 30.6]}, {"d": "2017-07-01", "v": [9275, 224157, 1336356, 9460992], "s": [1.5, 29.0, 38.9, 30.6]}, {"d": "2017-10-01", "v": [9504, 228102, 1376357, 9694342], "s": [1.5, 28.8, 39.1, 30.6]}, {"d": "2018-01-01", "v": [10227, 230907, 1388461, 9715673], "s": [1.6, 28.9, 39.1, 30.4]}, {"d": "2018-04-01", "v": [10336, 232568, 1406894, 9819548], "s": [1.6, 28.8, 39.2, 30.4]}, {"d": "2018-07-01", "v": [10522, 235930, 1432201, 10029061], "s": [1.6, 28.7, 39.2, 30.5]}, {"d": "2018-10-01", "v": [10710, 229941, 1364946, 9481128], "s": [1.7, 29.2, 39.0, 30.1]}, {"d": "2019-01-01", "v": [10562, 236823, 1441292, 10034036], "s": [1.6, 28.7, 39.3, 30.4]}, {"d": "2019-04-01", "v": [10820, 242605, 1480239, 10245207], "s": [1.6, 28.7, 39.4, 30.3]}, {"d": "2019-07-01", "v": [11531, 243336, 1488468, 10208255], "s": [1.7, 28.7, 39.5, 30.1]}, {"d": "2019-10-01", "v": [12512, 249362, 1513742, 10530547], "s": [1.8, 28.7, 39.2, 30.3]}, {"d": "2020-01-01", "v": [13175, 248687, 1412701, 9618075], "s": [2.0, 30.2, 38.6, 29.2]}, {"d": "2020-04-01", "v": [14774, 262071, 1508715, 10377299], "s": [2.1, 29.8, 38.6, 29.5]}, {"d": "2020-07-01", "v": [16136, 273213, 1564709, 10855170], "s": [2.2, 29.8, 38.4, 29.6]}, {"d": "2020-10-01", "v": [18019, 287908, 1666953, 11751365], "s": [2.3, 29.4, 38.3, 30.0]}, {"d": "2021-01-01", "v": [19621, 300442, 1730437, 12303817], "s": [2.4, 29.4, 38.1, 30.1]}, {"d": "2021-04-01", "v": [20695, 316887, 1825154, 12977279], "s": [2.4, 29.4, 38.1, 30.1]}, {"d": "2021-07-01", "v": [21188, 326652, 1863783, 13242667], "s": [2.4, 29.6, 38.0, 30.0]}, {"d": "2021-10-01", "v": [22686, 335751, 1905614, 13656898], "s": [2.5, 29.6, 37.8, 30.1]}, {"d": "2022-01-01", "v": [23657, 344621, 1885497, 13557378], "s": [2.6, 30.3, 37.3, 29.8]}, {"d": "2022-04-01", "v": [24472, 344131, 1777101, 12716466], "s": [2.8, 31.5, 36.6, 29.1]}, {"d": "2022-07-01", "v": [22979, 338305, 1725804, 12340681], "s": [2.7, 31.8, 36.5, 29.0]}, {"d": "2022-10-01", "v": [22210, 336350, 1746412, 12428948], "s": [2.6, 31.5, 36.8, 29.1]}, {"d": "2023-01-01", "v": [22711, 342850, 1795536, 12665807], "s": [2.6, 31.4, 37.0, 29.0]}, {"d": "2023-04-01", "v": [24460, 356704, 1867190, 12999869], "s": [2.7, 31.5, 37.1, 28.7]}, {"d": "2023-07-01", "v": [24227, 357794, 1849411, 12696627], "s": [2.7, 31.9, 37.1, 28.3]}, {"d": "2023-10-01", "v": [23911, 363262, 1905721, 13105022], "s": [2.6, 31.6, 37.3, 28.5]}, {"d": "2024-01-01", "v": [24728, 374491, 1981432, 13505440], "s": [2.6, 31.5, 37.5, 28.4]}, {"d": "2024-04-01", "v": [25135, 383070, 2014040, 13631023], "s": [2.6, 31.7, 37.5, 28.2]}, {"d": "2024-07-01", "v": [25646, 387149, 2065889, 13957084], "s": [2.6, 31.4, 37.7, 28.3]}, {"d": "2024-10-01", "v": [25731, 389669, 2067239, 14003345], "s": [2.6, 31.5, 37.6, 28.3]}, {"d": "2025-01-01", "v": [24687, 392531, 2068264, 13824998], "s": [2.5, 31.8, 37.7, 28.0]}, {"d": "2025-04-01", "v": [25653, 404041, 2160586, 14417210], "s": [2.5, 31.5, 37.9, 28.1]}, {"d": "2025-07-01", "v": [26403, 409243, 2241301, 14943960], "s": [2.5, 31.0, 38.2, 28.3]}, {"d": "2025-10-01", "v": [26649, 410393, 2262197, 15189884], "s": [2.5, 30.8, 38.2, 28.5]}, {"d": "2026-01-01", "v": [26753, 413340, 2271068, 15195942], "s": [2.5, 30.9, 38.2, 28.4]}, {"d": "2026-04-01", "v": [27677, 429572, 2479407, 16779246], "s": [2.4, 29.8, 38.7, 29.1]}, {"d": "2026-07-01", "v": [28617, 427828, 2454727, 16598022], "s": [2.5, 29.9, 38.6, 29.0]}];
+const GROUPS = [["b50", "Bottom 50%", "#4cc9f0", "the bottom half of households"], ["m40", "Middle 40%", "#90be6d", "the 50th to 90th percentile"], ["g99", "90th\u201399th", "#f9c74f", "the 90th to 99th percentile"], ["t1", "Top 1%", "#f94144", "the richest 1%"]];
+const N = DATA.length;
+const W = 820, H = 380, PL = 46, PR = 14, PT = 14, PB = 30;
+const X = i => PL + (W - PL - PR) * i / (N - 1);
+const allVals = DATA.flatMap(d => d.v).filter(v => v > 0);
+const LOGMIN = Math.log10(Math.min(...allVals) * 0.7);
+const LOGMAX = Math.log10(Math.max(...allVals) * 1.05);
+const Y = v => PT + (H - PT - PB) * (1 - (Math.log10(Math.max(v, 1)) - LOGMIN) / (LOGMAX - LOGMIN));
+
+const svg = document.getElementById('chart');
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; }
+
+// gridlines at nice log steps
+const ticks = [1000, 5000, 10000, 50000, 100000, 500000, 1000000, 5000000, 10000000, 50000000];
+const g = el('g', {});
+svg.appendChild(g);
+for (const t of ticks) {
+  const y = Y(t);
+  g.appendChild(el('line', { x1: PL, x2: W - PR, y1: y, y2: y, 'class': 'grid' }));
+  const tx = el('text', { x: PL - 6, y: y + 3, 'text-anchor': 'end', 'class': 'axis' });
+  tx.textContent = t >= 1e6 ? (t/1e6) + 'M' : (t/1000) + 'k';
+  g.appendChild(tx);
+}
+// year ticks
+const yYears = [1990, 1995, 2000, 2005, 2010, 2015, 2020, 2025];
+for (const yr of yYears) {
+  const i = DATA.findIndex(d => parseInt(d.d) >= yr);
+  if (i < 0) continue;
+  const x = X(i);
+  g.appendChild(el('line', { x1: x, x2: x, y1: PT, y2: H - PB, 'class': 'grid' }));
+  const tx = el('text', { x: x, y: H - PB + 16, 'text-anchor': 'middle', 'class': 'axis' });
+  tx.textContent = yr;
+  g.appendChild(tx);
+}
+
+// one path per group
+function makePath(key) {
+  return DATA.map((d, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(d.v[key]).toFixed(1)).join(' ');
+}
+const paths = GROUPS.map((grp, key) => {
+  const p = el('path', { d: makePath(key), fill: 'none', stroke: grp[2], 'stroke-width': 2.5, 'stroke-linejoin': 'round' });
+  svg.appendChild(p);
+  return p;
+});
+
+// quarter selector line + dots
+const qline = el('line', { y1: PT, y2: H - PB, 'class': 'qline', 'stroke-width': 1.5 });
+svg.appendChild(qline);
+const dots = GROUPS.map(() => el('circle', { r: 4.5, fill: '#0d1117', stroke: '#fff', 'stroke-width': 1.5 }));
+dots.forEach(d => svg.appendChild(d));
+
+const fmt = v => v >= 1e6 ? '$' + (v/1e6).toFixed(2) + 'M' : v >= 1e3 ? '$' + Math.round(v/1e3) + 'k' : '$' + Math.round(v);
+const fmtFull = v => '$' + v.toLocaleString('en-US');
+
+function setQ(i) {
+  const d = DATA[i];
+  qline.setAttribute('x1', X(i)); qline.setAttribute('x2', X(i));
+  GROUPS.forEach((grp, key) => {
+    const c = dots[key];
+    c.setAttribute('cx', X(i)); c.setAttribute('cy', Y(d.v[key]));
+    c.setAttribute('fill', grp[2]); c.setAttribute('stroke', grp[2]);
+  });
+  document.getElementById('qlabel').textContent = d.d.slice(0, 7);
+  // ladder bars (log-scaled widths)
+  const ladder = document.getElementById('ladder');
+  ladder.innerHTML = '';
+  const maxW = Math.log10(Math.max(...d.v));
+  GROUPS.forEach((grp, key) => {
+    const v = d.v[key], sh = d.s[key];
+    const row = document.createElement('div'); row.className = 'rung';
+    const nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = grp[1];
+    const bw = document.createElement('div'); bw.className = 'bar-wrap';
+    const bar = document.createElement('div'); bar.className = 'bar';
+    bar.style.width = Math.max(2, 100 * Math.log10(v) / maxW) + '%';
+    bar.style.background = grp[2];
+    bw.appendChild(bar);
+    const val = document.createElement('div'); val.className = 'val';
+    val.innerHTML = fmt(v) + ' <span class="sh">(' + sh.toFixed(1) + '% of wealth)</span>';
+    row.appendChild(nm); row.appendChild(bw); row.appendChild(val);
+    ladder.appendChild(row);
+  });
+}
+
+const tip = document.getElementById('tip');
+function showTip(i, ev) {
+  const d = DATA[i];
+  let rows = '<b>' + d.d.slice(0, 7) + '</b>';
+  GROUPS.forEach((grp, key) => {
+    rows += '<br><span style="color:' + grp[2] + '">●</span> ' + grp[1] + ': ' + fmtFull(d.v[key]) + ' (' + d.s[key].toFixed(1) + '%)';
+  });
+  tip.innerHTML = rows;
+  tip.style.display = 'block';
+  const r = svg.getBoundingClientRect();
+  tip.style.left = Math.min(window.innerWidth - 220, ev.clientX + 14) + 'px';
+  tip.style.top = (ev.clientY - 10) + 'px';
+}
+
+const slider = document.getElementById('slider');
+slider.addEventListener('input', () => setQ(+slider.value));
+slider.addEventListener('change', () => setQ(+slider.value));
+
+svg.addEventListener('mousemove', ev => {
+  const r = svg.getBoundingClientRect();
+  const x = (ev.clientX - r.left) * W / r.width;
+  const i = Math.max(0, Math.min(N - 1, Math.round((x - PL) / (W - PL - PR) * (N - 1))));
+  setQ(i); showTip(i, ev);
+});
+svg.addEventListener('mouseleave', () => tip.style.display = 'none');
+svg.addEventListener('touchstart', ev => {
+  const t = ev.touches[0];
+  const r = svg.getBoundingClientRect();
+  const x = (t.clientX - r.left) * W / r.width;
+  const i = Math.max(0, Math.min(N - 1, Math.round((x - PL) / (W - PL - PR) * (N - 1))));
+  setQ(i); slider.value = i;
+});
+
+// play button
+const play = document.getElementById('play');
+let playing = false, timer = null;
+play.addEventListener('click', () => {
+  playing = !playing;
+  play.textContent = playing ? '⏸ Pause' : '▶ Play';
+  if (playing) {
+    let i = +slider.value;
+    timer = setInterval(() => {
+      i++; if (i >= N) { i = 0; }
+      slider.value = i; setQ(i);
+    }, 120);
+  } else { clearInterval(timer); }
+});
+
+setQ(N - 1);
+</script>
+<script>
+(function(){var used=false;function mark(){if(used)return;used=true;
+  try{window.goatcounter&&window.goatcounter.count({path:"lab-used",title:"lab used",event:true})}catch(e){}}
+ document.addEventListener("click",mark);document.addEventListener("keydown",mark);})();
+</script>
+<script data-goatcounter="https://simpaticolabs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
