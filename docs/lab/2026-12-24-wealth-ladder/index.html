@@ -14,8 +14,9 @@
   .headline { font-size: 17px; color: #d7e3f0; background: #161c26; border: 1px solid #263041; border-radius: 10px; padding: 14px 16px; margin: 0 0 28px; }
   .chart-card { background: #10151d; border: 1px solid #263041; border-radius: 12px; padding: 16px 12px 12px; }
   svg { width: 100%; height: auto; display: block; }
-  .axis text { fill: #7d8b9b; font-size: 11px; }
-  .grid line { stroke: #1f2937; }
+  text.axis { fill: #9aa7b4; font-size: 11px; }
+  line.grid { stroke: #222c3a; }
+  .scalenote { font-size: 12px; color: #7d8b9b; margin: 8px 4px 0; }
   .grid text { fill: #7d8b9b; font-size: 10px; }
   .qline { stroke: #e6edf3; stroke-dasharray: 3 3; opacity: .5; }
   .controls { display: flex; align-items: center; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
@@ -50,10 +51,12 @@
     <svg id="chart" viewBox="0 0 820 380" role="img" aria-label="Line chart of per-person wealth for four groups, 1989 to 2026, log scale"></svg>
     <div class="controls">
       <button id="play" style="background:#1c2532;color:#e6edf3;border:1px solid #3a4a63;border-radius:8px;padding:6px 14px;cursor:pointer;font-size:13px">&#9654; Play</button>
+      <button id="scale" title="Switch between a log and a linear vertical axis" style="background:#1c2532;color:#e6edf3;border:1px solid #3a4a63;border-radius:8px;padding:6px 14px;cursor:pointer;font-size:13px">Scale: log</button>
       <input type="range" id="slider" min="0" max="148" value="148">
       <span id="qlabel"></span>
       <span id="qval"></span>
     </div>
+    <p class="scalenote" id="scalenote"></p>
     <div class="ladder" id="ladder"></div>
   </div>
   <div class="groups">
@@ -71,21 +74,30 @@ const X = i => PL + (W - PL - PR) * i / (N - 1);
 const allVals = DATA.flatMap(d => d.v).filter(v => v > 0);
 const LOGMIN = Math.log10(Math.min(...allVals) * 0.7);
 const LOGMAX = Math.log10(Math.max(...allVals) * 1.05);
-const Y = v => PT + (H - PT - PB) * (1 - (Math.log10(Math.max(v, 1)) - LOGMIN) / (LOGMAX - LOGMIN));
+const LINMAX = Math.max(...allVals) * 1.05;
+let LOG = true;
+const Y = v => PT + (H - PT - PB) * (1 - (LOG
+  ? (Math.log10(Math.max(v, 1)) - LOGMIN) / (LOGMAX - LOGMIN)
+  : v / LINMAX));
 
 const svg = document.getElementById('chart');
 const NS = 'http://www.w3.org/2000/svg';
 function el(tag, attrs) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; }
 
-// gridlines at nice log steps
-const ticks = [1000, 5000, 10000, 50000, 100000, 500000, 1000000, 5000000, 10000000, 50000000];
+// gridlines: nice log steps, or even dollar steps on the linear scale
 const g = el('g', {});
 svg.appendChild(g);
+function drawAxes() {
+while (g.firstChild) g.removeChild(g.firstChild);
+const ticks = LOG
+  ? [1000, 5000, 10000, 50000, 100000, 500000, 1000000, 5000000, 10000000, 50000000]
+      .filter(t => Math.log10(t) >= LOGMIN && Math.log10(t) <= LOGMAX)
+  : [0, 2.5e6, 5e6, 7.5e6, 10e6, 12.5e6, 15e6, 17.5e6, 20e6].filter(t => t <= LINMAX);
 for (const t of ticks) {
   const y = Y(t);
   g.appendChild(el('line', { x1: PL, x2: W - PR, y1: y, y2: y, 'class': 'grid' }));
   const tx = el('text', { x: PL - 6, y: y + 3, 'text-anchor': 'end', 'class': 'axis' });
-  tx.textContent = t >= 1e6 ? (t/1e6) + 'M' : (t/1000) + 'k';
+  tx.textContent = t === 0 ? '$0' : t >= 1e6 ? '$' + (t/1e6) + 'M' : '$' + (t/1000) + 'k';
   g.appendChild(tx);
 }
 // year ticks
@@ -99,6 +111,8 @@ for (const yr of yYears) {
   tx.textContent = yr;
   g.appendChild(tx);
 }
+}
+drawAxes();
 
 // one path per group
 function makePath(key) {
@@ -138,7 +152,8 @@ function setQ(i) {
     const nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = grp[1];
     const bw = document.createElement('div'); bw.className = 'bar-wrap';
     const bar = document.createElement('div'); bar.className = 'bar';
-    bar.style.width = Math.max(2, 100 * Math.log10(v) / maxW) + '%';
+    bar.style.width = (LOG ? Math.max(2, 100 * Math.log10(v) / maxW)
+                           : Math.max(0.5, 100 * v / Math.max(...d.v))) + '%';
     bar.style.background = grp[2];
     bw.appendChild(bar);
     const val = document.createElement('div'); val.className = 'val';
@@ -195,6 +210,22 @@ play.addEventListener('click', () => {
     }, 120);
   } else { clearInterval(timer); }
 });
+
+const NOTE = {
+  log: 'Log scale: each gridline is a multiple, so equal slopes mean equal growth rates. '
+     + 'Switch to linear to see the gap in dollars.',
+  lin: 'Linear scale: height is dollars. The bottom half sits almost on the floor.'};
+function applyScale() {
+  document.getElementById('scale').textContent = LOG ? 'Scale: log' : 'Scale: linear';
+  document.getElementById('scalenote').textContent = LOG ? NOTE.log : NOTE.lin;
+  svg.setAttribute('aria-label', 'Line chart of per-person wealth for four groups, 1989 to 2026, '
+    + (LOG ? 'log' : 'linear') + ' scale');
+  drawAxes();
+  paths.forEach((p, key) => p.setAttribute('d', makePath(key)));
+  setQ(+slider.value);
+}
+document.getElementById('scale').addEventListener('click', () => { LOG = !LOG; applyScale(); });
+applyScale();
 
 setQ(N - 1);
 </script>
