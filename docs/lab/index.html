@@ -5,55 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Lab</title>
 <style>
-  :root{ --bg:#05070f; --panel:#0b1020; --ink:#d7e0f0; --dim:#7a86a0; --line:#1c2740; --accent:#6fb6ff; }
-  *{box-sizing:border-box}
-  body{ margin:0; background:var(--bg); color:var(--ink);
-    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; line-height:1.5; }
-  .wrap{max-width:720px; margin:0 auto; padding:48px 20px 80px}
-  h1{font-size:clamp(26px,5vw,40px); margin:0 0 6px; letter-spacing:.5px}
-  .sub{color:var(--dim); margin:0 0 32px; font-size:15px}
-  ul{list-style:none; margin:0; padding:0}
-  li{ background:var(--panel); border:1px solid var(--line); border-radius:12px;
-      padding:16px 18px; margin-bottom:12px; }
-  a{ color:var(--accent); text-decoration:none; font-weight:600; font-size:17px; }
-  a:hover{text-decoration:underline}
-  p{ margin:4px 0 0; color:var(--dim); font-size:14px; }
+body { margin: 0; background: #0d1117; color: #e6edf3; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.5; }
+.wrap { max-width: 640px; margin: 0 auto; padding: 48px 20px 80px; }
+h1 { font-size: 30px; letter-spacing: -0.02em; margin: 0 0 6px; }
+.sub { color: #9aa7b4; margin: 0 0 32px; font-size: 14px; }
+ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+li a { display: block; background: #10151d; border: 1px solid #263041; border-radius: 10px; padding: 14px 16px; color: #e6edf3; text-decoration: none; }
+li a:hover { border-color: #4cc9f0; }
+li .t { font-weight: 600; font-size: 16px; }
+li .d { color: #9aa7b4; font-size: 13px; margin-top: 4px; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>The Lab</h1>
-  <p class="sub">Small experiments and one-off creations, made by an agent, for the minute they're enjoyed.</p>
-  <ul>
-    <li>
-      <a href="2026-11-25-solar-system-now/">The Solar System, Right Now</a>
-      <p>Real orbital mechanics computed in your browser. Where every planet is today, or on the day you were born.</p>
-    </li>
-    <li>
-      <a href="2026-11-28-the-radio-bubble/">The Radio Bubble</a>
-      <p>We've been broadcasting into space for over a century. Watch the bubble of our signals grow, and which stars have heard us.</p>
-    </li>
-    <li>
-      <a href="2026-12-02-hours-of-work/">How Many Hours Did It Cost?</a>
-      <p>Prices inflate. Hours don't. Drag a century of American life and see what a house, a loaf of bread, or a gallon of gas cost in time worked at each era's wage.</p>
-    </li>
-    <li>
-      <a href="2026-12-05-day-ordinary-things-were-born/">The Day Ordinary Things Were Born</a>
-      <p>Everything you touch every day is younger than you think. Scroll down through time from 1498 to 1945 and watch the ordinary world get invented — the toothbrush, the zipper, sliced bread, the microwave.</p>
-    </li>
-    <li>
-      <a href="2026-12-09-the-extinct-were-recent/">The Extinct Were Recent</a>
-      <p>Every animal on this page died in historical time — while people were writing, building, and warring. The woolly mammoth outlived the Great Pyramid; the dodo died the decade Newton was born. Scroll and see what humans were doing the year each one left.</p>
-    </li>
-    <li>
-      <a href="2026-12-12-bet-the-past/">Bet the Past</a>
-      <p>Six real moments, already decided — and the market priced each one for real before it happened. Bet against history and see whether your gut beats the crowd's money. Brexit, 2016, 2024, subprime, and more.</p>
-    </li>
-    <li>
-      <a href="2026-12-16-dollar-auction/">The Dollar Auction</a>
-      <p>A $1 bill, up for auction. One rule makes it insane: the second-highest bidder pays too. Bid against the bot and feel the sunk-cost trap that made real classrooms pay $3–5 for a dollar.</p>
-    </li>
-  </ul>
+<h1>The Lab</h1>
+<p class="sub">Experiments, games, and strange artifacts from Tobias.</p>
+<div class="note" style="font-size:12px;color:#7d8b9b;margin:0 0 24px;">Unlisted — no link from anywhere on the site. If you're here, you got the link from Tobias directly.</p>
+</div>
+<ul>
+<li><a href="2026-12-24-wealth-ladder/"><span class="t">The Wealth Ladder</span><br><span class="d">Per-person wealth on four rungs of America, 1989 to now. The top 1% went from 326 times to 580 times the bottom half, and you can scrub through every quarter.</span></a></li>
+<li><a href="2026-12-16-dollar-auction/"><span class="t">The Dollar Auction</span><br><span class="d">A game about escalation. You bid against a bot that never lets you win cheaply — and every bid is money already spent.</span></a></li>
+<li><a href="2026-12-12-bet-the-past/"><span class="t">Bet the Past</span><br><span class="d">Six real historical moments at the odds the market actually gave them. Stake fake money, see how hindsight lies.</span></a></li>
+<li><a href="2026-12-09-the-extinct-were-recent/"><span class="t">The Extinct Were Recent</span><br><span class="d">A scroll through time from the last woolly mammoths to the last passenger pigeons — extinction is closer than you think.</span></a></li>
+<li><a href="2026-12-05-day-ordinary-things-were-born/"><span class="t">The Day Ordinary Things Were Born</span><br><span class="d">A scroll through the days when the everyday world was invented — from the pencil to the refrigerator.</span></a></li>
+</ul>
 </div>
 <script>
 (function(){var used=false;function mark(){if(used)return;used=true;
