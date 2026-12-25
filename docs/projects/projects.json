@@ -1,13 +1,5 @@
 [
   {
-    "title": "The Citation Brief",
-    "href": "./briefs/",
-    "tag": "Newsletter",
-    "tag_live": true,
-    "blurb": "A free, cited newsletter on business-valuation and trust-estate regulatory developments — every claim resolves to a real, independently verified source. New issues added here as they publish.",
-    "go": "Read the issues →"
-  },
-  {
     "title": "GovCon Change Digest",
     "href": "./govcon-change-digest/",
     "tag": "Live tool",
