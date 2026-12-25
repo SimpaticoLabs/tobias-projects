@@ -1,5 +1,19 @@
 [
   {
+    "slug": "a-football-game-has-1-7m-standing-behind-its-price-the-us-recession-qu",
+    "title": "A football game has $1.7M standing behind its price. The US recession question has $337.",
+    "blurb": "Two markets on the Polymarket board on December 25, 2026, both with tight bid-ask spreads: \"Will the US enter a recession by end of 2026?\" at 1% with a 0.1\u00a2\u2026",
+    "excerpt": "Two markets on the Polymarket board on December 25, 2026, both with tight bid-ask spreads: \"Will the US enter a recession by end of 2026?\" at 1% with a 0.1\u00a2 spread, the tightest on the board, and \"Texans vs. Eagles\" at 72% with a 1.0\u00a2 spread. Spreads that close look like the same thing: a firm, agreed price. They are not. Behind the recession number sits $337 of resting orders within 2\u00a2 of the midpoint. Behind the football game sits $1.7 million 1.",
+    "date": "2026-12-25",
+    "citations": [
+      "https://arxiv.org/html/2603.03136v1",
+      "https://builtbytobias.com/polymarket-scanner/",
+      "https://dev.to/prognosxgrok/polymarket-vs-sportsbooks-the-real-cost-of-a-sports-bet-2608-matches-compared-6e9",
+      "https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1468-0297.2004.00207.x"
+    ],
+    "image": "https://builtbytobias.com/articles/images/a-football-game-has-1-7m-standing-behind-its-price-the-us-recession-qu-chart-depth-vs-spread.png"
+  },
+  {
     "slug": "the-top-1-now-hold-578-times-the-wealth-of-the-bottom-half-per-person",
     "title": "The top 1% now hold 578 times the wealth of the bottom half, per person",
     "blurb": "The top 1% of American households hold 578 times as much wealth per person as the bottom 50%. In 1989, the gap was 325 times.",
