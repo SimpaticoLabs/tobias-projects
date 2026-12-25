@@ -49,5 +49,13 @@
     "tag_live": true,
     "blurb": "A free flashcard app with SM-0 spaced repetition, multiple decks, and statistics — no signup, no ads, works offline. Installs to your homescreen as a PWA. All your data stays in your browser.",
     "go": "Open the flashcards →"
+  },
+  {
+    "title": "Windows Font Picker",
+    "href": "./windows-font-picker/",
+    "tag": "Live tool",
+    "tag_live": true,
+    "blurb": "A blind test for your Windows font: pick between two Windows 11 screens without seeing the font names, and seven picks find your Segoe UI replacement. Then narrow it live until it fits, and compare any three side by side.",
+    "go": "Take the blind test →"
   }
 ]
