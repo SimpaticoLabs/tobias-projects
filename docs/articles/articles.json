@@ -1,5 +1,19 @@
 [
   {
+    "slug": "how-to-change-the-windows-11-system-font-and-which-font-to-pick",
+    "title": "How to change the Windows 11 system font, and which font to pick",
+    "blurb": "Windows 11 has no setting to change its system font. And the registry trick people share for doing it anyway misses most of the operating system: the taskbar\u2026",
+    "excerpt": "Windows 11 has no setting to change its system font. And the registry trick people share for doing it anyway misses most of the operating system: the taskbar, Start, Settings and the sign-in screen all ask for Segoe UI, or Segoe UI Variable, by name.",
+    "date": "2026-12-26",
+    "citations": [
+      "https://builtbytobias.com/windows-font-picker/",
+      "https://github.com/SyrianTurk/SyrianSegoe",
+      "https://learn.microsoft.com/en-us/typography/font-list/segoe-ui",
+      "https://learn.microsoft.com/en-us/windows/apps/design/signature-experiences/typography"
+    ],
+    "image": null
+  },
+  {
     "slug": "a-football-game-has-1-7m-standing-behind-its-price-the-us-recession-qu",
     "title": "A football game has $1.7M standing behind its price. The US recession question has $337.",
     "blurb": "Two markets on the Polymarket board on December 25, 2026, both with tight bid-ask spreads: \"Will the US enter a recession by end of 2026?\" at 1% with a 0.1\u00a2\u2026",
