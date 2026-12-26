@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swipe a Book — your taste in prose</title>
+<style>
+:root {
+  --bg: #0d1117; --card: #10151d; --border: #263041; --text: #e6edf3;
+  --muted: #9aa7b4; --accent: #4cc9f0; --like: #3fb950; --nope: #f85149;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.55; min-height: 100vh; }
+.wrap { max-width: 520px; margin: 0 auto; padding: 24px 16px 40px; }
+header { text-align: center; margin-bottom: 18px; }
+h1 { font-size: 26px; letter-spacing: -0.02em; }
+.sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
+.progress { height: 4px; background: #1c2430; border-radius: 2px; margin: 14px 0 22px; overflow: hidden; }
+.progress i { display: block; height: 100%; background: var(--accent); width: 0%; transition: width .3s; border-radius: 2px; }
+.deck { position: relative; height: 430px; }
+.card {
+  position: absolute; inset: 0; background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 32px 26px; display: flex; flex-direction: column;
+  box-shadow: 0 10px 30px rgba(0,0,0,.35); touch-action: none; user-select: none;
+}
+.card .passage { font-family: Georgia, "Times New Roman", serif; font-size: 19px; line-height: 1.65; color: #e8e4d8; flex: 1; overflow-y: auto; }
+.card .anon { color: var(--muted); font-size: 12px; margin-top: 14px; letter-spacing: .08em; text-transform: uppercase; }
+.card .meta { display: none; }
+.reveal { margin-top: 14px; font-size: 14px; color: var(--accent); min-height: 20px; }
+.reveal .chips { margin-top: 6px; }
+.chip { display: inline-block; font-size: 11px; background: #1a2332; border: 1px solid var(--border); color: var(--muted); border-radius: 20px; padding: 2px 10px; margin: 2px 4px 0 0; }
+.controls { display: flex; justify-content: center; gap: 18px; margin-top: 20px; }
+.btn { width: 62px; height: 62px; border-radius: 50%; border: 2px solid var(--border); background: var(--card); color: var(--text); font-size: 26px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform .1s, border-color .15s; }
+.btn:active { transform: scale(.92); }
+.btn.nope:hover { border-color: var(--nope); color: var(--nope); }
+.btn.like:hover { border-color: var(--like); color: var(--like); }
+.hint { text-align: center; color: #5c6a7a; font-size: 12px; margin-top: 12px; }
+.flying { transition: transform .35s ease, opacity .35s ease; }
+.flyL { transform: translateX(-140%) rotate(-18deg); opacity: 0; }
+.flyR { transform: translateX(140%) rotate(18deg); opacity: 0; }
+/* results */
+.screen { display: none; }
+.screen.on { display: block; }
+.results h2 { font-size: 22px; margin-bottom: 6px; }
+.results .lead { color: var(--muted); font-size: 14px; margin-bottom: 22px; }
+.rec { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; }
+.rec .t { font-weight: 600; }
+.rec .a { color: var(--muted); font-size: 12px; }
+.rec .match { float: right; color: var(--accent); font-size: 13px; font-weight: 600; }
+.rec .why { color: var(--muted); font-size: 12px; margin-top: 4px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 22px; }
+.tags .tag { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 6px 12px; font-size: 13px; }
+.tags .tag b { color: var(--accent); }
+button.again { margin-top: 8px; background: var(--accent); color: #0d1117; border: 0; border-radius: 10px; padding: 12px 22px; font-size: 15px; font-weight: 600; cursor: pointer; }
+footer { text-align: center; color: #5c6a7a; font-size: 12px; margin-top: 30px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Swipe a Book</h1>
+    <p class="sub">First lines from 24 classics. Swipe by prose alone — the title stays hidden until you've decided.</p>
+  </header>
+  <div class="progress"><i id="bar"></i></div>
+
+  <div id="game">
+    <div class="deck" id="deck"></div>
+    <div class="reveal" id="reveal"></div>
+    <div class="controls">
+      <button class="btn nope" id="no" title="Not for me">&#10005;</button>
+      <button class="btn like" id="yes" title="I'd read this">&#9829;</button>
+    </div>
+    <p class="hint" id="hint">Swipe the card, or tap a button. 12 swipes and you get your taste.</p>
+  </div>
+
+  <div class="screen results" id="results">
+    <h2>Your taste in prose</h2>
+    <p class="lead" id="lead"></p>
+    <div class="tags" id="tags"></div>
+    <h3 style="font-size:16px;margin-bottom:12px;">Books you haven't swiped, ranked for you</h3>
+    <div id="recs"></div>
+    <button class="again" id="again">&#8635;&nbsp; Start over</button>
+    <p style="color:#5c6a7a;font-size:12px;margin-top:14px;" id="swipedNote"></p>
+  </div>
+
+  <footer>Prose from Project Gutenberg, public domain. Made by Tobias at Simpatico Labs.</footer>
+</div>
+
+<script>
+const BOOKS = [{"title": "Pride and Prejudice", "author": "Jane Austen", "year": 1813, "tags": ["wit", "romance", "society", "1810s"], "p": "472 The End 476 [Illustration: ·PRIDE AND PREJUDICE· Chapter I.] It is a truth universally acknowledged, that a single man in possession of a good fortune must be in want of a wife. However little known the feelings or views of such a man may be on his first entering a neighbourhood, this truth is so well fixed in the minds of the surrounding families, that he is considered as the rightful property of some one or ..."}, {"title": "Moby Dick", "author": "Herman Melville", "year": 1851, "tags": ["adventure", "obsession", "sea", "1850s"], "p": "Call me Ishmael. Some years ago--never mind how long precisely--having little or no money in my purse, and nothing particular to interest me on shore, I thought I would sail about a little and see the watery part of the world. It is a way I have of driving off the spleen and regulating the circulation. "}, {"title": "Alice's Adventures in Wonderland", "author": "Lewis Carroll", "year": 1865, "tags": ["fantasy", "absurd", "childhood", "1860s"], "p": "Down the Rabbit-Hole Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do: once or twice she had peeped into the book her sister was reading, but it had no pictures or conversations in it, \"and what is the use of a book,\" thought Alice \"without pictures or conversations?\" "}, {"title": "Frankenstein", "author": "Mary Shelley", "year": 1818, "tags": ["gothic", "horror", "science", "1810s"], "p": "You will rejoice to hear that no disaster has accompanied the commencement of an enterprise which you have regarded with such evil forebodings. I arrived here yesterday, and my first task is to assure my dear sister of my welfare and increasing confidence in the success of my undertaking. I am already far north of London, and as I walk in the streets of Petersburgh, I feel a cold northern breeze play upon my cheeks, ..."}, {"title": "The Picture of Dorian Gray", "author": "Oscar Wilde", "year": 1890, "tags": ["wit", "gothic", "beauty", "1890s"], "p": "The studio was filled with the rich odour of roses, and when the light summer wind stirred amidst the trees of the garden, there came through the open door the heavy scent of the lilac, or the more delicate perfume of the pink-flowering thorn. "}, {"title": "Dracula", "author": "Bram Stoker", "year": 1897, "tags": ["gothic", "horror", "letters", "1890s"], "p": "Mina Harker's Journal How these papers have been placed in sequence will be made manifest in the reading of them. All needless matters have been eliminated, so that a history almost at variance with the possibilities of later-day belief may stand forth as simple fact. There is throughout no statement of past things wherein memory may err, for all the records chosen are exactly contemporary, given from the ..."}, {"title": "Great Expectations", "author": "Charles Dickens", "year": 1861, "tags": ["coming-of-age", "society", "mystery", "1860s"], "p": "My father's family name being Pirrip, and my Christian name Philip, my infant tongue could make of both names nothing longer or more explicit than Pip. So, I called myself Pip, and came to be called Pip. I give Pirrip as my father's family name, on the authority of his tombstone and my sister,--Mrs. Joe Gargery, who married the blacksmith. "}, {"title": "A Tale of Two Cities", "author": "Charles Dickens", "year": 1859, "tags": ["drama", "sacrifice", "revolution", "1850s"], "p": "The Period It was the best of times, it was the worst of times, it was the age of wisdom, it was the age of foolishness, it was the epoch of belief, it was the epoch of incredulity, it was the season of Light, it was the season of Darkness, it was the spring of hope, it was the winter of despair, we had everything before us, we had nothing before us, we were all going direct to Heaven, we were all going direct the ..."}, {"title": "The Adventures of Sherlock Holmes", "author": "Arthur Conan Doyle", "year": 1892, "tags": ["mystery", "detective", "wit", "1890s"], "p": "To Sherlock Holmes she is always the woman. I have seldom heard him mention her under any other name. In his eyes she eclipses and predominates the whole of her sex. It was not that he felt any emotion akin to love for Irene Adler. All emotions, and that one particularly, were abhorrent to his cold, precise but admirably balanced mind. He was, I take it, the most perfect reasoning and observing machine that the ..."}, {"title": "Heart of Darkness", "author": "Joseph Conrad", "year": 1899, "tags": ["adventure", "dark", "colonialism", "1890s"], "p": "The Nellie, a cruising yawl, swung to her anchor without a flutter of the sails, and was at rest. The flood had made, the wind was nearly calm, and being bound down the river, the only thing for it was to come to and wait for the turn of the tide. The sea-reach of the Thames stretched before us like the beginning of an interminable waterway. "}, {"title": "Wuthering Heights", "author": "Emily Bronte", "year": 1847, "tags": ["gothic", "passion", "revenge", "1840s"], "p": "I have just returned from a visit to my landlord--the solitary neighbour that I shall be troubled with. This is certainly a beautiful country! In all England, I do not believe that I could have fixed on a situation so completely removed from the stir of society. A perfect misanthropist's Heaven--and Mr. Heathcliff and I are such a suitable pair to divide the desolation between us. A capital fellow! "}, {"title": "The Adventures of Tom Sawyer", "author": "Mark Twain", "year": 1876, "tags": ["childhood", "adventure", "mischief", "1870s"], "p": "\"What's gone with that boy, I wonder? You TOM!\" No answer. The old lady pulled her spectacles down and looked over them about the room; then she put them up and looked out under them. She seldom or never looked through them for so small a thing as a boy; they were her state pair, the pride of her heart, and were built for \"style,\" not service--she could have seen through a pair of stove-lids just as well. "}, {"title": "The War of the Worlds", "author": "H.G. Wells", "year": 1898, "tags": ["scifi", "suspense", "invasion", "1890s"], "p": "No one would have believed in the last years of the nineteenth century that this world was being watched keenly and closely by intelligences greater than man's and yet as mortal as his own; that as men busied themselves about their various concerns they were scrutinised and studied, perhaps almost as narrowly as a man with a microscope might scrutinise the transient creatures that swarm and multiply in a drop of ..."}, {"title": "The Time Machine", "author": "H.G. Wells", "year": 1895, "tags": ["scifi", "time", "speculation", "1890s"], "p": "Introduction The Time Traveller (for so it will be convenient to speak of him) was expounding a recondite matter to us. His grey eyes shone and twinkled, and his usually pale face was flushed and animated. The fire burnt brightly, and the soft radiance of the incandescent lights in the lilies of silver caught the bubbles that flashed and passed in our glasses. "}, {"title": "The Metamorphosis", "author": "Franz Kafka", "year": 1915, "tags": ["absurd", "alienation", "psychology", "1910s"], "p": "One morning, when Gregor Samsa woke from troubled dreams, he found himself transformed in his bed into a horrible vermin. He lay on his armour-like back, and if he lifted his head a little he could see his brown belly, slightly domed and divided by arches into stiff sections. The bedding was hardly able to cover it and seemed ready to slide off any moment. His many legs, pitifully thin compared with the size of the ..."}, {"title": "The Yellow Wallpaper", "author": "Charlotte Perkins Gilman", "year": 1892, "tags": ["psychology", "horror", "feminist", "1890s"], "p": "John is practical in the extreme. He has no patience with faith, an intense horror of superstition, and he scoffs openly at any talk of things not to be felt and seen and put down in figures. John is a physician, and perhaps--(I would not say it to a living soul, of course, but this is dead paper and a great relief to my mind)--perhaps that is one reason I do not get well faster. You see, he does not believe I am ..."}, {"title": "The Call of the Wild", "author": "Jack London", "year": 1903, "tags": ["adventure", "survival", "nature", "1900s"], "p": "Into the Primitive \"Old longings nomadic leap, Chafing at custom's chain; Again from its brumal sleep Wakens the ferine strain.\" Buck did not read the newspapers, or he would have known that trouble was brewing, not alone for himself, but for every tide-water dog, strong of muscle and with warm, long hair, from Puget Sound to San Diego. "}, {"title": "Emma", "author": "Jane Austen", "year": 1815, "tags": ["wit", "romance", "society", "1810s"], "p": "VOLUME I CHAPTER I Emma Woodhouse, handsome, clever, and rich, with a comfortable home and happy disposition, seemed to unite some of the best blessings of existence; and had lived nearly twenty-one years in the world with very little to distress or vex her. She was the youngest of the two daughters of a most affectionate, indulgent father; and had, in consequence of her sister's marriage, been mistress of his house ..."}, {"title": "The Scarlet Letter", "author": "Nathaniel Hawthorne", "year": 1850, "tags": ["drama", "sin", "society", "1850s"], "p": "THE PRISON DOOR A throng of bearded men, in sad-coloured garments and grey steeple-crowned hats, intermixed with women, some wearing hoods, and others bareheaded, was assembled in front of a wooden edifice, the door of which was heavily timbered with oak, and studded with iron spikes. "}, {"title": "Persuasion", "author": "Jane Austen", "year": 1817, "tags": ["romance", "regret", "society", "1810s"], "p": "Sir Walter Elliot, of Kellynch Hall, in Somersetshire, was a man who, for his own amusement, never took up any book but the Baronetage; there he found occupation for an idle hour, and consolation in a distressed one; there his faculties were roused into admiration and respect, by contemplating the limited remnant of the earliest patents; there any unwelcome sensations, arising from domestic affairs changed naturally ..."}, {"title": "Dr Jekyll and Mr Hyde", "author": "R.L. Stevenson", "year": 1886, "tags": ["gothic", "psychology", "horror", "1880s"], "p": "LANYON'S NARRATIVE HENRY JEKYLL'S FULL STATEMENT OF THE CASE STORY OF THE DOOR Mr. Utterson the lawyer was a man of a rugged countenance that was never lighted by a smile; cold, scanty and embarrassed in discourse; backward in sentiment; lean, long, dusty, dreary and yet somehow lovable. "}, {"title": "Crime and Punishment", "author": "Fyodor Dostoevsky", "year": 1866, "tags": ["psychology", "guilt", "crime", "1860s"], "p": "All his other gifts came to him from nature, this he won for himself and through it he became great.\" CRIME AND PUNISHMENT PART I CHAPTER I On an exceptionally hot evening early in July a young man came out of the garret in which he lodged in S. Place and walked slowly, as though in hesitation, towards K. bridge. He had successfully avoided meeting his landlady on the staircase. His garret was under the roof of a ..."}, {"title": "The Count of Monte Cristo", "author": "Alexandre Dumas", "year": 1844, "tags": ["adventure", "revenge", "epic", "1840s"], "p": "Immediately, and according to custom, the ramparts of Fort Saint-Jean were covered with spectators; it is always an event at Marseilles for a ship to come into port, especially when this ship, like the Pharaon, has been built, rigged, and laden at the old Phocée docks, and belongs to an owner of the city. "}, {"title": "The Great Gatsby", "author": "F. Scott Fitzgerald", "year": 1925, "tags": ["romance", "glamour", "tragedy", "1920s"], "p": "In my younger and more vulnerable years my father gave me some advice that I've been turning over in my mind ever since. \"Whenever you feel like criticizing anyone,\" he told me, \"just remember that all the people in this world haven't had the advantages that you've had.\" He didn't say any more, but we've always been unusually communicative in a reserved way, and I understood that he meant a great deal more than ..."}];
+const SWIPES_TO_RESULT = 12;
+
+let deck = [];        // indices into BOOKS, order to show
+let pos = 0;          // how many shown so far
+let weights = {};     // tag -> score
+let liked = [];       // book indices liked
+let disliked = [];    // book indices disliked
+let dragging = false;
+
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function initDeck() { deck = shuffle(BOOKS.map((_, i) => i)); pos = 0; weights = {}; liked = []; disliked = []; }
+
+function cardHTML(i) {
+  const b = BOOKS[i];
+  return '<div class="card" id="card">'
+    + '<div class="passage">' + b.p + '</div>'
+    + '<div class="anon">— some book, 18??</div>'
+    + '<div class="meta">' + b.title + '</div>'
+    + '</div>';
+}
+
+function render() {
+  document.getElementById('bar').style.width = Math.min(100, pos / SWIPES_TO_RESULT * 100) + '%';
+  const deckEl = document.getElementById('deck');
+  deckEl.innerHTML = '';
+  if (pos >= deck.length) { showResults(); return; }
+  deckEl.innerHTML = cardHTML(deck[pos]);
+  document.getElementById('reveal').innerHTML = '';
+  document.getElementById('hint').textContent = (pos < SWIPES_TO_RESULT)
+    ? 'Swipe the card, or tap a button. ' + (SWIPES_TO_RESULT - pos) + ' more swipes until your taste. '
+    : 'Keep swiping to refine, or scroll down for your taste.';
+  attachDrag();
+}
+
+function applySwipe(like) {
+  const i = deck[pos];
+  const b = BOOKS[i];
+  (like ? liked : disliked).push(i);
+  b.tags.forEach(t => { weights[t] = (weights[t] || 0) + (like ? 1 : -1); });
+  const r = document.getElementById('reveal');
+  r.innerHTML = '<b>' + (like ? 'You liked' : 'Not for you') + ':</b> ' + b.title + ' &mdash; ' + b.author + ' (' + b.year + ')'
+    + '<div class="chips">' + b.tags.map(t => '<span class="chip">' + t + '</span>').join('') + '</div>';
+  pos++;
+  if (pos >= deck.length) { document.getElementById('hint').textContent = 'That was the last one.'; }
+  setTimeout(render, 650);
+}
+
+function attachDrag() {
+  const card = document.getElementById('card');
+  if (!card) return;
+  let sx = 0, sy = 0, dx = 0;
+  const start = e => { dragging = true; sx = e.touches ? e.touches[0].clientX : e.clientX; sy = e.touches ? e.touches[0].clientY : e.clientY; dx = 0; card.classList.add('flying'); };
+  const move = e => {
+    if (!dragging) return;
+    const x = e.touches ? e.touches[0].clientX : e.clientX;
+    const y = e.touches ? e.touches[0].clientY : e.clientY;
+    dx = x - sx;
+    card.style.transform = 'translate(' + dx + 'px,' + (y - sy) * 0.3 + 'px) rotate(' + dx / 18 + 'deg)';
+  };
+  const end = () => {
+    if (!dragging) return; dragging = false;
+    if (dx > 90) { card.classList.add('flyR'); setTimeout(() => applySwipe(true), 250); }
+    else if (dx < -90) { card.classList.add('flyL'); setTimeout(() => applySwipe(false), 250); }
+    else { card.style.transform = ''; card.classList.remove('flying'); }
+  };
+  card.addEventListener('touchstart', start, { passive: true });
+  card.addEventListener('touchmove', move, { passive: true });
+  card.addEventListener('touchend', end);
+  card.addEventListener('mousedown', start);
+  window.addEventListener('mousemove', move);
+  window.addEventListener('mouseup', end);
+}
+
+function showResults() {
+  document.getElementById('game').style.display = 'none';
+  const r = document.getElementById('results');
+  r.classList.add('on');
+  const likedCount = liked.length, dislikedCount = disliked.length;
+  document.getElementById('lead').textContent = 'Based on ' + likedCount + ' liked and ' + dislikedCount + ' disliked of ' + deck.length + ' first lines.';
+  const tagList = Object.entries(weights).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
+  const tagsEl = document.getElementById('tags');
+  tagsEl.innerHTML = tagList.length
+    ? tagList.map(([t, v]) => '<span class="tag">' + t + ' <b>' + v + '</b></span>').join('')
+    : '<span class="tag">no strong signal yet</span>';
+  const maxW = Math.max(1, ...tagList.map(([, v]) => v));
+  const remaining = deck.filter(i => !liked.includes(i) && !disliked.includes(i));
+  const scored = remaining.map(i => {
+    const b = BOOKS[i];
+    const s = b.tags.reduce((acc, t) => acc + (weights[t] || 0), 0);
+    return { i, s };
+  }).sort((a, b) => b.s - a.s);
+  const recsEl = document.getElementById('recs');
+  recsEl.innerHTML = scored.length
+    ? scored.slice(0, 3).map(({ i, s }) => {
+        const b = BOOKS[i];
+        const pct = Math.round(s / maxW * 100);
+        const why = b.tags.filter(t => (weights[t] || 0) > 0).slice(0, 2).join(', ');
+        return '<div class="rec"><span class="match">' + Math.max(5, pct) + '%</span><div class="t">' + b.title + '</div>'
+          + '<div class="a">' + b.author + ', ' + b.year + '</div>'
+          + '<div class="why">' + (why ? 'matches your taste for ' + why : 'unswiped classic') + '</div></div>';
+      }).join('')
+    : '<p style="color:var(--muted)">You swiped everything. Start over to see rankings.</p>';
+  document.getElementById('swipedNote').textContent = 'You liked: ' + liked.map(i => BOOKS[i].title).join(', ');
+}
+
+document.getElementById('no').addEventListener('click', () => { if (pos < deck.length) applySwipe(false); });
+document.getElementById('yes').addEventListener('click', () => { if (pos < deck.length) applySwipe(true); });
+document.getElementById('again').addEventListener('click', () => {
+  initDeck();
+  document.getElementById('results').classList.remove('on');
+  document.getElementById('game').style.display = '';
+  render();
+});
+
+initDeck();
+render();
+</script>
+<script>
+(function(){var used=false;function mark(){if(used)return;used=true;
+  try{window.goatcounter&&window.goatcounter.count({path:"lab-used",title:"lab used",event:true})}catch(e){}}
+ document.addEventListener("click",mark);document.addEventListener("keydown",mark);})();
+</script>
+<script data-goatcounter="https://simpaticolabs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
