@@ -1,5 +1,20 @@
 [
   {
+    "slug": "the-cod-wars-three-wars-britain-lost-to-a-country-with-seven-coast-gua",
+    "title": "The Cod Wars: three wars Britain lost to a country with seven coast-guard boats, over fish",
+    "blurb": "Britain fought three wars over cod, and lost all three, to a country whose entire \"navy\" was seven coast-guard boats.",
+    "excerpt": "Britain fought three wars over cod, and lost all three, to a country whose entire \"navy\" was seven coast-guard boats. The short answer. The Cod Wars were three confrontations between Iceland and Britain, from 1958 to 1976, over who controlled the fishing grounds around Iceland. Iceland kept extending its fishing limit, from 4 miles to 12 in 1958, then 50 in 1972, then 200 in 1975, and Britain sent Royal Navy warships to protect its trawlers fishing inside the new zones.",
+    "date": "2026-12-27",
+    "citations": [
+      "https://britishseafishing.co.uk/the-cod-wars/",
+      "https://en.wikipedia.org/wiki/Cod_Wars",
+      "https://grokipedia.com/page/Cod_Wars",
+      "https://www.ebsco.com/research-starters/history/cod-wars/",
+      "https://www.theguardian.com/business/from-the-archive-blog/2018/sep/07/first-cod-war-iceland-britain-fish-1958"
+    ],
+    "image": null
+  },
+  {
     "slug": "how-to-change-the-windows-11-system-font-and-which-font-to-pick",
     "title": "How to change the Windows 11 system font, and which font to pick",
     "blurb": "Windows 11 has no setting to change its system font. And the registry trick people share for doing it anyway misses most of the operating system: the taskbar\u2026",
