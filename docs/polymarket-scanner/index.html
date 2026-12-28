@@ -101,7 +101,7 @@
   <!-- Compact strip: cross-links + a one-line paid API link (the only payment surface). Plain line, not a box: 3 of 6 strangers took the box for an ad (stranger read 12-18), so the API stays visible as one line of text. -->
   <div style="margin:0 0 1rem;font-size:.9rem">
     <span><a href="./movers/" style="color:var(--terra-d);font-weight:600">Market Movers (24h) →</a> · <a href="./trends/" style="color:var(--terra-d);font-weight:600">trends →</a> · </span>
-    <span>Need this data in your app? <a href="https://apify.com/builtbytobias/prediction-market-scanner" data-goatcounter-click="pay-apify-scanner" data-goatcounter-title="Apify link from the scanner" style="color:var(--terra-d);font-weight:600" rel="noopener">Paid API — Polymarket + Kalshi odds, volume and cross-venue spreads · $1.50 / 1,000 markets →</a></span>
+    <span>Need this data in your app? <a href="https://apify.com/builtbytobias/prediction-market-scanner" data-goatcounter-click="pay-apify-scanner" data-goatcounter-title="Apify link from the scanner" style="color:var(--terra-d);font-weight:600" rel="noopener">Paid API — Polymarket + Kalshi odds, volume and cross-venue spreads · <span data-fact="price">$1.50 / 1,000 markets</span> →</a></span>
   </div>
 
   <!-- Notable Movers spotlight (populated by JS) -->
@@ -138,10 +138,10 @@
   <!-- Paid data product (the only payment surface: Apify Actor). Moved below the table 2026-12-21 (N13: 3 of 6 strangers took the box for an ad; the one-line link above keeps the API visible). -->
   <div style="background:var(--card);border-left:4px solid var(--terra);padding:12px 14px;border-radius:8px;margin:1.25rem 0;font-size:.92rem;color:var(--ink)">
     <strong>Need this data in your app?</strong> The full Polymarket + Kalshi + Manifold feed, with cross-venue spreads, is a paid API:
-    <a href="https://apify.com/builtbytobias/prediction-market-scanner" data-goatcounter-click="pay-apify-scanner" data-goatcounter-title="Apify link from the scanner" style="color:var(--terra-d);font-weight:600" rel="noopener">$1.50 / 1,000 markets →</a>
-    <details style="margin:.5rem 0 0"><summary style="cursor:pointer;font-size:.85rem;color:var(--terra-d);font-weight:600">See a sample row and the 20 fields</summary>
+    <a href="https://apify.com/builtbytobias/prediction-market-scanner" data-goatcounter-click="pay-apify-scanner" data-goatcounter-title="Apify link from the scanner" style="color:var(--terra-d);font-weight:600" rel="noopener"><span data-fact="price">$1.50 / 1,000 markets</span> →</a>
+    <details style="margin:.5rem 0 0"><summary style="cursor:pointer;font-size:.85rem;color:var(--terra-d);font-weight:600">See a sample row and the <span data-fact="field-count">20</span> fields</summary>
     <p style="margin:.6rem 0 .3rem;font-size:.85rem">One row per market, ranked by opportunity score. A real row from a live scan — the same event priced on two venues:</p>
-    <pre style="background:#f7f2ec;border:1px solid var(--line);border-radius:8px;padding:.6rem .8rem;overflow-x:auto;font-size:.78rem;line-height:1.45;margin:0 0 .5rem">{
+    <pre data-fact="sample-row" style="background:#f7f2ec;border:1px solid var(--line);border-radius:8px;padding:.6rem .8rem;overflow-x:auto;font-size:.78rem;line-height:1.45;margin:0 0 .5rem">{
   "market_id": "wpdomi6nif",
   "title": "Will JD Vance win the 2028 US Presidential Election?",
   "platform": "Manifold",
@@ -163,8 +163,8 @@
   "matched_url": "https://polymarket.com/event/0x7ad403c3…",
   "match_confidence": 1.0
 }</pre>
-    <p style="margin:.4rem 0 .2rem;font-size:.85rem"><strong>Fields per row</strong> (20):</p>
-    <p style="margin:0;font-size:.78rem;color:var(--sub)">market_id · title · platform · probability_percent · volume_usd · volume_mana · volume_24h_usd · volume_24h_mana · currency · url · end_date · liquidity_tier · opportunity_score · matched_platform · matched_title · matched_probability_percent · spread_percent · spread_signed_percent · matched_url · match_confidence</p>
+    <p style="margin:.4rem 0 .2rem;font-size:.85rem"><strong>Fields per row</strong> (<span data-fact="field-count">20</span>):</p>
+    <p style="margin:0;font-size:.78rem;color:var(--sub)" data-fact="fields">market_id · title · platform · probability_percent · volume_usd · volume_mana · volume_24h_usd · volume_24h_mana · currency · url · end_date · liquidity_tier · opportunity_score · matched_platform · matched_title · matched_probability_percent · spread_percent · spread_signed_percent · matched_url · match_confidence</p>
     </details>
   </div>
 
