@@ -1,5 +1,23 @@
 [
   {
+    "slug": "a-market-that-resolves-in-2028-is-not-a-market-that-knows-2028",
+    "title": "A market that resolves in 2028 is not a market that knows 2028",
+    "blurb": "A prediction market that settles in November 2028 is trading today, and its price is a current opinion, not a prophecy: the same market's number gets reliably\u2026",
+    "excerpt": "A prediction market that settles in November 2028 is trading today, and its price is a current opinion, not a prophecy: the same market's number gets reliably worse the further out it is, and the people who run the platforms say so themselves. Polymarket is running a \"Will China invade Taiwan by December 31, 2027?\" market right now. Yesterday's snapshot from the Polymarket Scanner shows it at 10%, with $147,000 of 24-hour volume behind it.",
+    "date": "2026-12-30",
+    "citations": [
+      "https://arxiv.org/html/2602.21091",
+      "https://blog.korolevalab.com/blog/2026/polymarket-accuracy/",
+      "https://builtbytobias.com/polymarket-scanner/",
+      "https://docs.polymarket.com/polymarket-learn/trading/holding-rewards",
+      "https://ideas.repec.org/a/eee/intfor/v24y2008i2p285-300.html",
+      "https://people.duke.edu/~clemen/bio/Published%20Papers/45.PredictionMarkets-Page%26Clemen-EJ-2013.pdf",
+      "https://polymarkettrader.com/learn/long-dated-markets/",
+      "https://predictdesks.com/blog/research/prediction-market-accuracy"
+    ],
+    "image": "https://builtbytobias.com/articles/images/a-market-that-resolves-in-2028-is-not-a-market-that-knows-2028-chart-horizon-decay.png"
+  },
+  {
     "slug": "the-deadliest-wildfire-in-american-history-killed-up-to-2-500-people-i",
     "title": "The deadliest wildfire in American history killed up to 2,500 people in one night \u2014 and you've probably never heard of it",
     "blurb": "On the night of October 8, 1871, two fires tore across the American Midwest, about 250 miles apart.",
