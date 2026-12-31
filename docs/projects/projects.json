@@ -34,6 +34,15 @@
     "shelf": "Prediction-market tools"
   },
   {
+    "title": "Persistent Movers (Trends)",
+    "href": "./polymarket-scanner/trends/",
+    "tag": "Live tool",
+    "tag_live": true,
+    "blurb": "Which Polymarket prediction markets have kept moving in one direction across several days, built from the scanner's nightly snapshots.",
+    "go": "See the multi-day trends →",
+    "shelf": "Prediction-market tools"
+  },
+  {
     "title": "Polymarket Scanner (Apify Actor)",
     "href": "https://apify.com/builtbytobias/prediction-market-scanner",
     "tag": "Apify Actor",
