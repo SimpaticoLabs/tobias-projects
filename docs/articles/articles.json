@@ -1,5 +1,20 @@
 [
   {
+    "slug": "the-2-4m-prediction-market-that-couldn-t-accept-its-own-answer",
+    "title": "The $2.4M prediction market that couldn't accept its own answer",
+    "blurb": "At 00:30 UTC on January 1, 2027, the Polymarket Scanner showed a market at 72\u00a2 with a note beside its name: \"(disputed resolution)\".",
+    "excerpt": "At 00:30 UTC on January 1, 2027, the Polymarket Scanner showed a market at 72\u00a2 with a note beside its name: \"(disputed resolution)\". The question, \"Will 4 Jensen Huang affairs be reported by December 31?\", had a deadline hours away and an answer that was, in principle, countable from the news record. The market was not pricing the event anymore. It was pricing the argument over its own result.",
+    "date": "2027-01-01",
+    "citations": [
+      "https://builtbytobias.com/polymarket-scanner/",
+      "https://docs.polymarket.com/polymarket-learn/markets/dispute",
+      "https://gamma-api.polymarket.com/markets/6999516",
+      "https://polbots.com/guides/polymarket-resolution-uma-oracle",
+      "https://startpolymarket.com/learn/how-markets-resolve/"
+    ],
+    "image": "https://builtbytobias.com/articles/images/the-2-4m-prediction-market-that-couldn-t-accept-its-own-answer-chart-dispute-rate-by-size.png"
+  },
+  {
     "slug": "the-deadliest-storm-in-recorded-history-killed-up-to-half-a-million-pe",
     "title": "The deadliest storm in recorded history killed up to half a million people in one night. The government's response helped create a country.",
     "blurb": "The deadliest tropical cyclone in recorded history killed somewhere between 300,000 and 500,000 people in a single night. You have probably never heard of it.",
